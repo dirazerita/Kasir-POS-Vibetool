@@ -197,6 +197,13 @@ class SaleService
             'cfg' => $o->cfg ?? [], 'discount' => $o->discount, 'delivery_fee' => $o->delivery_fee, 'tip' => $o->tip,
             'voucher_amount' => $o->voucher_amount, 'points_amount' => $o->points_amount]);
         self::applyTotals($o, $c);
+        // Rincian per baris ikut disimpan supaya tagihan sementara dan faktur pesanan terbuka menampilkan nilainya.
+        $t = collect($c['lines'])->keyBy('id');
+        foreach ($o->items as $it) {
+            if ($v = $t[$it->id] ?? null) {
+                $it->fill(array_intersect_key($v, array_flip(['gross', 'item_discount', 'order_discount', 'net', 'service', 'tax', 'total'])))->save();
+            }
+        }
         $o->rev = 0; // paksa revisi baru walau hanya barisnya yang berubah
         $o->save();
 

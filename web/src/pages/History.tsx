@@ -6,6 +6,7 @@ import { refundPart } from '../lib/cart'
 import { db } from '../lib/db'
 import { addLine, CHANNELS, currentShift, lineFrom, METHODS, nextNo } from '../lib/pos'
 import { cart } from '../lib/posstore'
+import { cetakDokumen } from '../lib/dokumen'
 import { printOrder } from '../lib/output'
 import { can, outletId, useSession } from '../lib/session'
 import { enqueue, retryOp } from '../lib/sync'
@@ -44,7 +45,7 @@ function Detail({ o, names, onClose }: { o: Order; names: any; onClose: () => vo
     toast('Transaksi di-void'); onClose()
   }
   const again = () => { cart.reset(); const d = cart.get()!; for (const l of o.items.filter(x => !x.voided && x.product_id)) addLine(d, { ...lineFrom({ id: l.product_id, name: l.name, unit: l.unit, price: l.price } as any), factor_m: l.factor_m, qty_m: l.qty_m, modifiers: l.modifiers ?? [] }); d.customer_id = o.customer_id; cart.set(d); go('/') }
-  return <Modal title={o.no} onClose={onClose} size={2} footer={<>{done && can('kasir.jual') && !o.refunded && <Act className="btn dng" onClick={voidIt}>Void</Act>}{done && left && <Act className="btn" onClick={async () => { const r = await ask<any>(z => <RefundBox o={o} done={z} />); if (r) { await doRefund(o, r, go); onClose() } }}>Retur / tukar</Act>}<span className="grow" /><Act className="btn pri" onClick={async () => { if (!(await printOrder(o, true))) await ask<void>(z => <ShareOrder o={o} onClose={() => z(null)} />) }}>Cetak ulang</Act></>}>
+  return <Modal title={o.no} onClose={onClose} size={2} footer={<>{done && can('kasir.jual') && !o.refunded && <Act className="btn dng" onClick={voidIt}>Void</Act>}{done && left && <Act className="btn" onClick={async () => { const r = await ask<any>(z => <RefundBox o={o} done={z} />); if (r) { await doRefund(o, r, go); onClose() } }}>Retur / tukar</Act>}<span className="grow" />{done && <><Act onClick={() => cetakDokumen(o)}>Faktur A4</Act><Act onClick={() => cetakDokumen(o, true)}>Surat jalan</Act></>}<Act className="btn pri" onClick={async () => { if (!(await printOrder(o, true))) await ask<void>(z => <ShareOrder o={o} onClose={() => z(null)} />) }}>Cetak ulang</Act></>}>
     {o.status === 'void' && <p className="tag bad">Dibatalkan: {o.void_reason}</p>}{o.flags?.map((f, i) => <p key={i} className="tag warn">{f.text}</p>)}
     <p className="sm mut">{wkt(o.sold_at)}, kasir {names?.u.get(o.cashier_id ?? '') ?? '-'}, {CHANNELS[o.channel]}{o.customer_id ? `, ${names?.c.get(o.customer_id)}` : ''}</p>
     <div>{o.items.filter(l => !l.voided).map(l => <div key={l.id} className="row sb" style={{ padding: '6px 0' }}><span>{qty(l.qty_m)} {l.name}{(l.refunded_m ?? 0) > 0 && <Tag k="warn">retur {qty(l.refunded_m!)}</Tag>}{l.modifiers?.length ? <small className="mut"> {l.modifiers.map(m => m.name).join(', ')}</small> : null}</span><span>{rp((l.gross ?? 0) - (l.item_discount ?? 0))}</span></div>)}</div>

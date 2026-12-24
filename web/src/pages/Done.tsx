@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { printOrder, receiptRows, waText } from '../lib/output'
 import { html, printSystem, printers } from '../lib/printer'
+import { cetakDokumen } from '../lib/dokumen'
 import { db } from '../lib/db'
 import type { Order } from '../lib/types'
 import { rp, waLink } from '../lib/util'
@@ -10,10 +11,10 @@ import type { Row } from '../lib/receipt'
 
 export function Paper({ rows, width = 32 }: { rows: Row[]; width?: number }) { const [r, set] = useState<HTMLDivElement | null>(null); useEffect(() => { if (r) fillQr(r) }, [r, rows]); return <div className="paper" ref={set} dangerouslySetInnerHTML={{ __html: html(rows, width) }} /> }
 function Share({ o }: { o: Order }) {
-  const [ph, set] = useState(o.guest_phone ?? ''), [rows, setRows] = useState<Row[]>([])
-  useEffect(() => { receiptRows(o).then(setRows); if (!o.guest_phone && o.customer_id) db.customers.get(o.customer_id).then(c => c?.phone && set(c.phone)) }, [o.id, o.token])
+  const [ph, set] = useState(o.guest_phone ?? ''), [rows, setRows] = useState<Row[]>([]), [mail, setMail] = useState('')
+  useEffect(() => { receiptRows(o).then(setRows); if (!o.guest_phone && o.customer_id) db.customers.get(o.customer_id).then(c => c?.phone && set(c.phone)); if (o.customer_id) db.customers.get(o.customer_id).then(c => setMail(c?.email ?? '')) }, [o.id, o.token])
   return <><div className="grid2 k"><Act className="btn lg" onClick={async () => { if (!(await printOrder(o))) await printSystem(rows) }}>Cetak struk</Act><Act className="btn lg" onClick={async () => { open(waLink(ph, await waText(o)), '_blank') }}>Kirim WhatsApp</Act></div>
-    <F label="Nomor WhatsApp"><Text inputMode="tel" value={ph} onChange={set} placeholder="0812..." /></F><details><summary className="mut sm">Lihat struk</summary><Paper rows={rows} /></details></>
+    <F label="Nomor WhatsApp"><Text inputMode="tel" value={ph} onChange={set} placeholder="0812..." /></F><div className="row wrap"><Act className="btn sm" onClick={() => cetakDokumen(o)}>{o.kind === 'penawaran' ? 'Penawaran A4' : 'Faktur A4'}</Act><Act className="btn sm" onClick={() => cetakDokumen(o, true)}>Surat jalan</Act><Act className="btn sm" onClick={async () => { location.href = `mailto:${encodeURIComponent(mail)}?subject=${encodeURIComponent('Struk ' + o.no)}&body=${encodeURIComponent(await waText(o))}` }}>Kirim email</Act></div><details><summary className="mut sm">Lihat struk</summary><Paper rows={rows} /></details></>
 }
 export function DoneBox({ o, change, onClose }: { o: Order; change: number; onClose: () => void }) {
   const [cur, set] = useState(o)

@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { createHash } from 'node:crypto'
+import { fileURLToPath } from 'node:url'
 import { readFileSync, readdirSync } from 'node:fs'
 
 /** Service worker berisi daftar semua berkas hasil build, supaya aplikasi terbuka tanpa internet. */
@@ -18,7 +19,8 @@ function offline(): Plugin {
 
 export default defineConfig({
   base: '/app/',
-  plugins: [react(), offline()],
+  plugins: [react({ jsxImportSource: '@bahasa' }), offline()],
+  resolve: { alias: { '@bahasa': fileURLToPath(new URL('./src/i18n', import.meta.url)) } },
   build: { outDir: '../server/public/app', emptyOutDir: true, chunkSizeWarningLimit: 900 },
   server: { proxy: { '/api': 'http://127.0.0.1:8000', '/gambar': 'http://127.0.0.1:8000' } },
   test: { include: ['test/**/*.test.ts'], environment: 'node' },

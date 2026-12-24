@@ -2,6 +2,7 @@ import { Minus, Plus, Search, Star } from 'lucide-react'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { call } from '../lib/api'
 import { calc } from '../lib/cart'
+import { lang } from '../i18n/jsx-runtime'
 import { METHODS } from '../lib/pos'
 import { cx, jam, local, num, qty, rp, setTz, tgl, uid, wkt, zoned } from '../lib/util'
 import { Act, ask, Empty, F, Load, Modal, Sel, Tabs, Tag, Text, toast, useLoad } from '../ui/kit'
@@ -25,7 +26,7 @@ export function MenuApp({ cat, head, form, channel, send, big }: { cat: any; hea
     await send({ items: c.map(l => ({ product_id: l.p.id, qty: l.qty, modifier_ids: l.mods.map(m => m.id), note: l.note })), name: f.name, phone: f.phone, note: f.note, ...(channel === 'online' ? { address: f.kirim ? f.address : null, pickup_at: f.kirim ? null : f.pickup_at } : {}) })
     setC([]); setOpen(false); if (big) sf({})
   }
-  return <div className="pub" style={big ? { maxWidth: 1000 } : undefined}>{head ?? <header><h1>{cat.business.name}</h1><p className="mut sm">{cat.outlet.name}{cat.outlet.address ? `, ${cat.outlet.address}` : ''}</p></header>}{s.store_note && channel === 'online' && <p className="card sm">{s.store_note}</p>}
+  return <div className="pub" style={big ? { maxWidth: 1000 } : undefined}><Lang />{head ?? <header><h1>{cat.business.name}</h1><p className="mut sm">{cat.outlet.name}{cat.outlet.address ? `, ${cat.outlet.address}` : ''}</p></header>}{s.store_note && channel === 'online' && <p className="card sm">{s.store_note}</p>}
     <div style={{ position: 'sticky', top: 0, background: 'var(--bg)', zIndex: 5, padding: '6px 0' }} className="col"><div style={{ position: 'relative' }}><Search size={17} style={{ position: 'absolute', left: 12, top: 13 }} className="mut" /><Text placeholder="Cari menu" value={q} onChange={setQ} style={{ paddingLeft: 36 }} /></div>{used.length > 1 && <div className="chips"><button className={cx('chip', !k && 'on')} onClick={() => setK('')}>Semua</button>{used.map((x: any) => <button key={x.id} className={cx('chip', k === x.id && 'on')} onClick={() => setK(x.id)}>{x.name}</button>)}</div>}</div>
     <div style={big ? { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '0 24px' } : undefined}>{list.map((p: any) => { const vs = cat.products.filter((v: any) => v.parent_id === p.id), off = p.sold_out || (p.has_variants && !vs.some((v: any) => !v.sold_out)); return <button key={p.id} className="menu-i" disabled={off} style={off ? { opacity: .5 } : undefined} onClick={() => add(p)}>{p.image && <span className="im" style={{ backgroundImage: `url(${p.image})` }} />}<span className="grow"><b>{p.name}</b>{p.description && <><br /><small className="mut">{p.description}</small></>}{p.allergens && <><br /><small className="warn">Mengandung {p.allergens}</small></>}<br /><span className="b" style={{ color: 'var(--brand)' }}>{p.has_variants && vs.length ? `mulai ${rp(Math.min(...vs.map((v: any) => v.price)))}` : rp(p.price)}</span></span>{off ? <Tag>habis</Tag> : <span className="btn ic sm"><Plus size={17} /></span>}</button> })}</div>{!list.length && <Empty title="Menu tidak ditemukan" />}
     {count > 0 && <div className="pubbar"><button className="btn pri lg" onClick={() => setOpen(true)}><span>{count} pesanan</span><span className="grow" /><span>{rp(sum.total)}</span></button></div>}
@@ -43,7 +44,8 @@ function ItemBox({ p, vars, groups, done }: { p: any; vars: any[]; groups: any[]
     {p.has_variants && <div className="row wrap">{vars.map(x => <button key={x.id} disabled={x.sold_out} className={cx('chip', v?.id === x.id && 'on')} onClick={() => sv(x)}>{x.variant_name} {rp(x.price)}</button>)}</div>}
     {gs.map((g: any) => <div key={g.id} className="col" style={{ gap: 6 }}><b>{g.name} <small className="mut">{g.min_select ? 'wajib' : 'boleh kosong'}{g.max_select > 1 ? `, sampai ${g.max_select}` : ''}</small></b><div className="row wrap">{g.options.map((o: any) => <button key={o.id} className={cx('chip', sel[g.id]?.includes(o.id) && 'on')} onClick={() => tap(g, o.id)}>{o.name}{o.price ? ` +${num(o.price)}` : ''}</button>)}</div></div>)}<F label="Catatan"><Text value={note} onChange={st} placeholder="Contoh: jangan pakai es" /></F></Modal>
 }
-const Frame = ({ children }: { children: ReactNode }) => <div className="pub">{children}</div>
+const Frame = ({ children }: { children: ReactNode }) => <div className="pub"><Lang />{children}</div>
+const Lang = () => <button className="btn gh sm" style={{ alignSelf: 'end', marginBottom: -34, zIndex: 6 }} onClick={() => { localStorage.setItem('bahasa', lang() === 'en' ? 'id' : 'en'); location.reload() }}>{lang() === 'en' ? 'Indonesia' : 'English'}</button>
 export function TableMenu({ token }: { token: string }) {
   const l = useLoad(() => api('GET', `/p/meja/${token}`), [token]), [ok, so] = useState<any>(null), d = l.data
   if (!d) return <Frame><Load q={l}>{null}</Load></Frame>

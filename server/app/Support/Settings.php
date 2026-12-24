@@ -51,7 +51,6 @@ class Settings
         'attendance_radius_m' => 200,
         'attendance_photo' => false,
         'currencies' => [],            // [{code,rate}]
-        'language' => 'id',
     ];
 
     public static function for(?Outlet $o = null, ?Business $b = null): array
