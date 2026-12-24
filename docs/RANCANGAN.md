@@ -42,7 +42,7 @@ Alasan: 78,86% ponsel di Indonesia memakai Android, sebagian besar pesaing lokal
 
 ## Stok
 
-Stok adalah buku mutasi (`stock_movements`). Angka stok diubah dengan penambahan di database dalam satu transaksi dengan mutasinya, bukan "baca, hitung, tulis", jadi beberapa kasir sekaligus tidak saling menimpa. Tiap mutasi punya kunci unik. HPP memakai rata-rata bergerak per outlet.
+Stok adalah buku mutasi (`stock_movements`). Angka stok diubah dengan penambahan di database dalam satu transaksi dengan mutasinya, bukan "baca, hitung, tulis", jadi beberapa kasir sekaligus tidak saling menimpa. Tiap mutasi punya kunci unik. HPP memakai rata-rata bergerak per outlet, atau FIFO dari `stock_layers` bila pemilik memilihnya. Cara baru hanya berlaku untuk mutasi berikutnya; mutasi dan jurnal lama tidak dihitung ulang.
 
 ## Hak akses dan persetujuan
 
@@ -57,6 +57,19 @@ Stok adalah buku mutasi (`stock_movements`). Angka stok diubah dengan penambahan
 - Webhook diperiksa tanda tangannya, lalu statusnya ditanyakan lagi ke penyedia sebelum dianggap lunas.
 - Gateway demo **hanya** bisa dipakai usaha yang dibuat sebagai demo. Pemeriksaan ada di tiga tempat: saat dibuat, saat dilunasi, dan saat transaksi ditutup.
 
+## Layanan luar
+
+- Penyedia dipanggil dari server di luar transaksi database. PPOB, kurir, EDC, WhatsApp, dan AI masing-masing punya mode simulasi yang hanya jalan di usaha contoh, dan mode uji penyedia tidak bisa menyelesaikan penjualan sungguhan.
+- PPOB: penjualan disimpan lunas dulu, baru dibeli dengan nomor rujukan tetap per baris. Bila jawabannya putus, langkah berikutnya bertanya, tidak membeli lagi.
+- Kurir: percobaan yang putus diulang dengan nomor rujukan yang sama.
+- Promosi: izin diperiksa lagi sesaat sebelum tiap pesan. Kiriman yang terputus tidak diulang. Penolakan tertentu dari Meta menjeda seluruh promosi.
+- Webhook diperiksa tanda tangannya dan boleh datang dobel atau terbalik urutannya.
+- Pemulihan cadangan menulis ulang data usaha itu saja dalam satu transaksi, menaikkan `epoch` supaya perangkat mengambil ulang datanya, dan tidak pernah menghidupkan lagi pembelian, promosi, atau izin promosi yang sudah berhenti.
+
+## Jaringan lokal
+
+Satu perangkat dengan aplikasi Android atau Windows menjadi penghubung (TCP). Pesanan dikirim ke sana dalam keadaan tersandi dan bertanda (HMAC-SHA256 dengan kunci outlet, karena enkripsi bawaan browser hanya ada di https) dan ditampilkan di perangkat lain. Server tetap satu-satunya pusat data: tiap perangkat mengirim catatannya sendiri begitu internet kembali.
+
 ## Model data
 
 `businesses` > `outlets`, `roles`, `users`, `devices`.
@@ -65,7 +78,8 @@ Stok: `stocks`, `stock_movements`, `stock_batches`, `serials`, `purchases`, `sto
 Penjualan: `orders`, `order_items`, `payments`, `refunds`, `payment_intents`, `shifts`, `cash_moves`, `promos`, `vouchers`, `gift_cards`.
 Pelanggan: `customers`, `customer_tiers`, `customer_ledger`, `customer_packages`, `feedbacks`.
 Karyawan: `attendances`, `work_schedules`, `payrolls`, `sales_targets`.
-Keuangan: `accounts`, `journals`, `journal_lines`, `expenses`, `bank_lines`.
+Keuangan: `accounts`, `journals`, `journal_lines`, `expenses`, `bank_lines`, `pay_profiles`, `rate_tables`.
+Layanan luar: `ppob_tx`, `shipments`, `broadcasts`, `broadcast_items`, `chats`, `chat_messages`.
 Lain: `dining_tables`, `bookings`, `sync_ops`, `audit_logs`, `api_keys`, `webhooks`.
 
 ## Urutan pembangunan

@@ -4,13 +4,13 @@ Semua 137 fitur dari [matriks 37 pesaing](riset/MATRIKS.md), dengan keadaan sebe
 
 | Keadaan | Jumlah | Artinya |
 |---|---:|---|
-| Jalan | 110 | Bisa dipakai sekarang |
-| Jalan, belum dicoba di alat asli | 8 | Kodenya selesai, tetapi belum pernah dihubungkan ke printer, kamera, atau layar sungguhan |
-| Simulasi jalan, sungguhan perlu akun | 3 | Bisa dicoba di usaha contoh; untuk uang atau email sungguhan perlu akun penyedia, dan sambungan ke akun asli belum pernah diuji |
-| Sebagian | 13 | Ada yang belum, ditulis di catatan |
+| Jalan | 114 | Bisa dipakai sekarang |
+| Jalan, belum dicoba di alat asli | 10 | Kodenya selesai, tetapi belum pernah dihubungkan ke printer, kamera, atau layar sungguhan |
+| Simulasi jalan, sungguhan perlu akun | 8 | Bisa dicoba di usaha contoh; untuk uang atau email sungguhan perlu akun penyedia, dan sambungan ke akun asli belum pernah diuji |
+| Sebagian | 2 | Ada yang belum, ditulis di catatan |
 | Belum dibuat | 3 | Tidak ada di aplikasi |
 
-**Bukti.** 93 fitur punya uji otomatis. "Dilihat di layar" berarti layarnya dibuka dan diperiksa di browser, tetapi alurnya belum dijaga uji otomatis. "Pesaing" adalah jumlah dari 37 produk yang mengaku punya fitur itu.
+**Bukti.** 101 fitur punya uji otomatis. "Dilihat di layar" berarti layarnya dibuka dan diperiksa di browser, tetapi alurnya belum dijaga uji otomatis. "Pesaing" adalah jumlah dari 37 produk yang mengaku punya fitur itu.
 
 ## Penjualan
 
@@ -48,7 +48,7 @@ Semua 137 fitur dari [matriks 37 pesaing](riset/MATRIKS.md), dengan keadaan sebe
 | Jual tempo / kasbon | Jalan | Uji otomatis | 14 |  |
 | Penawaran harga | Jalan | Uji otomatis | 5 | Bisa dicetak A4 dan diubah jadi penjualan |
 | Pesan antar / surat jalan | Jalan | Uji otomatis | 17 | Alamat, ongkir, kurir, surat jalan A4 |
-| Jual per berat / timbangan | **Sebagian** | Uji otomatis | 10 | Jumlah pecahan dan barcode timbangan jalan; membaca timbangan langsung lewat kabel belum dibuat |
+| Jual per berat / timbangan | Jalan, belum dicoba di alat asli | Uji otomatis | 10 | Berat dibaca langsung lewat kabel serial, Bluetooth, atau jaringan, dengan pengurangan wadah; juga barcode timbangan. Diuji dengan timbangan tiruan, belum dengan timbangan sungguhan |
 | Terima mata uang asing | Jalan | Uji otomatis | 5 | Kurs diisi sendiri, kembalian rupiah |
 | Target penjualan | Jalan | Dilihat di layar | 1 |  |
 
@@ -59,7 +59,7 @@ Semua 137 fitur dari [matriks 37 pesaing](riset/MATRIKS.md), dengan keadaan sebe
 | Tunai | Jalan | Uji otomatis | 26 |  |
 | QRIS statis / QRIS tanpa jenis | Jalan | Dilihat di layar | 15 | Kasir memastikan sendiri uangnya masuk |
 | QRIS dinamis | Simulasi jalan, sungguhan perlu akun | Uji otomatis | 7 | Midtrans atau Xendit. Diuji dengan jawaban tiruan, belum dengan akun asli |
-| Kartu / EDC | **Sebagian** | Dilihat di layar | 28 | Dicatat dengan nomor persetujuan; mesin EDC tidak tersambung otomatis |
+| Kartu / EDC | Simulasi jalan, sungguhan perlu akun | Uji otomatis | 28 | Nilai dikirim ke mesin dan penjualan selesai sendiri lewat Xendit Terminal: perlu akun In-Person Payment dan mesinnya. Mesin bank lain tidak punya sambungan umum, jadi nomor persetujuannya diketik |
 | E-wallet | Jalan | Dilihat di layar | 26 | Dicatat kasir, atau lewat QRIS otomatis |
 | Transfer bank | Jalan | Dilihat di layar | 12 | Dicatat kasir, dicocokkan dengan mutasi bank |
 | Link pembayaran | Simulasi jalan, sungguhan perlu akun | Dilihat di layar | 4 | Midtrans atau Xendit |
@@ -79,7 +79,7 @@ Semua 137 fitur dari [matriks 37 pesaing](riset/MATRIKS.md), dengan keadaan sebe
 | Printer dapur | Jalan, belum dicoba di alat asli | Belum diuji | 19 | Per stasiun dapur |
 | Laci kas | Jalan, belum dicoba di alat asli | Belum diuji | 16 | Lewat printer struk |
 | Cetak label barcode | Jalan, belum dicoba di alat asli | Dilihat di layar | 11 | Ukuran label diatur, printer label belum dicoba |
-| Suara pembayaran masuk | **Sebagian** | Dilihat di layar | 3 | Perangkat kasir menyebut nominal yang masuk; alat soundbox penyedia tidak tersambung |
+| Suara pembayaran masuk | **Sebagian** | Uji otomatis | 3 | HP atau tablet bekas menjadi pengeras suara yang menyebut tiap pembayaran online. Kotak suara milik bank tidak bisa disambungkan karena tidak ada sambungan umumnya |
 
 ## Resto dan kafe
 
@@ -111,7 +111,7 @@ Semua 137 fitur dari [matriks 37 pesaing](riset/MATRIKS.md), dengan keadaan sebe
 | Batch dan kedaluwarsa | Jalan | Uji otomatis | 10 | Yang lebih dulu kedaluwarsa keluar dulu |
 | Nomor seri / IMEI | Jalan | Uji otomatis | 8 |  |
 | Banyak satuan | Jalan | Uji otomatis | 8 |  |
-| HPP rata-rata / FIFO | **Sebagian** | Uji otomatis | 18 | Rata-rata bergerak saja, FIFO belum dibuat |
+| HPP rata-rata / FIFO | Jalan | Uji otomatis | 18 | Rata-rata atau FIFO, dipilih pemilik. Berganti cara tidak mengubah laporan laba yang lalu |
 | Produksi | Jalan | Uji otomatis | 9 |  |
 | Barang rusak / terbuang | Jalan | Uji otomatis | 10 |  |
 | Konsinyasi | Jalan | Uji otomatis | 1 | Bagi hasil dan pembayaran ke penitip |
@@ -125,7 +125,7 @@ Semua 137 fitur dari [matriks 37 pesaing](riset/MATRIKS.md), dengan keadaan sebe
 | Data pelanggan | Jalan | Uji otomatis | 30 | Termasuk gabung data dan hapus data atas permintaan |
 | Poin | Jalan | Uji otomatis | 29 |  |
 | Tingkat member | Jalan | Dilihat di layar | 8 |  |
-| Pesan promosi | **Sebagian** | Dilihat di layar | 14 | Satu per satu lewat WhatsApp, hanya ke yang setuju; kirim massal otomatis belum dibuat |
+| Pesan promosi | Simulasi jalan, sungguhan perlu akun | Uji otomatis | 14 | Massal dan terjadwal lewat WhatsApp resmi, hanya ke yang mengizinkan, dengan cara berhenti. Perlu akun WhatsApp Business Platform dan template yang disetujui Meta. Satu per satu dari WhatsApp sendiri jalan tanpa akun |
 | Piutang pelanggan | Jalan | Uji otomatis | 11 |  |
 | Ulasan pelanggan | Jalan | Uji otomatis | 9 |  |
 | Promo ulang tahun | Jalan | Uji otomatis | 4 |  |
@@ -140,7 +140,7 @@ Semua 137 fitur dari [matriks 37 pesaing](riset/MATRIKS.md), dengan keadaan sebe
 | Shift dan kas laci | Jalan | Uji otomatis | 22 |  |
 | Absensi | Jalan | Uji otomatis | 16 | Foto dan jarak dari toko; perlu https |
 | Komisi | Jalan | Uji otomatis | 7 |  |
-| Gaji | **Sebagian** | Uji otomatis | 4 | Dari absensi, komisi, tunjangan; PPh 21 dan BPJS diisi sendiri |
+| Gaji | Jalan | Uji otomatis | 4 | Absensi, komisi, tunjangan, PPh 21 (tarif efektif dan hitungan Desember), dan iuran BPJS. Tarif bisa diubah menurut tanggal berlaku. Hanya mencatat, tidak mentransfer gaji atau melapor pajak |
 | Catatan aktivitas | Jalan | Uji otomatis | 9 |  |
 | Sidik jari / wajah | **Belum dibuat** | Belum diuji | 2 | Diganti absen dengan PIN, foto, dan lokasi |
 | Jadwal kerja | Jalan | Dilihat di layar | 9 |  |
@@ -169,7 +169,7 @@ Semua 137 fitur dari [matriks 37 pesaing](riset/MATRIKS.md), dengan keadaan sebe
 | Laporan per jam | Jalan | Uji otomatis | 10 |  |
 | Ekspor laporan | Jalan | Dilihat di layar | 15 | Excel |
 | Laporan lewat email | Simulasi jalan, sungguhan perlu akun | Belum diuji | 8 | Ringkasan harian; perlu akun email (SMTP) di server |
-| Saran otomatis / AI | **Sebagian** | Dilihat di layar | 15 | Saran dihitung dari aturan atas data toko, bukan model AI |
+| Saran otomatis / AI | Simulasi jalan, sungguhan perlu akun | Uji otomatis | 15 | Saran dari model AI atas angka gabungan 30 hari, perlu kunci API Anthropic. Saran dari aturan tetap jalan tanpa akun |
 | Perkiraan penjualan dan stok | Jalan | Uji otomatis | 8 |  |
 
 ## Banyak cabang
@@ -189,8 +189,8 @@ Semua 137 fitur dari [matriks 37 pesaing](riset/MATRIKS.md), dengan keadaan sebe
 | Sinkron marketplace | **Belum dibuat** | Belum diuji | 11 | Shopee, Tokopedia, TikTok Shop perlu izin aplikasi mitra dari tiap platform |
 | Link katalog | Jalan | Dilihat di layar | 6 |  |
 | API terbuka | Jalan | Uji otomatis | 14 | Kunci API dan webhook, lihat API.md |
-| Kurir / pengiriman | **Sebagian** | Dilihat di layar | 12 | Kurir sendiri dan ongkir tetap; cek ongkir dan resi otomatis belum dibuat |
-| Jualan lewat media sosial | **Sebagian** | Dilihat di layar | 7 | Tautan toko untuk bio dan chat; balas chat otomatis belum dibuat |
+| Kurir / pengiriman | Simulasi jalan, sungguhan perlu akun | Uji otomatis | 12 | Ongkir, pesan kurir, dan resi otomatis lewat Biteship, perlu akun bersaldo. Ongkir tetap dan resi yang diketik sendiri jalan tanpa akun |
+| Jualan lewat media sosial | **Sebagian** | Uji otomatis | 7 | Katalog untuk Facebook, Instagram, TikTok Ads, dan Google jalan. Balas chat WhatsApp, Instagram, dan Messenger perlu akun Meta. Chat TikTok dan Shopee tidak dibuka untuk aplikasi luar |
 
 ## Jasa
 
@@ -200,16 +200,16 @@ Semua 137 fitur dari [matriks 37 pesaing](riset/MATRIKS.md), dengan keadaan sebe
 | Lacak servis / laundry | Jalan | Uji otomatis | 7 | Pelanggan melihat tahapnya lewat tautan |
 | Pilih petugas per jasa | Jalan | Dilihat di layar | 6 |  |
 | Sewa | Jalan | Dilihat di layar | 3 | Mesin yang sama dengan servis, yang diuji otomatis |
-| PPOB / pulsa | **Sebagian** | Dilihat di layar | 3 | Dicatat dengan modal dan untungnya; transaksi pulsa otomatis perlu mitra PPOB |
+| PPOB / pulsa | Simulasi jalan, sungguhan perlu akun | Uji otomatis | 3 | Pulsa, data, token, dan tagihan lewat Digiflazz, perlu akun bersaldo dan alamat IP server didaftarkan |
 
 ## Sistem
 
 | Fitur | Keadaan | Bukti | Pesaing | Catatan |
 |---|---|---|---:|---|
 | Sinkron antarperangkat | Jalan | Uji otomatis | 18 |  |
-| Banyak bahasa | **Sebagian** | Uji otomatis | 10 | Indonesia lengkap; Inggris untuk layar kasir dan pembeli, kantor sebagian |
+| Banyak bahasa | Jalan | Uji otomatis | 10 | Indonesia dan Inggris di semua layar, struk, dan pesan server. Email ringkasan dan pesan ke pelanggan tetap berbahasa Indonesia |
 | Mode gelap | Jalan | Dilihat di layar | 0 |  |
-| Cadangan data | **Sebagian** | Uji otomatis | 9 | Unduh seluruh data usaha; memulihkan lewat tombol belum dibuat, pakai cadangan basis data hosting |
+| Cadangan data | Jalan | Uji otomatis | 9 | Unduh dan pulihkan seluruh data usaha oleh Pemilik, dengan salinan pengaman otomatis |
 | Impor data awal | Jalan | Uji otomatis | 11 |  |
 | Mode demo | Jalan | Uji otomatis | 1 |  |
-| Jalan di jaringan lokal | **Sebagian** | Belum diuji | 4 | Server bisa dipasang di PC toko dan dipakai lewat Wi-Fi; perangkat saling sambung tanpa server belum dibuat |
+| Jalan di jaringan lokal | Jalan, belum dicoba di alat asli | Uji otomatis | 4 | Pesanan sampai ke dapur dan kasir lain lewat Wi-Fi toko saat internet mati, dengan aplikasi Android atau Windows. Diuji di browser dengan jembatan aplikasi Windows, belum di perangkat sungguhan |

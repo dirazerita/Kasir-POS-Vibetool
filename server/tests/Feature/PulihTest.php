@@ -132,6 +132,18 @@ class PulihTest extends TestCase
         $this->assertSame((int) DB::table('stock_movements')->where('business_id', $biz)->sum('value'), $this->balance('1104'));
     }
 
+    public function test_yang_sudah_berhenti_promosi_tidak_hidup_lagi(): void
+    {
+        $this->boot();
+        $a = Customer::create(['name' => 'Ani', 'phone' => '62811', 'consent_marketing' => true]);
+        $b = Customer::create(['name' => 'Budi', 'phone' => '62812', 'consent_marketing' => true]);
+        $isi = $this->dump();
+        \App\Services\Broadcasts::optOut($a, 'tautan berhenti');
+        $this->pulihkan($isi)->assertOk();
+        $this->assertFalse(Customer::find($a->id)->consent_marketing);
+        $this->assertTrue(Customer::find($b->id)->consent_marketing);
+    }
+
     public function test_berkas_usaha_lain_ditulis_dengan_nomor_baru(): void
     {
         $p = $this->ramai();

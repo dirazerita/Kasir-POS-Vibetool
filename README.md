@@ -22,7 +22,7 @@ Aplikasi kasir untuk toko, resto, dan usaha jasa. Tetap bisa berjualan saat inte
 
 Semua fitur dari 37 pesaing yang dibaca sudah dicocokkan satu per satu. Daftar lengkapnya, termasuk yang baru sebagian atau belum dibuat, ada di [docs/FITUR.md](docs/FITUR.md).
 
-**Belum pernah dicoba dengan alat atau akun sungguhan:** printer struk, printer dapur, printer label, laci kas, kamera sebagai scanner, layar pelanggan di monitor kedua, serta akun Midtrans dan Xendit. Cobalah dulu sebelum dipakai berjualan.
+**Belum pernah dicoba dengan alat atau akun sungguhan:** printer struk, printer dapur, printer label, laci kas, timbangan, mesin EDC, jaringan lokal antarperangkat, kamera sebagai scanner, layar pelanggan di monitor kedua, serta akun Midtrans, Xendit, Digiflazz, Biteship, Meta, dan Anthropic. Cobalah dulu sebelum dipakai berjualan.
 
 **Belum dibuat:** sambungan otomatis GoFood, GrabFood, dan ShopeeFood, sinkron marketplace, serta absen sidik jari atau wajah.
 
@@ -66,7 +66,7 @@ Cukup shared hosting dengan PHP 8.3, MySQL 8 atau MariaDB 10.6 ke atas, SSH, dan
    ```
 
    Yang wajib diisi di `.env`: `APP_URL` (alamat https Anda), `DB_CONNECTION=mysql`, `DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`.
-5. Pasang cron tiap menit. Ini yang mengecek pembayaran online yang belum ada kabarnya, mengirim webhook dan ringkasan harian, serta menghapus usaha contoh yang sudah lama:
+5. Pasang cron tiap menit. Ini yang mengecek pembayaran online dan pembelian pulsa yang belum ada kabarnya, mengirim promosi terjadwal, mengirim webhook dan ringkasan harian, serta menghapus usaha contoh yang sudah lama:
 
    ```
    * * * * * cd /alamat/folder && php artisan schedule:run > /dev/null 2>&1
@@ -77,7 +77,7 @@ Cukup shared hosting dengan PHP 8.3, MySQL 8 atau MariaDB 10.6 ke atas, SSH, dan
 
 **Memperbarui:** cadangkan basis data, unggah paket baru tanpa menimpa `.env` dan `storage/`, lalu jalankan `php artisan migrate --force && php artisan optimize`.
 
-**Cadangan:** pakai cadangan basis data dari panel hosting secara rutin. Tombol unduh di Pengaturan, Data berguna untuk menyimpan salinan, tetapi belum bisa dipulihkan lewat aplikasi.
+**Cadangan:** pakai cadangan basis data dari panel hosting secara rutin. Selain itu, Pemilik bisa mengunduh seluruh data usahanya di Pengaturan, Data, lalu memulihkannya di sana, juga ke server lain. Pemulihan meminta kata sandi dan nama usaha, menyimpan keadaan terakhir lebih dulu, dan tidak menyentuh usaha lain di server yang sama. Sebelum memulihkan, pastikan semua kasir sudah mengirim catatannya. Bila berkasnya besar, naikkan `upload_max_filesize` dan `post_max_size` di pengaturan PHP hosting.
 
 ## Mulai berjualan
 
@@ -116,16 +116,38 @@ Laci kas dibuka lewat printer struk yang tersambung ke laci.
 
 QRIS otomatis dan tautan bayar perlu akun Midtrans atau Xendit milik Anda. Isi kuncinya di Pengaturan, Pembayaran, lalu salin alamat webhook yang ditampilkan ke dasbor penyedia. Pakai mode uji coba dulu. Kunci disimpan tersandi di server dan tidak pernah dikirim ke perangkat kasir. Transaksi baru dianggap lunas setelah penyedia menjawab lunas. Uang yang masuk setelah tagihannya diubah atau ditutup muncul sebagai peringatan di Aktivitas supaya bisa dikembalikan.
 
+## Layanan lain
+
+Semuanya memakai akun Anda sendiri dan mati sampai Anda mengisinya. Kuncinya diisi di Pengaturan, Layanan (EDC di Pengaturan, Pembayaran), disimpan tersandi, dan alamat webhook yang harus dipasang ditampilkan di sana. Di usaha contoh semuanya bisa dicoba dengan simulasi.
+
+| Layanan | Yang Anda perlukan | Catatan |
+|---|---|---|
+| Mesin EDC | Akun Xendit In-Person Payment dan mesinnya | Isi nomor terminal per kasir di Pengaturan, Perangkat |
+| Pulsa, token, tagihan | Akun Digiflazz bersaldo, IP server didaftarkan | Pembelian memotong saldo Anda. Harga di bawah modal ditolak |
+| Ongkir dan kurir | Akun Biteship bersaldo, kode pos dan telepon toko | Kurir baru dipesan setelah pegawai menekan tombolnya |
+| Promosi dan chat | WhatsApp Business Platform; Instagram dan Messenger bila perlu | Meta menagih tiap pesan promosi. Hanya ke pelanggan yang mengizinkan, dan template harus punya cara berhenti |
+| Saran AI | Kunci API Anthropic | Yang dikirim hanya angka gabungan dan nama barang. Penyedia menyimpan permintaan paling lama 30 hari |
+
+Gaji: status PTKP, jenis pegawai, dan kepesertaan BPJS diisi di Karyawan, Gaji. Tarif beserta sumbernya ada di tab yang sama dan bisa ditambah saat aturannya berubah. Aplikasi hanya menghitung dan mencatat; menyetor dan melapor tetap Anda lakukan sendiri. Cocokkan hasil bulan pertama dengan petugas pajak Anda.
+
+## Timbangan dan jaringan lokal
+
+Timbangan disambungkan di Pengaturan, Printer dan alat. Di Chrome atau Edge lewat kabel serial; di aplikasi Android dan Windows juga lewat Bluetooth atau jaringan.
+
+Supaya pesanan tetap sampai ke dapur saat internet mati, pasang aplikasi Android atau Windows di tiap perangkat, lalu jadikan satu perangkat sebagai penghubung di halaman yang sama. Isinya disandikan dengan kunci usaha Anda. Semua catatan tetap dikirim ke server begitu internet kembali.
+
 ## Uji
 
 ```bash
 cd server && vendor/bin/phpunit
-cd web && npx tsc --noEmit && npx vitest run
+cd web && npm run typecheck && npx vitest run
 cd web && npm run build && npx playwright install chromium && npx playwright test
 cd desktop && npm ci && npm test
 cd android && ./gradlew testDebugUnitTest
 ```
 
 GitHub menjalankan semuanya setiap ada perubahan, di SQLite dan MySQL, termasuk uji enam kasir yang menjual barang yang sama bersamaan. Mesin hitung di kasir dan di server diuji dengan contoh yang sama di `shared/`.
+
+Tulisan baru di layar harus ada di `web/src/i18n/en.txt`. Jalankan `node tools/kamus.mjs` untuk melihat yang belum.
 
 Setelah mengubah fitur, perbarui `docs/riset/keadaan.txt` lalu jalankan `python3 tools/buat_fitur.py`.

@@ -78,3 +78,18 @@ Periksa tanda tangannya sebelum memakai isinya. `X-Kasir-Signature` adalah HMAC 
 $badan = file_get_contents('php://input');
 $sah = hash_equals(hash_hmac('sha256', $badan, $rahasia), $_SERVER['HTTP_X_KASIR_SIGNATURE'] ?? '');
 ```
+
+## Katalog
+
+`GET /toko/{alamat-toko}/katalog.csv` berisi barang yang dijual online dan punya foto, untuk Commerce Manager. Tambahkan `?untuk=tiktok` atau `?untuk=google` untuk bentuk yang diminta keduanya. Tidak perlu kunci, dan hanya tersedia selama toko online dibuka.
+
+## Webhook dari penyedia
+
+Alamat ini dipasang di dasbor penyedia. Alamat lengkapnya ditampilkan di Pengaturan.
+
+| Alamat | Pemeriksaan |
+|---|---|
+| `/api/hook/midtrans/{usaha}`, `/api/hook/xendit/{usaha}`, `/api/hook/xendit_edc/{usaha}` | Tanda tangan atau token, lalu statusnya ditanyakan lagi ke penyedia |
+| `/api/hook/digiflazz/{usaha}` | `X-Hub-Signature` (HMAC SHA-1) dengan secret webhook |
+| `/api/hook/biteship/{usaha}` | Header `X-Kasir-Kunci` yang Anda buat sendiri |
+| `/api/hook/meta/{usaha}` | `X-Hub-Signature-256` (HMAC SHA-256) dengan App Secret |

@@ -234,6 +234,11 @@ class BackupService
         }
         $map = fn (string $json) => $foreign ? preg_replace_callback(self::UUID, fn ($m) => $fix[$m[0]] ?? self::newId($m[0]), $json) : $json;
 
+        // Pelanggan yang sudah minta berhenti menerima promosi tetap berhenti, walau cadangannya lebih lama dari permintaannya.
+        $stop = [];
+        foreach (DB::table('customers')->where('business_id', $own)->where('consent_marketing', false)->whereNotNull('consent_from')->get(['id', 'phone', 'consent_from']) as $c) {
+            $stop[$c->id] = $stop[$c->phone ?? $c->id] = $c->consent_from;
+        }
         foreach (array_reverse(self::TABLES) as $t) {
             self::rows($t)->delete();
         }
@@ -291,6 +296,11 @@ class BackupService
             }
             if ($t === 'roles' && ! empty($row['locked'])) {
                 $role ??= $row['id'];
+            }
+            if ($t === 'customers' && ($from = $stop[$row['id']] ?? $stop[$row['phone'] ?? ''] ?? null)) {
+                $row['consent_marketing'] = 0;
+                $row['consent_at'] = null;
+                $row['consent_from'] = $from;
             }
             if ($t === 'users') {
                 $old = $keepUsers[$row['id']] ?? null;
