@@ -25,6 +25,31 @@ Route::prefix('api')->group(function () {
         Route::post('device/lan', [C\SyncController::class, 'lan']);
         Route::get('payments/intents/{id}', [C\PaymentController::class, 'show']);
         Route::post('payments/intents/{id}/simulate', [C\PaymentController::class, 'simulate']);
+        Route::post('ppob/cek', [C\LinkController::class, 'ppobInquiry'])->middleware('throttle:pin');
+        Route::post('ppob/jalan/{order}', [C\LinkController::class, 'ppobRun']);
+    });
+
+    // Memanggil penyedia luar, jadi tidak menahan transaksi database selama menunggu jawabannya
+    Route::middleware([PosAuth::class.':user', 'throttle:pos'])->controller(C\LinkController::class)->group(function () {
+        Route::get('ppob/produk', 'ppobProducts');
+        Route::get('ppob', 'ppobList');
+        Route::get('orders/{order}/kiriman', 'shipments');
+        Route::post('orders/{order}/ongkir', 'shipRates');
+        Route::post('orders/{order}/kiriman', 'ship');
+        Route::post('kiriman/{id}/batal', 'shipCancel');
+        Route::get('promosi/template', 'templates');
+        Route::post('promosi/penerima', 'audience');
+        Route::get('promosi', 'broadcasts');
+        Route::post('promosi', 'broadcast');
+        Route::get('promosi/{id}', 'broadcastItems');
+        Route::post('promosi/{id}/{act}', 'broadcastAct');
+        Route::get('chat', 'chats');
+        Route::post('chat/uji', 'chatTry');
+        Route::get('chat/{id}', 'chat');
+        Route::post('chat/{id}', 'chatSend');
+        Route::post('chat/{id}/bot', 'chatBot');
+        Route::post('ai/saran', 'insight');
+        Route::post('sambungan/{what}/tes', 'test');
     });
 
     Route::middleware([PosAuth::class.':user', 'throttle:pos', Tx::class])->group(function () {
@@ -108,6 +133,9 @@ Route::prefix('api')->group(function () {
     // Halaman pelanggan
     Route::prefix('p')->middleware('throttle:publik')->group(function () {
         Route::get('toko/{slug}', [C\PublicController::class, 'shop']);
+        Route::post('toko/{slug}/ongkir', [C\PublicController::class, 'shopRates'])->middleware('throttle:pesan');
+        Route::get('berhenti/{token}', [C\LinkController::class, 'stopInfo']);
+        Route::post('berhenti/{token}', [C\LinkController::class, 'stop']);
         Route::post('toko/{slug}', [C\PublicController::class, 'shopOrder'])->middleware('throttle:pesan');
         Route::get('meja/{token}', [C\PublicController::class, 'tableMenu']);
         Route::post('meja/{token}', [C\PublicController::class, 'tableOrder'])->middleware('throttle:pesan');
@@ -119,7 +147,13 @@ Route::prefix('api')->group(function () {
         Route::post('janji/{slug}', [C\PublicController::class, 'book'])->middleware('throttle:pesan');
     });
 
-    Route::post('hook/{provider}/{business}', [C\PaymentController::class, 'hook'])->middleware('throttle:publik');
+    Route::middleware('throttle:hook')->group(function () {
+        Route::get('hook/meta/{business}', [C\LinkController::class, 'metaVerify']);
+        Route::post('hook/meta/{business}', [C\LinkController::class, 'metaHook']);
+        Route::post('hook/digiflazz/{business}', [C\LinkController::class, 'digiflazzHook']);
+        Route::post('hook/biteship/{business}', [C\LinkController::class, 'biteshipHook']);
+        Route::post('hook/{provider}/{business}', [C\PaymentController::class, 'hook']);
+    });
 
     Route::prefix('v1')->middleware([PosAuth::class.':api', 'throttle:pos'])->group(function () {
         Route::get('outlets', [C\ApiController::class, 'outlets']);
@@ -138,6 +172,8 @@ Route::get('gambar/{path}', function (string $path) {
 
     return response(Storage::disk('local')->get("gambar/$path"), 200, ['Content-Type' => 'image/jpeg', 'Cache-Control' => 'public, max-age=31536000, immutable']);
 })->where('path', '.*');
+
+Route::get('toko/{slug}/katalog.csv', [C\LinkController::class, 'feed'])->middleware('throttle:publik');
 
 // Dilayani dari akar situs supaya berlaku untuk seluruh halaman
 Route::get('sw.js', fn () => is_file(public_path('app/sw.js')) ? response(file_get_contents(public_path('app/sw.js')), 200, ['Content-Type' => 'text/javascript', 'Cache-Control' => 'no-cache']) : abort(404));

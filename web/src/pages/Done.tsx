@@ -8,6 +8,7 @@ import { rp, waLink } from '../lib/util'
 import { Act, F, Modal, Text, toast } from '../ui/kit'
 import { fillQr } from '../lib/printer'
 import type { Row } from '../lib/receipt'
+import { PpobStatus } from '../ui/ppob'
 
 export function Paper({ rows, width = 32 }: { rows: Row[]; width?: number }) { const [r, set] = useState<HTMLDivElement | null>(null); useEffect(() => { if (r) fillQr(r) }, [r, rows]); return <div className="paper" ref={set} dangerouslySetInnerHTML={{ __html: html(rows, width) }} /> }
 function Share({ o }: { o: Order }) {
@@ -22,6 +23,11 @@ export function DoneBox({ o, change, onClose }: { o: Order; change: number; onCl
   useEffect(() => { if (cur.token) return; const t = setInterval(async () => { const x = await db.orders.get(o.id); if (x?.token) { set(x); clearInterval(t) } }, 1500); return () => clearInterval(t) }, [cur.token])
   return <Modal title="Selesai" onClose={onClose} footer={<button className="btn acc lg w" autoFocus onClick={onClose}>Transaksi berikutnya</button>}>
     <div className="c">{change > 0 ? <><p className="mut">Kembalian</p><p className="big" style={{ fontSize: 40 }}>{rp(change)}</p><p className="mut">dari total {rp(o.total)}</p></> : <><p className="mut">Total dibayar</p><p className="big" style={{ fontSize: 34 }}>{rp(o.total)}</p></>}{o.queue_no && <p className="b">Antrean {o.queue_no}</p>}<p className="mut sm">{o.no}</p></div>
+    <PpobStatus o={cur} onDone={r => {
+      // Struk pulsa dan token baru lengkap setelah nomor serinya datang.
+      const x = { ...cur, items: cur.items.map(l => { const t = r.find(y => y.order_item_id === l.id); return t?.sn ? { ...l, meta: { ...l.meta, sn: t.sn } } : l }) }; set(x)
+      if (localStorage.getItem('cetak_otomatis') !== '0' && printers().some(p => p.receipt)) printOrder(x).catch(e => toast('Struk belum tercetak: ' + e.message, true))
+    }} />
     <Share o={cur} />{!printers().some(p => p.receipt) && <p className="mut xs c">Belum ada printer struk. Atur di Pengaturan, Printer.</p>}
   </Modal>
 }

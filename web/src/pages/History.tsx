@@ -14,6 +14,8 @@ import type { Order, QueueRow } from '../lib/types'
 import { addDays, local, now, nowIso, qty, rp, uid, wkt } from '../lib/util'
 import { approval } from '../ui/approve'
 import { Act, ask, confirmBox, Empty, F, fail, Modal, Money, Page, Qty, Sel, Tabs, Tag, Tbl, Text, Tgl, toast } from '../ui/kit'
+import { PpobStatus } from '../ui/ppob'
+import { Shipping } from '../ui/ship'
 import { ShareOrder } from './Done'
 
 export function History() {
@@ -50,6 +52,7 @@ function Detail({ o, names, onClose }: { o: Order; names: any; onClose: () => vo
     <p className="sm mut">{wkt(o.sold_at)}, kasir {names?.u.get(o.cashier_id ?? '') ?? '-'}, {CHANNELS[o.channel]}{o.customer_id ? `, ${names?.c.get(o.customer_id)}` : ''}</p>
     <div>{o.items.filter(l => !l.voided).map(l => <div key={l.id} className="row sb" style={{ padding: '6px 0' }}><span>{qty(l.qty_m)} {l.name}{(l.refunded_m ?? 0) > 0 && <Tag k="warn">retur {qty(l.refunded_m!)}</Tag>}{l.modifiers?.length ? <small className="mut"> {l.modifiers.map(m => m.name).join(', ')}</small> : null}</span><span>{rp((l.gross ?? 0) - (l.item_discount ?? 0))}</span></div>)}</div>
     <div>{([['Potongan', -o.order_discount], ['Service', o.service], [o.cfg?.tax_name ?? 'Pajak', o.tax], ['Ongkir', o.delivery_fee], ['Tip', o.tip], ['Pembulatan', o.rounding]] as [string, number][]).filter(x => x[1]).map(([k, v]) => <div key={k} className="row sb sm mut"><span>{k}</span><span>{rp(v)}</span></div>)}<div className="row sb"><b>Total</b><b>{rp(o.total)}</b></div>{o.payments.map(p => <div key={p.id} className="row sb sm"><span>{METHODS[p.method]}{p.ref && p.method !== 'tukar' ? ` ${p.ref}` : ''} {p.method !== 'tunai' && !p.verified && <Tag>dicatat kasir</Tag>}</span><span>{rp(p.amount)}</span></div>)}</div>
+    <PpobStatus o={o} /><Shipping o={o} />
     {!!rf?.length && <div><h3>Retur</h3>{rf.map(r => <p key={r.id} className="sm">{wkt(r.refunded_at)}: {r.items.map((i: any) => `${qty(i.qty_m)} ${i.name}`).join(', ')}, {rp(r.amount)} lewat {r.payouts.map((p: any) => METHODS[p.method]).join(', ')}. {r.reason}</p>)}</div>}
     <button className="btn sm" onClick={again}>Jual lagi barang yang sama</button>
   </Modal>

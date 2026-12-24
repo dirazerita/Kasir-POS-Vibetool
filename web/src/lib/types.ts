@@ -2,6 +2,7 @@ import type { Cfg, Disc, Mod } from './cart'
 import type { PriceRow, UnitRow } from './promo'
 
 export interface Product {
+  weight_g?: number | null; ppob_sku?: string | null; ppob_kind?: string | null;
   id: string; parent_id: string | null; category_id: string | null; name: string; variant_name: string | null; sku: string | null; barcode: string | null; type: string; price: number; cost?: number
   unit: string; has_variants: boolean; track_stock: boolean; track_batch: boolean; track_serial: boolean; by_weight: boolean; open_price: boolean; tax_exempt: boolean; favorite: boolean; online: boolean; active: boolean
   min_stock_m: number; prices: PriceRow[] | null; units: UnitRow[] | null; components: { product_id: string; qty_m: number }[] | null; modifier_group_ids: string[] | null
@@ -12,7 +13,7 @@ export interface ModGroup { id: string; name: string; min_select: number; max_se
 export interface Line {
   id: string; product_id: string | null; parent_id?: string | null; category_id?: string | null; name: string; unit: string; factor_m: number; qty_m: number; price: number; price_manual?: boolean
   modifiers: Mod[]; discount: Disc | null; promo_id: string | null; promo_amount: number; tax_exempt?: boolean; note?: string | null; staff_id?: string | null; station_id?: string | null; course?: number
-  meta?: { serials?: string[]; package_id?: string; moved_to?: string; seat?: number; warranty?: number } | null; kitchen?: string | null; sent_at?: string | null; ready_at?: string | null; voided?: boolean; line_rev: number; sort: number
+  meta?: { serials?: string[]; package_id?: string; moved_to?: string; seat?: number; warranty?: number; ppob?: true; customer_no?: string; customer_name?: string; ppob_ref?: string; sn?: string } | null; kitchen?: string | null; sent_at?: string | null; ready_at?: string | null; voided?: boolean; line_rev: number; sort: number
   gross?: number; item_discount?: number; order_discount?: number; net?: number; service?: number; tax?: number; total?: number; refunded_m?: number; refunded_amount?: number
 }
 export interface Pay { id: string; method: string; amount: number; tendered?: number; change?: number; ref?: string | null; intent_id?: string | null; currency?: string | null; fx_rate?: number | null; fx_amount_c?: number | null; is_deposit?: boolean; reversed?: boolean; paid_at?: string; shift_id?: string | null; verified?: boolean }

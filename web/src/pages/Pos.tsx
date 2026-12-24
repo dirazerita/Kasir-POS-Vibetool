@@ -15,6 +15,7 @@ import { enqueue } from '../lib/sync'
 import type { Line, Order, Product } from '../lib/types'
 import { cx, local, num, pct, qty, rp, uid } from '../lib/util'
 import { approval } from '../ui/approve'
+import { askPpob, autoPpob } from '../ui/ppob'
 import { Act, ask, confirmBox, Empty, F, fail, Modal, Money, Pct, promptBox, Qty, Sel, Text, toast } from '../ui/kit'
 import { askQty, pickCustomer, pickMods, pickVariant, pname, scanCamera } from '../ui/pickers'
 import { PayBox } from './PayBox'
@@ -53,7 +54,9 @@ export function Pos() {
       const base: Partial<Line> = {}
       if (gs.length) { const m = await pickMods(x, gs); if (!m) return; base.modifiers = m }
       if (x.by_weight && !o.qty_m) { const n = await askQty(x); if (!n) return; base.qty_m = n } else if (o.qty_m) base.qty_m = o.qty_m
-      if (x.open_price) { const v = await promptBox(pname(x), 'Harga', { money: true, required: true }); if (!v) return; base.price = Number(v); base.price_manual = true }
+      const auto = autoPpob(x, s.settings!.ppob_provider)
+      if (auto) { const r = await askPpob(x, pname(x)); if (!r) return; base.meta = r.meta; if (r.price) { base.price = r.price; base.price_manual = true } }
+      if (x.open_price && !auto) { const v = await promptBox(pname(x), 'Harga', { money: true, required: true }); if (!v) return; base.price = Number(v); base.price_manual = true }
       if (o.unit) { base.unit = o.unit.name; base.factor_m = o.unit.factor_m }
       if (x.track_serial) { const sn = await promptBox(pname(x), 'Nomor seri / IMEI', { required: true, hint: 'Ketik atau scan' }); if (!sn) return; base.meta = { serials: [sn.trim()], warranty: x.warranty_days } }
       const need = (base.qty_m ?? 1000) * ((base.factor_m ?? 1000) / 1000) + (inCart.get(x.id) ?? 0)
@@ -109,7 +112,8 @@ export function Pos() {
     setPay(false); setMob(false); cart.reset(); setDone({ o, change })
     cart.show({ type: 'done', total: o.total, change })
     const auto = localStorage.getItem('cetak_otomatis') !== '0', cash = o.payments.some(p => p.method === 'tunai')
-    if (auto && printers().some(p => p.receipt)) printOrder(o, false, cash).catch(e => fail(new Error('Struk belum tercetak: ' + e.message)))
+    if (o.items.some(l => l.meta?.ppob)) { if (cash) openDrawer().catch(() => {}) }
+    else if (auto && printers().some(p => p.receipt)) printOrder(o, false, cash).catch(e => fail(new Error('Struk belum tercetak: ' + e.message)))
     else if (cash) openDrawer().catch(() => {})
     printKitchen(o, sent).catch(fail)
   }
@@ -141,7 +145,7 @@ export function Pos() {
         {d.no && d._server && <p className="xs mut">{d.no}{d.kind !== 'jual' ? `, ${d.kind}` : ''}{dep > 0 ? `, uang muka ${rp(dep)}` : ''}</p>}
       </div>
       <div className="lines">{d.items.map(l => <button key={l.id} className={cx('ln', l.voided && 'void')} onClick={() => !l.voided && setLine(l.id)}><span className="b"><span className="q">{qty(l.qty_m)}{l.unit !== 'pcs' ? ' ' + l.unit : ''}</span>{l.name}</span><span className="b">{num(mulDiv(unitPrice(l), l.qty_m, 1000))}</span>
-        {(l.modifiers.length > 0 || l.note || l.promo_amount > 0 || l.discount || l.kitchen || l.meta?.serials || l.staff_id) && <span className="sub">{[l.modifiers.map(m => m.name).join(', '), l.note && `"${l.note}"`, l.meta?.serials?.join(', '), l.staff_id && P.staff.find(u => u.id === l.staff_id)?.name].filter(Boolean).join(' · ')}{l.promo_amount > 0 && <b className="ok"> promo -{num(l.promo_amount)}</b>}{l.discount && <b className="ok"> diskon {l.discount.type === 'pct' ? pct(l.discount.value) : num(l.discount.value)}</b>}{l.kitchen && <span className="tag" style={{ marginLeft: 6 }}>{({ antre: 'di dapur', masak: 'dimasak', siap: 'siap', saji: 'tersaji' } as any)[l.kitchen]}</span>}</span>}</button>)}
+        {(l.modifiers.length > 0 || l.note || l.promo_amount > 0 || l.discount || l.kitchen || l.meta?.serials || l.meta?.ppob || l.staff_id) && <span className="sub">{[l.modifiers.map(m => m.name).join(', '), l.note && `"${l.note}"`, l.meta?.serials?.join(', '), l.meta?.ppob && l.meta.customer_no, l.staff_id && P.staff.find(u => u.id === l.staff_id)?.name].filter(Boolean).join(' · ')}{l.promo_amount > 0 && <b className="ok"> promo -{num(l.promo_amount)}</b>}{l.discount && <b className="ok"> diskon {l.discount.type === 'pct' ? pct(l.discount.value) : num(l.discount.value)}</b>}{l.kitchen && <span className="tag" style={{ marginLeft: 6 }}>{({ antre: 'di dapur', masak: 'dimasak', siap: 'siap', saji: 'tersaji' } as any)[l.kitchen]}</span>}</span>}</button>)}
         {!d.items.length && <Empty title="Keranjang kosong"><span>Ketuk barang atau scan barcode.</span></Empty>}</div>
       <div className="sum">
         {d.item_discount + d.order_discount > 0 && <div className="ln2"><span>Potongan</span><span className="ok b">-{num(d.item_discount + d.order_discount)}</span></div>}
@@ -172,12 +176,12 @@ function LineBox({ l, p, P, d, onClose }: { l: Line; p?: Product; P: ReturnType<
   const [pk, setPk] = useState<any[]>([])
   useEffect(() => { if (P.customer && p) db.customer_packages.where('customer_id').equals(P.customer.id).toArray().then(a => setPk(a.filter(x => x.used < x.uses))) }, [P.customer?.id])
   return <Modal title={l.name} onClose={onClose} footer={<><Act className="btn dng" onClick={async () => { if (l.sent_at && !(await confirmBox('Batalkan barang ini?', 'Barang sudah dikirim ke dapur. Pembatalan akan tercatat.', 'Batalkan barang', true))) return; edit(d => removeLine(d, l.id)); onClose() }}>Hapus</Act><span className="grow" /><button className="btn pri" onClick={onClose}>Selesai</button></>}>
-    <div className="row" style={{ justifyContent: 'center' }}><button className="btn ic lg" style={{ width: 54 }} onClick={() => step(-1000)} aria-label="Kurangi">-</button><div style={{ width: 130 }}><Qty value={l.qty_m} onChange={n => n > 0 && ch(x => { x.qty_m = n })} aria-label="Jumlah" /></div><button className="btn ic lg" style={{ width: 54 }} onClick={() => step(1000)} aria-label="Tambah">+</button></div>
+    {l.meta?.ppob ? <p>Nomor <b>{l.meta.customer_no}</b>{l.meta.customer_name ? `, ${l.meta.customer_name}` : ''}. Untuk mengganti nomor, hapus baris ini lalu masukkan lagi.</p> : <div className="row" style={{ justifyContent: 'center' }}><button className="btn ic lg" style={{ width: 54 }} onClick={() => step(-1000)} aria-label="Kurangi">-</button><div style={{ width: 130 }}><Qty value={l.qty_m} onChange={n => n > 0 && ch(x => { x.qty_m = n })} aria-label="Jumlah" /></div><button className="btn ic lg" style={{ width: 54 }} onClick={() => step(1000)} aria-label="Tambah">+</button></div>}
     {p?.units?.length ? <F label="Satuan"><Sel value={String(l.factor_m)} onChange={v => { const u = p.units!.find(u => u.factor_m === Number(v)); ch(x => { x.factor_m = u ? u.factor_m : 1000; x.unit = u ? u.name : p.unit }) }} options={[['1000', p.unit], ...p.units.map(u => [String(u.factor_m), `${u.name} (${qty(u.factor_m)} ${p.unit})`] as [string, string])]} /></F> : null}
     {gs.length > 0 && <button className="btn" onClick={async () => { const m = await pickMods(p!, gs, l.modifiers); if (m) ch(x => { x.modifiers = m }) }}>Ubah pilihan: {l.modifiers.map(m => m.name).join(', ') || 'belum ada'}</button>}
     <F label="Catatan"><Text value={l.note} placeholder="Contoh: jangan terlalu manis" onChange={v => ch(x => { x.note = v || null })} /></F>
     <F label="Diskon barang"><div className="row"><div className="grow">{dt === 'pct' ? <Pct value={l.discount?.value ?? 0} onChange={n => ch(x => { x.discount = n ? { type: 'pct', value: Math.min(10000, n) } : null })} /> : <Money value={l.discount?.value ?? 0} onChange={n => ch(x => { x.discount = n ? { type: 'amt', value: n } : null })} />}</div><button className="btn" onClick={() => { setDt(dt === 'pct' ? 'amt' : 'pct'); ch(x => { x.discount = null }) }}>{dt === 'pct' ? 'Pakai Rp' : 'Pakai %'}</button></div></F>
-    <div className="row sb"><span>Harga satuan <b>{rp(l.price)}</b></span><Act className="btn sm" onClick={async () => { const a = await approval('kasir.harga', 'harga', d.id, '', 'Mengubah harga jual.'); if (!a) return; const v = await promptBox('Ubah harga', 'Harga satuan', { money: true, value: String(l.price) }); if (v === null) return; edit(d => { d.approvals.push(...a) }); ch(x => { x.price = Number(v); x.price_manual = true }) }}>Ubah harga</Act></div>
+    <div className="row sb"><span>Harga satuan <b>{rp(l.price)}</b></span>{!l.meta?.ppob && <Act className="btn sm" onClick={async () => { const a = await approval('kasir.harga', 'harga', d.id, '', 'Mengubah harga jual.'); if (!a) return; const v = await promptBox('Ubah harga', 'Harga satuan', { money: true, value: String(l.price) }); if (v === null) return; edit(d => { d.approvals.push(...a) }); ch(x => { x.price = Number(v); x.price_manual = true }) }}>Ubah harga</Act>}</div>
     {(p?.type === 'jasa' || P.s.me?.business.type === 'jasa') && <F label="Dikerjakan oleh"><Sel value={l.staff_id} onChange={v => ch(x => { x.staff_id = v || null })} empty="Belum dipilih" options={P.staff} /></F>}
     {P.s.me?.business.type === 'resto' && !l.sent_at && <F label="Urutan sajian"><Sel value={String(l.course ?? 0)} onChange={v => ch(x => { x.course = Number(v) })} options={[['0', 'Langsung'], ['1', 'Pembuka'], ['2', 'Utama'], ['3', 'Penutup']]} /></F>}
     {p?.track_serial && <F label="Nomor seri (pisahkan dengan koma)"><Text value={l.meta?.serials?.join(', ') ?? ''} onChange={v => ch(x => { x.meta = { ...x.meta, serials: v.split(',').map(s => s.trim()).filter(Boolean) } })} /></F>}

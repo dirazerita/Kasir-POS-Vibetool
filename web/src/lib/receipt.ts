@@ -61,6 +61,8 @@ export function receipt(o: Order, c: Ctx): Row[] {
   if (o.points_earned) r.push({ t: 'text', v: `Anda mendapat ${o.points_earned} poin`, a: 'c' })
   const w = o.items.filter(x => !x.voided && x.meta?.serials?.length)
   if (w.length) { r.push({ t: 'hr' }); for (const l of w) r.push({ t: 'text', v: `${l.name}: ${l.meta!.serials!.join(', ')}` }) }
+  const e = o.items.filter(x => !x.voided && x.meta?.ppob)
+  if (e.length) { r.push({ t: 'hr' }); for (const l of e) { r.push({ t: 'text', v: `${l.name}: ${l.meta!.customer_no}${l.meta!.customer_name ? ` (${l.meta!.customer_name})` : ''}` }); r.push({ t: 'text', v: l.meta!.sn ? `SN/Token: ${l.meta!.sn}` : 'Sedang diproses', b: true }) } }
   r.push({ t: 'hr' })
   if (c.s.receipt_footer) r.push({ t: 'text', v: c.s.receipt_footer, a: 'c' })
   if (c.link) { r.push({ t: 'qr', v: c.link }, { t: 'text', v: 'Struk digital dan ulasan', a: 'c' }) }

@@ -8,6 +8,7 @@ import { enqueue, syncNow } from '../lib/sync'
 import type { Customer } from '../lib/types'
 import { local, num, rp, sumBy, tgl, uid, waLink, wkt } from '../lib/util'
 import { db } from '../lib/db'
+import { Campaigns } from './Messages'
 import { Crud, delR, editBox, nameOf, reloadR, saveR, useR, type Fld } from '../ui/crud'
 import { Act, ask, confirmBox, exportXlsx, F, Load, Modal, Money, Page, Sel, Tabs, Tag, Tbl, Text, toast, useLoad } from '../ui/kit'
 
@@ -16,8 +17,8 @@ const fields = (tiers: any[] | undefined, levels: any[] | undefined): Fld[] => [
 
 export function Customers() {
   const [path, go] = useLocation(), tab = path.split('/')[2] ?? ''
-  return <Page title="Pelanggan"><Tabs value={tab} onChange={t => go('/pelanggan' + (t ? '/' + t : ''))} items={[['', 'Daftar'], ['piutang', 'Piutang'], ...(can('promo.ubah') ? [['tingkat', 'Tingkat member'], ['pesan', 'Kirim pesan']] as [string, string][] : []), ...(can('laporan') ? [['ulasan', 'Ulasan']] as [string, string][] : [])]} />
-    {tab === '' && <List />}{tab === 'piutang' && <Debts />}{tab === 'pesan' && <Broadcast />}{tab === 'ulasan' && <Feedback />}
+  return <Page title="Pelanggan"><Tabs value={tab} onChange={t => go('/pelanggan' + (t ? '/' + t : ''))} items={[['', 'Daftar'], ['piutang', 'Piutang'], ...(can('promo.ubah') ? [['tingkat', 'Tingkat member'], ['pesan', 'Kirim pesan'], ['promosi', 'Promosi WhatsApp']] as [string, string][] : []), ...(can('laporan') ? [['ulasan', 'Ulasan']] as [string, string][] : [])]} />
+    {tab === '' && <List />}{tab === 'piutang' && <Debts />}{tab === 'pesan' && <Broadcast />}{tab === 'promosi' && <Campaigns />}{tab === 'ulasan' && <Feedback />}
     {tab === 'tingkat' && <Crud name="customer_tiers" one="tingkat" write={['promo.ubah']} hint="Pelanggan naik tingkat sendiri setelah belanjanya mencapai batas." cols={[{ h: 'Nama', v: r => <b>{r.name}</b> }, { h: 'Total belanja minimal', r: true, v: r => rp(r.min_spend) }, { h: 'Pengali poin', r: true, v: r => `${num(r.point_multiplier_bp / 10000)}x` }]} f={[{ k: 'name', l: 'Nama', req: true }, { k: 'min_spend', l: 'Total belanja minimal', t: 'money' }, { k: 'point_multiplier_bp', l: 'Pengali poin', t: 'sel', o: [['10000', '1x'], ['12500', '1,25x'], ['15000', '1,5x'], ['20000', '2x'], ['30000', '3x']], req: true }]} def={{ point_multiplier_bp: 10000 }} />}
   </Page>
 }

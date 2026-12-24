@@ -32,7 +32,7 @@ class ResourceController
                 'by_weight' => 'boolean', 'open_price' => 'boolean', 'tax_exempt' => 'boolean', 'favorite' => 'boolean', 'online' => 'boolean', 'active' => 'boolean', 'min_stock_m' => $qty, 'prices' => 'nullable|array|max:200', 'units' => 'nullable|array|max:20',
                 'components' => 'nullable|array|max:100', 'modifier_group_ids' => 'nullable|array|max:20', 'schedule' => 'nullable|array', 'off_outlets' => 'nullable|array', 'station_id' => 'ref:Station', 'course' => 'nullable|integer|min:0|max:9', 'duration_min' => 'nullable|integer|min:0|max:100000',
                 'warranty_days' => 'nullable|integer|min:0|max:10000', 'commission_bp' => $bp, 'commission_amount' => $money, 'consignor_id' => 'ref:Supplier', 'package_uses' => 'nullable|integer|min:0|max:10000', 'allergens' => 'nullable|string|max:200',
-                'image' => 'nullable|string|max:250', 'description' => 'nullable|string|max:1000']],
+                'weight_g' => 'nullable|integer|min:0|max:1000000', 'ppob_sku' => 'nullable|string|max:60|regex:/^[A-Za-z0-9_.\-]+$/', 'ppob_kind' => 'nullable|in:prabayar,pascabayar', 'image' => 'nullable|string|max:250', 'description' => 'nullable|string|max:1000']],
             'categories' => [M\Category::class, ['produk.lihat'], ['produk.ubah'], ['name' => 'required|string|max:80', 'color' => ['nullable', 'regex:/^#[0-9a-fA-F]{6}$/'], 'sort' => 'nullable|integer', 'station_id' => 'ref:Station']],
             'stations' => [M\Station::class, ['produk.lihat'], ['produk.ubah'], ['name' => 'required|string|max:60', 'late_minutes' => 'nullable|integer|min:1|max:600']],
             'price_levels' => [M\PriceLevel::class, ['produk.lihat'], ['produk.ubah'], ['name' => 'required|string|max:60', 'channel' => 'nullable|string|max:20', 'channel_fee_bp' => $bp]],
@@ -154,7 +154,10 @@ class ResourceController
                 if (! $me->can_do('produk.modal')) {
                     unset($d['cost'], $d['commission_bp'], $d['commission_amount']);
                 }
-                foreach (['sku', 'barcode', 'image'] as $k) {
+                if (($d['ppob_kind'] ?? null) === 'pascabayar') {
+                    $d['open_price'] = true; // nilainya mengikuti tagihan pelanggan
+                }
+                foreach (['sku', 'barcode', 'image', 'ppob_sku'] as $k) {
                     if (array_key_exists($k, $d)) {
                         $d[$k] = trim((string) $d[$k]) ?: null;
                     }

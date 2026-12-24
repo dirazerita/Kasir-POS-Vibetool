@@ -44,6 +44,24 @@ class Settings
         'payment_sandbox' => false,
         'edc_provider' => null,        // xendit_edc, demo
         'edc_sandbox' => false,
+        'ppob_provider' => null,       // digiflazz, demo
+        'ppob_sandbox' => false,
+        'courier_provider' => null,    // biteship, demo
+        'courier_list' => 'jne,sicepat,jnt,anteraja',
+        'courier_postal' => null,      // kode pos asal
+        'courier_phone' => null,       // telepon untuk kurir yang menjemput
+        'courier_default_g' => 500,    // berat bila barang belum diisi beratnya
+        'wa_provider' => null,         // meta, demo
+        'wa_price' => 587,             // perkiraan biaya satu pesan promosi
+        'promo_from' => 9,             // jam kirim promosi
+        'promo_to' => 20,
+        'chat_bot' => true,
+        'chat_ai' => false,
+        'chat_hours' => null,
+        'chat_info' => null,
+        'ai_provider' => null,         // anthropic, demo
+        'ai_model' => 'claude-opus-5-6',
+        'ai_daily' => 50,
         'store_open' => false,
         'store_note' => null,
         'store_delivery_fee' => 0,
@@ -82,7 +100,7 @@ class Settings
                 $out[$k] = $v === null || $v === '' ? null : mb_substr((string) $v, 0, 2000);
             }
         }
-        foreach (['tax_bp' => 5000, 'service_bp' => 5000, 'qris_fee_bp' => 1000, 'edc_fee_bp' => 1000, 'day_start_hour' => 23, 'payroll_jkk_class' => 5] as $k => $max) {
+        foreach (['tax_bp' => 5000, 'service_bp' => 5000, 'qris_fee_bp' => 1000, 'edc_fee_bp' => 1000, 'day_start_hour' => 23, 'payroll_jkk_class' => 5, 'promo_from' => 21, 'promo_to' => 21, 'ai_daily' => 1000] as $k => $max) {
             if (isset($out[$k])) {
                 $out[$k] = min($max, $out[$k]);
             }

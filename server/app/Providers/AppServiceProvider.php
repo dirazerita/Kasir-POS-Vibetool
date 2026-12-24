@@ -23,6 +23,7 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('pin', fn (Request $r) => Limit::perMinute(20)->by($who($r)));
         RateLimiter::for('pos', fn (Request $r) => Limit::perMinute(600)->by($who($r)));
         RateLimiter::for('publik', fn (Request $r) => Limit::perMinute(120)->by($r->ip()));
+        RateLimiter::for('hook', fn (Request $r) => Limit::perMinute(3000)->by('h'.$r->ip()));
         RateLimiter::for('pesan', fn (Request $r) => Limit::perMinute($k * 12)->by($r->ip()));
     }
 }

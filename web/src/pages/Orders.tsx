@@ -12,6 +12,7 @@ import type { Order, Pay } from '../lib/types'
 import { cx, nowIso, qty, rp, uid, waLink, wkt } from '../lib/util'
 import { approval } from '../ui/approve'
 import { Act, ask, Empty, F, Modal, Money, Page, Sel, Tabs, Tag, Text, toast } from '../ui/kit'
+import { Shipping } from '../ui/ship'
 import { ShareOrder } from './Done'
 import { PayBox } from './PayBox'
 
@@ -57,9 +58,10 @@ export function OrderBox({ o, phone, onClose, open }: { o: Order; phone?: string
   }
   return <Modal title={o.no} onClose={onClose} size={2} footer={<><Act className="btn dng" onClick={cancel}>Batalkan</Act><span className="grow" />{can('kasir.jual') && o.kind !== 'penawaran' && o.total > paid && <button className="btn" onClick={() => setDep(true)}>Uang muka</button>}<button className="btn pri" onClick={open}>{can('kasir.jual') ? 'Buka dan bayar' : 'Buka'}</button></>}>
     {st && <div className="row wrap" role="group" aria-label="Tahap">{st.map(([k, l]) => <Act key={k} className={cx('chip', o.stage === k && 'on')} onClick={() => setStage(o, k)}>{l}</Act>)}</div>}
-    {(o.meta?.unit || o.meta?.keluhan || o.meta?.alamat || o.note) && <div className="sm">{o.meta?.unit && <p><b>{o.meta.unit}</b></p>}{o.meta?.keluhan && <p>Permintaan: {o.meta.keluhan}</p>}{o.meta?.alamat && <p>Antar ke: {o.meta.alamat}{o.meta.kurir ? `, kurir ${o.meta.kurir}` : ''}</p>}{o.meta?.jaminan && <p>Jaminan: {o.meta.jaminan}</p>}{o.note && <p>Catatan: {o.note}</p>}</div>}
+    {(o.meta?.unit || o.meta?.keluhan || o.meta?.alamat || o.note) && <div className="sm">{o.meta?.unit && <p><b>{o.meta.unit}</b></p>}{o.meta?.keluhan && <p>Permintaan: {o.meta.keluhan}</p>}{o.meta?.alamat && <p>Antar ke: {o.meta.alamat}{o.meta.kurir ? `, kurir ${o.meta.kurir_nama ?? o.meta.kurir}` : ''}</p>}{o.meta?.jaminan && <p>Jaminan: {o.meta.jaminan}</p>}{o.note && <p>Catatan: {o.note}</p>}</div>}
     <div>{live(o).map(l => <div key={l.id} className="row sb" style={{ padding: '6px 0' }}><span>{qty(l.qty_m)} {l.name}{l.modifiers?.length ? <small className="mut"> {l.modifiers.map(m => m.name).join(', ')}</small> : null}{l.note && <small className="mut"> "{l.note}"</small>}</span><span>{rp(l.gross ?? l.price * l.qty_m / 1000)}</span></div>)}</div>
     <div className="row sb"><span>Total</span><b>{rp(o.total)}</b></div>{paid > 0 && <><div className="row sb"><span>Sudah masuk ({o.payments.filter(p => !p.reversed).map(p => METHODS[p.method]).join(', ')})</span><b className="ok">{rp(paid)}</b></div><div className="row sb"><span>Sisa</span><b>{rp(o.total - paid)}</b></div></>}
+    <Shipping o={o} phone={phone} />
     <div className="row wrap"><Act onClick={async () => { if (!(await printOrder(o))) await ask<void>(z => <ShareOrder o={o} onClose={() => z(null)} />) }}>Cetak nota</Act><Act onClick={() => cetakDokumen(o)}>{o.kind === 'penawaran' ? 'Penawaran A4' : 'Faktur A4'}</Act>{o.kind !== 'penawaran' && <Act onClick={() => cetakDokumen(o, true)}>Surat jalan</Act>}{phone && <a className="btn" href={waLink(phone, msg)} target="_blank" rel="noreferrer">Kabari lewat WhatsApp</a>}
       {live(o).some(l => !l.sent_at) && o.channel !== 'toko' && o.kind === 'jual' && <Act onClick={async () => { const d = toDraft(o); if (d.stage === 'baru') d.stage = 'disiapkan'; const { order, sent } = await saveOpen(d, true); await printKitchen(order, sent); toast('Dikirim ke dapur') }}>Terima, kirim ke dapur</Act>}</div>
     {dep && <PayBox d={toDraft(o)} kitchen={false} onClose={() => setDep(false)} onDone={() => {}} deposit={async (p: Pay) => { const sh = await (await import('../lib/pos')).currentShift(); await enqueue('order.deposit', { order_id: o.id, payment: { ...p, paid_at: nowIso() }, shift_id: sh?.id }, { order_id: o.id, label: `Uang muka ${o.no}`, amount: p.amount }, async () => { await db.orders.update(o.id, { payments: [...o.payments, { ...p, is_deposit: true, shift_id: sh?.id }], paid: o.paid + p.amount } as any) }); setDep(false); toast('Uang muka dicatat') }} />}

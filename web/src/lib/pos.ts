@@ -120,7 +120,7 @@ export async function finish(d: Draft, payments: Pay[], totals: { total: number;
   const o: Order = { ...strip(d), status: 'selesai', sold_at: at, business_date: t.biz, cashier_id: session.get().staff!.id, device_id: deviceId(), rounding: totals.rounding, total: totals.total, paid: totals.total, payments: [...d.payments, ...payments.map(x => ({ ...x, paid_at: at, shift_id: d.shift_id }))], _local: 1 }
   const calcd = calc({ lines: live(d), cfg: d.cfg, discount: d.discount, voucher_amount: d.voucher_amount, points_amount: d.points_amount, delivery_fee: d.delivery_fee, tip: d.tip })
   for (const x of calcd.lines) Object.assign(o.items.find(l => l.id === x.id)!, x)
-  const online = !!d.voucher_code || d.points_used > 0 || payments.some(x => ONLINE_METHODS.includes(x.method)) || live(d).some(l => l.meta?.package_id)
+  const online = !!d.voucher_code || d.points_used > 0 || payments.some(x => ONLINE_METHODS.includes(x.method)) || live(d).some(l => l.meta?.package_id || l.meta?.ppob)
   const extra = { order_id: d.id, label: `Penjualan ${d.no}`, amount: totals.total }
   if (online) {
     const res = await runOnline('sale.create', p, extra)

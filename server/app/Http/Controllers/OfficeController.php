@@ -338,6 +338,14 @@ class OfficeController
         if (isset($in['edc_provider']) && ! in_array($in['edc_provider'], $b->is_demo ? ['xendit_edc', 'demo'] : ['xendit_edc'], true)) {
             throw new Fail('Penyedia mesin EDC tidak dikenal.');
         }
+        foreach (['ppob_provider' => 'digiflazz', 'courier_provider' => 'biteship', 'wa_provider' => 'meta', 'ai_provider' => 'anthropic'] as $k => $real) {
+            if (isset($in[$k]) && $in[$k] !== $real && ! ($b->is_demo && $in[$k] === 'demo')) {
+                throw new Fail('Simulasi hanya ada di usaha contoh.');
+            }
+        }
+        if (isset($in['ai_model']) && ! in_array($in['ai_model'], \App\Services\Ai::MODELS, true)) {
+            throw new Fail('Model AI tidak dikenal.');
+        }
         if ($r->filled('outlet_id')) {
             $o = Perm::outlet($r->input('outlet_id'));
             // Yang sama dengan pengaturan usaha tidak perlu disimpan di outlet.
@@ -379,7 +387,8 @@ class OfficeController
     {
         Perm::need('pengaturan');
         $b = Ctx::business();
-        $allow = ['midtrans' => ['server_key', 'signature_key'], 'xendit' => ['secret_key', 'callback_token'], 'xendit_edc' => ['secret_key', 'callback_token']];
+        $allow = ['midtrans' => ['server_key', 'signature_key'], 'xendit' => ['secret_key', 'callback_token'], 'xendit_edc' => ['secret_key', 'callback_token'], 'digiflazz' => ['username', 'api_key', 'webhook_secret'], 'biteship' => ['api_key', 'webhook_secret'],
+            'whatsapp' => ['token', 'phone_number_id', 'waba_id', 'app_secret'], 'instagram' => ['token', 'app_secret'], 'messenger' => ['token', 'page_id', 'app_secret'], 'anthropic' => ['api_key']];
         if ($r->isMethod('post')) {
             $p = $r->input('provider');
             isset($allow[$p]) || throw new Fail('Penyedia tidak dikenal.');
@@ -401,7 +410,8 @@ class OfficeController
                 $v = $b->secrets[$p][$k] ?? '';
                 $out[$p][$k] = $v === '' ? null : '••••'.substr($v, -4);
             }
-            $out[$p]['webhook'] = url("/api/hook/$p/{$b->id}");
+            $out[$p]['webhook'] = url('/api/hook/'.(in_array($p, ['whatsapp', 'instagram', 'messenger'], true) ? 'meta' : $p)."/{$b->id}");
+            $out[$p]['verify'] = \App\Services\Meta::verifyToken($b->id);
         }
 
         return $out;

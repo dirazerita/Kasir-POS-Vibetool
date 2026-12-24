@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { createRequire } from 'node:module'
-import { antrean, api, demo, hariIni, jual, PIN } from './bantu'
+import { antrean, api, demo, jual, PIN } from './bantu'
 
 const buat = createRequire(import.meta.url)('../../desktop/io.js')
 /** Jembatan aplikasi Windows yang asli (desktop/io.js), dipasang ke halaman uji. */
@@ -79,6 +79,7 @@ test('jaringan lokal: internet mati, pesanan tetap sampai ke dapur dan kembali k
   // Begitu internet kembali, keduanya mengirim dan server menyatukan.
   await c.setOffline(false); await c2.setOffline(false)
   await expect.poll(async () => (await antrean(p)) + (await antrean(q)), { timeout: 30000 }).toBe(0)
-  await expect.poll(async () => (await api(p, `/orders?from=${hariIni()}&to=${hariIni()}`)).filter((o: any) => o.items?.some((l: any) => l.name === 'Nasi putih' && l.kitchen === 'masak')).length, { timeout: 15000 }).toBe(1)
+  const diServer = () => p.evaluate(async () => (await (await fetch('/api/sync/pull', { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json', Authorization: 'Bearer ' + localStorage.getItem('token_perangkat') }, body: JSON.stringify({ cursors: {} }) })).json()).data.orders.filter((o: any) => o.status === 'buka' && o.items.some((l: any) => l.name === 'Nasi putih' && l.kitchen === 'masak')).length)
+  await expect.poll(diServer, { timeout: 15000 }).toBe(1)
   await henti(); await c2.close()
 })

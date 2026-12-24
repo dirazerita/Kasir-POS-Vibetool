@@ -35,4 +35,6 @@ return [
         ],
     ],
 
+    'meta' => ['version' => env('META_GRAPH_VERSION', 'v26.0')],
+
 ];

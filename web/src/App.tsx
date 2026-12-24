@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { BarChart3, Bell, Boxes, CalendarClock, ChefHat, ClipboardList, CloudOff, FileClock, Fingerprint, Landmark, LayoutDashboard, Lock as LockI, Menu, Monitor, Moon, Package, Percent, RefreshCw, Settings2, ShoppingCart, Store, Sun, UserCog, Users, UtensilsCrossed, Wallet } from 'lucide-react'
+import { BarChart3, Bell, Boxes, CalendarClock, ChefHat, ClipboardList, CloudOff, FileClock, Fingerprint, Landmark, LayoutDashboard, Lock as LockI, Menu, MessagesSquare, Monitor, Moon, Package, Percent, RefreshCw, Settings2, ShoppingCart, Store, Sun, UserCog, Users, UtensilsCrossed, Wallet } from 'lucide-react'
 import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { Link, Redirect, Route, Switch, useLocation } from 'wouter'
 import { post, tokens } from './lib/api'
@@ -20,7 +20,7 @@ import { clearR } from './ui/crud'
 import { Act, ask, Empty, F, Modal, Page, Sel, Text, toast, Toasts } from './ui/kit'
 
 const pub = () => import('./pages/Public'), disp = () => import('./pages/Displays')
-const Receipt = lazy(() => pub().then(m => ({ default: m.Receipt }))), TableMenu = lazy(() => pub().then(m => ({ default: m.TableMenu }))), Shop = lazy(() => pub().then(m => ({ default: m.Shop }))), Book = lazy(() => pub().then(m => ({ default: m.Book })))
+const Receipt = lazy(() => pub().then(m => ({ default: m.Receipt }))), TableMenu = lazy(() => pub().then(m => ({ default: m.TableMenu }))), Shop = lazy(() => pub().then(m => ({ default: m.Shop }))), Book = lazy(() => pub().then(m => ({ default: m.Book }))), StopPromo = lazy(() => pub().then(m => ({ default: m.StopPromo }))), Chats = lazy(() => import('./pages/Messages').then(m => ({ default: m.Chats })))
 const CustomerDisplay = lazy(() => disp().then(m => ({ default: m.CustomerDisplay }))), QueueDisplay = lazy(() => disp().then(m => ({ default: m.QueueDisplay }))), Kiosk = lazy(() => disp().then(m => ({ default: m.Kiosk }))), Speaker = lazy(() => import('./pages/Devices').then(m => ({ default: m.Speaker }))), PriceCheck = lazy(() => disp().then(m => ({ default: m.PriceCheck })))
 const Products = lazy(() => import('./pages/Products').then(m => ({ default: m.Products }))), StockPage = lazy(() => import('./pages/Stock').then(m => ({ default: m.StockPage }))), Customers = lazy(() => import('./pages/Customers').then(m => ({ default: m.Customers }))), Promos = lazy(() => import('./pages/Promos').then(m => ({ default: m.Promos }))), Bookings = lazy(() => import('./pages/Bookings').then(m => ({ default: m.Bookings })))
 const StaffPage = lazy(() => import('./pages/Staff').then(m => ({ default: m.StaffPage }))), Clock2 = lazy(() => import('./pages/Staff').then(m => ({ default: m.ClockIn }))), Finance = lazy(() => import('./pages/Finance').then(m => ({ default: m.Finance }))), Dashboard = lazy(() => import('./pages/Reports').then(m => ({ default: m.Dashboard }))), Reports = lazy(() => import('./pages/Reports').then(m => ({ default: m.ReportsPage }))), AuditPage = lazy(() => import('./pages/Reports').then(m => ({ default: m.AuditPage }))), SettingsPage = lazy(() => import('./pages/Settings').then(m => ({ default: m.SettingsPage })))
@@ -36,7 +36,7 @@ type Item = [string, string, any, string[], boolean?]
 /** Alamat, nama, ikon, hak, hanya untuk perangkat kasir. */
 const NAV: [string, Item[]][] = [
   ['Jualan', [['/', 'Kasir', ShoppingCart, ['kasir.jual', 'meja'], true], ['/meja', 'Meja', UtensilsCrossed, ['meja'], true], ['/pesanan', 'Pesanan', ClipboardList, ['kasir.jual', 'meja'], true], ['/dapur', 'Dapur', ChefHat, ['dapur', 'meja'], true], ['/janji', 'Reservasi', CalendarClock, ['meja', 'kasir.jual']], ['/riwayat', 'Riwayat', FileClock, ['kasir.jual'], true], ['/shift', 'Shift dan kas', Wallet, ['kasir.shift', 'kasir.kas'], true], ['/absen', 'Absen', Fingerprint, [], true]]],
-  ['Barang', [['/produk', 'Produk', Package, ['produk.lihat']], ['/stok', 'Stok', Boxes, ['stok.lihat', 'stok.ubah', 'stok.beli']], ['/promo', 'Promo', Percent, ['promo.ubah']], ['/pelanggan', 'Pelanggan', Users, ['pelanggan.lihat']]]],
+  ['Barang', [['/produk', 'Produk', Package, ['produk.lihat']], ['/stok', 'Stok', Boxes, ['stok.lihat', 'stok.ubah', 'stok.beli']], ['/promo', 'Promo', Percent, ['promo.ubah']], ['/pelanggan', 'Pelanggan', Users, ['pelanggan.lihat']], ['/percakapan', 'Percakapan', MessagesSquare, ['pelanggan.lihat']]]],
   ['Usaha', [['/beranda', 'Ringkasan', LayoutDashboard, ['laporan']], ['/laporan', 'Laporan', BarChart3, ['laporan', 'keuangan']], ['/keuangan', 'Keuangan', Landmark, ['keuangan']], ['/karyawan', 'Karyawan', UserCog, ['karyawan.ubah', 'karyawan.gaji']], ['/aktivitas', 'Aktivitas', Bell, ['laporan']], ['/pengaturan', 'Pengaturan', Settings2, ['pengaturan', 'kasir.jual']]]],
 ]
 const allowed = (p: string[]) => !p.length || can(...p)
@@ -44,7 +44,7 @@ const allowed = (p: string[]) => !p.length || can(...p)
 export function App() {
   const [path] = useLocation()
   return <><Guard k={path}><Suspense fallback={<Wait />}><Switch>
-    <Route path="/s/:t">{p => <Receipt token={p.t} />}</Route><Route path="/m/:t">{p => <TableMenu token={p.t} />}</Route><Route path="/toko/:s">{p => <Shop slug={p.s} />}</Route><Route path="/pesan-janji/:s">{p => <Book slug={p.s} />}</Route>
+    <Route path="/s/:t">{p => <Receipt token={p.t} />}</Route><Route path="/m/:t">{p => <TableMenu token={p.t} />}</Route><Route path="/toko/:s">{p => <Shop slug={p.s} />}</Route><Route path="/berhenti/:t">{p => <StopPromo token={p.t} />}</Route><Route path="/pesan-janji/:s">{p => <Book slug={p.s} />}</Route>
     <Route><Inside /></Route>
   </Switch></Suspense></Guard><Toasts /></>
 }
@@ -98,7 +98,7 @@ function Shell() {
         <Route path="/meja"><Need p={['meja']} dev={dev}><Tables /></Need></Route><Route path="/pesanan"><Need p={['kasir.jual', 'meja']} dev={dev}><Orders /></Need></Route><Route path="/dapur"><Need p={['dapur', 'meja']} dev={dev}><Kds /></Need></Route>
         <Route path="/riwayat"><Need p={['kasir.jual']} dev={dev}><History /></Need></Route><Route path="/shift"><Need p={['kasir.shift', 'kasir.kas']} dev={dev}><ShiftPage /></Need></Route><Route path="/absen"><Need p={[]} dev={dev}><Clock2 /></Need></Route>
         <Route path="/janji"><Need p={['meja', 'kasir.jual']}><Bookings /></Need></Route><Route path="/produk/*?"><Need p={['produk.lihat']}><Products /></Need></Route><Route path="/stok/*?"><Need p={['stok.lihat', 'stok.ubah', 'stok.beli']}><StockPage /></Need></Route>
-        <Route path="/promo/*?"><Need p={['promo.ubah']}><Promos /></Need></Route><Route path="/pelanggan/*?"><Need p={['pelanggan.lihat']}><Customers /></Need></Route><Route path="/beranda"><Need p={['laporan']}><Dashboard /></Need></Route>
+        <Route path="/promo/*?"><Need p={['promo.ubah']}><Promos /></Need></Route><Route path="/pelanggan/*?"><Need p={['pelanggan.lihat']}><Customers /></Need></Route><Route path="/percakapan"><Need p={['pelanggan.lihat']}><Chats /></Need></Route><Route path="/beranda"><Need p={['laporan']}><Dashboard /></Need></Route>
         <Route path="/laporan/:nama?">{p => <Need p={['laporan', 'keuangan']}><Reports nama={p.nama} /></Need>}</Route><Route path="/keuangan/*?"><Need p={['keuangan']}><Finance /></Need></Route><Route path="/karyawan/*?"><Need p={['karyawan.ubah', 'karyawan.gaji']}><StaffPage /></Need></Route>
         <Route path="/aktivitas"><Need p={['laporan']}><AuditPage /></Need></Route><Route path="/pengaturan/*?"><SettingsPage /></Route>
         <Route>{path === '/' && !dev ? (can('pengaturan') ? <NoDevice go={go} /> : <Redirect to={first} />) : path === '/' ? <Redirect to={first} /> : <Page title="Tidak ditemukan"><Empty title="Halaman ini tidak ada"><Link className="btn" href={first}>Kembali</Link></Empty></Page>}</Route>

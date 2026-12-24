@@ -38,6 +38,7 @@ class PublicService
         return [
             'business' => ['name' => Ctx::business()->name, 'type' => Ctx::business()->type], 'outlet' => ['id' => $o->id, 'name' => $o->name, 'address' => $o->address, 'phone' => $o->phone],
             'settings' => array_intersect_key($s, array_flip(['tax_name', 'tax_bp', 'tax_inclusive', 'service_bp', 'service_base', 'service_channels', 'store_note', 'store_delivery_fee', 'booking_open', 'bank_info'])),
+            'courier' => Courier::provider($s) !== null,
             'pay_online' => (bool) $s['payment_provider'],
             'categories' => \App\Models\Category::orderBy('sort')->orderBy('name')->get(['id', 'name', 'color']),
             'products' => $rows,
@@ -118,13 +119,17 @@ class PublicService
         // Pelanggan yang sudah punya bill di meja ini menambah ke bill yang sama.
         $open = $table ? Order::where('table_id', $table->id)->where('status', 'buka')->where('kind', 'jual')->latest('opened_at')->first() : null;
         $delivery = $channel === 'online' && ! empty($d['address']);
+        $kurir = null;
+        if ($delivery && Courier::provider($s)) {
+            $kurir = Courier::pick($o, (string) ($d['postal'] ?? ''), $lines, (string) ($d['courier'] ?? ''));
+        }
         $owner = User::with('role')->where('active', true)->get()->first(fn ($u) => $u->can_do('pengaturan')) ?? throw new Fail('Toko belum siap menerima pesanan.');
         $day = $now->toDateString();
         $payload = $open ? ['id' => $open->id, 'outlet_id' => $o->id, 'cfg' => $open->cfg, 'discount' => $open->discount, 'delivery_fee' => $open->delivery_fee, 'tip' => $open->tip, 'lines' => $lines] : [
             'id' => (string) Str::uuid7(), 'outlet_id' => $o->id, 'no' => strtoupper(substr($channel, 0, 2)).'-'.$now->format('ymd').'-'.Counter::next("pub-{$o->id}-$day"), 'kind' => 'jual', 'channel' => $channel,
             'stage' => $channel === 'online' ? 'baru' : null, 'table_id' => $table?->id, 'customer_id' => $cust?->id, 'guest_name' => mb_substr((string) ($d['name'] ?? ''), 0, 60) ?: null, 'guest_phone' => $phone,
-            'note' => $d['note'] ?? null, 'queue_no' => $table ? null : Counter::next("antre-{$o->id}-$day"), 'cfg' => self::cfg($s, $channel), 'delivery_fee' => $delivery ? $s['store_delivery_fee'] : 0,
-            'meta' => ['publik' => $channel, 'alamat' => $delivery ? mb_substr($d['address'], 0, 300) : null, 'ambil' => $d['pickup_at'] ?? null], 'lines' => $lines];
+            'note' => $d['note'] ?? null, 'queue_no' => $table ? null : Counter::next("antre-{$o->id}-$day"), 'cfg' => self::cfg($s, $channel), 'delivery_fee' => $kurir ? $kurir['price'] : ($delivery ? $s['store_delivery_fee'] : 0),
+            'meta' => ['publik' => $channel, 'alamat' => $delivery ? mb_substr($d['address'], 0, 300) : null, 'ambil' => $d['pickup_at'] ?? null] + ($kurir ? ['kodepos' => $d['postal'], 'kurir' => $kurir['id'], 'kurir_nama' => $kurir['name']] : []), 'lines' => $lines];
         $order = SaleService::put($payload, $owner);
         Audit::log('pesanan_publik', "Pesanan $channel {$order->no} ".Audit::rp($order->total).($table ? " dari meja {$table->name}" : ''), ['outlet_id' => $o->id, 'subject_type' => 'order', 'subject_id' => $order->id]);
         Hooks::fire('pesanan.baru', ['id' => $order->id, 'no' => $order->no, 'channel' => $channel, 'total' => $order->total]);
@@ -147,10 +152,11 @@ class PublicService
 
         return ['no' => $o->no, 'status' => $o->status, 'stage' => $o->stage, 'kind' => $o->kind, 'channel' => $o->channel, 'queue_no' => $o->queue_no, 'guest_name' => $o->guest_name, 'opened_at' => $o->opened_at?->toIso8601ZuluString(), 'sold_at' => $o->sold_at?->toIso8601ZuluString(),
             'business' => Ctx::business()->name, 'outlet' => $out->only(['name', 'address', 'phone']), 'header' => $s['receipt_header'], 'footer' => $s['receipt_footer'], 'logo' => $s['receipt_logo'], 'timezone' => $s['timezone'],
-            'cfg' => $o->cfg, 'items' => $o->items->where('voided', false)->map(fn ($i) => $i->only(['name', 'unit', 'qty_m', 'price', 'modifiers', 'gross', 'item_discount', 'note', 'kitchen', 'refunded_m']))->values(),
+            'cfg' => $o->cfg, 'items' => $o->items->where('voided', false)->map(fn ($i) => $i->only(['name', 'unit', 'qty_m', 'price', 'modifiers', 'gross', 'item_discount', 'note', 'kitchen', 'refunded_m']) + ['sn' => $i->meta['sn'] ?? null])->values(),
             'totals' => $o->only(['gross', 'item_discount', 'order_discount', 'service', 'tax', 'delivery_fee', 'tip', 'rounding', 'total', 'paid', 'refunded', 'points_earned']),
             'payments' => $o->payments->where('reversed', false)->map(fn ($p) => $p->only(['method', 'amount', 'tendered', 'change']))->values(),
             'history' => $o->meta['riwayat'] ?? [], 'unit' => $o->meta['unit'] ?? null, 'ready_at' => $o->meta['janji_selesai'] ?? null,
+            'shipment' => ($k = \App\Models\Shipment::where('order_id', $o->id)->whereNotIn('status', ['cancelled', 'gagal', 'rejected'])->latest()->first()) ? array_diff_key(Courier::view(Courier::refresh($k)), ['id' => 1, 'order_id' => 1, 'price' => 1]) : null,
             'can_feedback' => $o->status === 'selesai' && ! \App\Models\Feedback::where('order_id', $o->id)->exists()];
     }
 }

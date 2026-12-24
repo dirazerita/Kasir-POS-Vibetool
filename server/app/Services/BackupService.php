@@ -319,7 +319,7 @@ class BackupService
 
         if (is_array($h['pengaturan'] ?? null)) {
             $s = $h['pengaturan'];
-            foreach (['payment_provider', 'edc_provider', 'ppob_provider', 'courier_provider'] as $k) {
+            foreach (['payment_provider', 'edc_provider', 'ppob_provider', 'courier_provider', 'wa_provider', 'ai_provider'] as $k) {
                 if (! $b->is_demo && ($s[$k] ?? '') === 'demo') {
                     unset($s[$k]); // pembayaran tiruan tidak boleh terbawa ke usaha sungguhan
                 }

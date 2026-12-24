@@ -37,7 +37,7 @@ class DemoData
     public static function make(string $type): M\User
     {
         $names = ['resto' => 'Kedai Contoh', 'toko' => 'Toko Contoh', 'jasa' => 'Jasa Contoh'];
-        $set = ['payment_provider' => 'demo', 'edc_provider' => 'demo', 'store_open' => true, 'table_order_open' => true, 'booking_open' => true, 'store_delivery_fee' => 10000, 'receipt_footer' => 'Terima kasih, sampai jumpa lagi'];
+        $set = ['payment_provider' => 'demo', 'edc_provider' => 'demo', 'ppob_provider' => 'demo', 'courier_provider' => 'demo', 'wa_provider' => 'demo', 'ai_provider' => 'demo', 'chat_hours' => 'Setiap hari 08.00 sampai 21.00', 'store_open' => true, 'table_order_open' => true, 'booking_open' => true, 'store_delivery_fee' => 10000, 'receipt_footer' => 'Terima kasih, sampai jumpa lagi'];
         $set += match ($type) {
             'resto' => ['tax_type' => 'pbjt', 'tax_name' => 'Pajak resto', 'tax_bp' => 1000, 'service_bp' => 500],
             'toko' => ['tax_type' => 'ppn', 'tax_name' => 'PPN', 'tax_bp' => 1100, 'tax_inclusive' => true],
@@ -101,6 +101,11 @@ class DemoData
                 $prods[] = M\Product::create(['parent_id' => $kaos->id, 'name' => 'Kaos polos', 'variant_name' => $v, 'category_id' => $kaos->category_id, 'sku' => 'KAOS'.$i, 'price' => 45000, 'cost' => 28000, 'min_stock_m' => 3000]);
             }
             $prods[4]->update(['track_batch' => true]);
+            // Tidak ikut dijual di riwayat contoh, hanya untuk mencoba alurnya.
+            $c = M\Category::create(['name' => 'Pulsa dan tagihan', 'color' => '#7c5cff', 'sort' => 90]);
+            foreach ([['Pulsa contoh 10.000', 'prabayar', 12000, 10400, 'demo10'], ['Token listrik contoh 20.000', 'prabayar', 22000, 20100, 'plndemo20'], ['Tagihan listrik contoh', 'pascabayar', 2500, 0, 'plnpascademo']] as [$nm, $kd, $pr, $cs, $sku]) {
+                M\Product::create(['category_id' => $c->id, 'name' => $nm, 'type' => 'ppob', 'price' => $pr, 'cost' => $cs, 'track_stock' => false, 'online' => false, 'open_price' => $kd === 'pascabayar', 'ppob_kind' => $kd, 'ppob_sku' => $sku]);
+            }
         }
 
         // ---------- pemasok dan stok awal lewat pembelian

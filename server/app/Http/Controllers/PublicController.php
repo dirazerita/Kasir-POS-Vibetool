@@ -60,12 +60,23 @@ class PublicController
 
     public function shopOrder(Request $r, string $slug)
     {
-        $d = $r->validate(['outlet_id' => 'nullable|uuid', 'items' => 'required|array|min:1|max:100', 'name' => 'required|string|max:60', 'phone' => 'required|string|max:30', 'address' => 'nullable|string|max:300', 'note' => 'nullable|string|max:300', 'pickup_at' => 'nullable|string|max:40']);
+        $d = $r->validate(['outlet_id' => 'nullable|uuid', 'items' => 'required|array|min:1|max:100', 'name' => 'required|string|max:60', 'phone' => 'required|string|max:30', 'address' => 'nullable|string|max:300', 'note' => 'nullable|string|max:300', 'pickup_at' => 'nullable|string|max:40', 'postal' => 'nullable|digits:5', 'courier' => 'nullable|string|max:80']);
         $o = $this->store($slug, $d['outlet_id'] ?? null);
         Settings::for($o)['store_open'] || throw new Fail('Toko online sedang tutup.', 403);
         $or = DB::transaction(fn () => PublicService::order($o, 'online', $d));
 
         return ['token' => $or->token, 'no' => $or->no, 'total' => $or->total];
+    }
+
+    /** Ongkir untuk isi keranjang. Beratnya dibaca dari katalog, bukan dari kiriman pembeli. */
+    public function shopRates(Request $r, string $slug)
+    {
+        $d = $r->validate(['outlet_id' => 'nullable|uuid', 'postal' => 'required|digits:5', 'items' => 'required|array|min:1|max:100', 'items.*.product_id' => 'required|uuid', 'items.*.qty' => 'required|integer|between:1,999']);
+        $o = $this->store($slug, $d['outlet_id'] ?? null);
+        Settings::for($o)['store_open'] || throw new Fail('Toko online sedang tutup.', 403);
+        $p = Product::where('active', true)->where('online', true)->whereIn('id', array_column($d['items'], 'product_id'))->get()->keyBy('id');
+
+        return \App\Services\Courier::rates($o, $d['postal'], array_map(fn ($i) => ['product_id' => $i['product_id'], 'qty_m' => $i['qty'] * 1000, 'price' => $p[$i['product_id']]?->price ?? 0, 'name' => $p[$i['product_id']]?->name ?? throw new Fail('Ada barang yang sudah tidak tersedia.')], $d['items']));
     }
 
     public function tableMenu(string $token)

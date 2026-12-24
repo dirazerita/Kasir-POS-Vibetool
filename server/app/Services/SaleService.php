@@ -546,6 +546,9 @@ class SaleService
                 if ($p->track_serial && ! empty($it->meta['serials'])) {
                     StockService::sellSerials($p, $outlet->id, (array) $it->meta['serials'], $o->id);
                 }
+                if ($p->type === 'ppob') {
+                    Ppob::attach($o, $it, $p);
+                }
                 if ($p->package_uses > 0) {
                     if (! $o->customer_id) {
                         throw new Fail("{$p->name} adalah paket prabayar, pilih pelanggannya dulu.");
@@ -698,6 +701,7 @@ class SaleService
         if ($o->refunded > 0 || $o->items->sum('refunded_m') > 0) {
             throw new Fail('Transaksi ini sudah pernah diretur, tidak bisa di-void.');
         }
+        Ppob::guard($o);
         $s = Settings::for($outlet);
         $by = self::approver($actor, 'kasir.void', $d['approvals'] ?? [], 'void', $o->id);
         if (! $by && ! $s['void_needs_approval']) {
@@ -822,6 +826,7 @@ class SaleService
             $part = fn (int $v) => Cart::refundPart($v, $it->qty_m, $it->refunded_m, $q);
             $amt = $part($it->total);
             $restock = (bool) ($l['restock'] ?? true);
+            Ppob::guard($o, [$it->id]);
             $back = 0;
             if ($restock) {
                 $back = StockService::restore("jual|{$it->id}", $q, $it->qty_m, "retur|$id|{$it->id}", ['ref_type' => 'refund', 'ref_id' => $id, 'note' => "Retur {$o->no}", 'at' => $at], $outlet->id);
