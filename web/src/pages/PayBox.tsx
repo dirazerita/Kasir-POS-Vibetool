@@ -96,7 +96,11 @@ export function PayBox({ d, customer, kitchen, onClose, onDone, exchange, deposi
 }
 /** Ucapkan pembayaran masuk, pengganti kotak suara. */
 export function say(n: number) {
-  if (localStorage.getItem('suara') === '0' || !('speechSynthesis' in window)) return
-  const u = new SpeechSynthesisUtterance(`Pembayaran ${num(n).replace(/\./g, '')} rupiah diterima`)
+  if (localStorage.getItem('suara') !== '0') speak(`Pembayaran ${num(n).replace(/\./g, '')} rupiah diterima`)
+}
+export function speak(t: string) {
+  if (window.KasirBridge?.say) return window.KasirBridge.say(t)
+  if (!('speechSynthesis' in window)) return
+  const u = new SpeechSynthesisUtterance(t)
   u.lang = 'id-ID'; speechSynthesis.speak(u)
 }

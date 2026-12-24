@@ -10,7 +10,7 @@ import { cx, local, num, qty, rp } from '../lib/util'
 import { Empty, F, Load, Text, useLoad } from '../ui/kit'
 import { pname } from '../ui/pickers'
 import { beep } from './Kds'
-import { Qr } from './PayBox'
+import { Qr, speak } from './PayBox'
 import { MenuApp } from './Public'
 
 /** Layar yang menghadap pembeli: jendela kedua di perangkat kasir yang sama. */
@@ -29,7 +29,7 @@ export function QueueDisplay() {
   const o = useLiveQuery(async () => (await db.orders.where('status').anyOf(['buka', 'selesai']).toArray()).filter(x => x.queue_no && local(new Date(x.opened_at)).biz === today && x.items.some(l => !l.voided && l.kitchen && l.kitchen !== 'saji')), [today])
   useEffect(() => { setPoll(4000); return () => setPoll(15000) }, [])
   const ready = (o ?? []).filter(x => x.stage === 'siap' || x.items.filter(l => !l.voided && l.kitchen).every(l => ['siap', 'saji'].includes(l.kitchen!))), wait = (o ?? []).filter(x => !ready.includes(x)), key = ready.map(x => x.id).join()
-  useEffect(() => { for (const x of ready) if (!last.current.has(x.id)) { if (on) { beep(2); try { const u = new SpeechSynthesisUtterance(`Antrean nomor ${x.queue_no}, silakan diambil`); u.lang = 'id-ID'; speechSynthesis.speak(u) } catch { /* tanpa suara */ } } last.current.add(x.id) } }, [key, on])
+  useEffect(() => { for (const x of ready) if (!last.current.has(x.id)) { if (on) { beep(2); speak(`Antrean nomor ${x.queue_no}, silakan diambil`) } last.current.add(x.id) } }, [key, on])
   const Col = ({ t, l, k }: { t: string; l: any[]; k?: boolean }) => <div className="card" style={k ? { background: 'var(--brand)', color: 'var(--on-brand)' } : undefined}><h1 style={{ fontSize: 30, marginBottom: 18 }}>{t}</h1><div className="row wrap" style={{ gap: 18 }}>{l.sort((a, b) => a.queue_no - b.queue_no).map(x => <span key={x.id} style={{ fontSize: k ? 72 : 48, fontWeight: 800, minWidth: 110, textAlign: 'center' }}>{x.queue_no}</span>)}</div>{!l.length && <p style={{ opacity: .7 }}>Belum ada</p>}</div>
   return <div style={{ height: '100dvh', display: 'grid', gridTemplateColumns: '1fr 1.3fr', gap: 18, padding: 18 }}><Col t="Sedang disiapkan" l={wait} /><Col t="Silakan diambil" l={ready} k />{!on && <button className="btn" style={{ position: 'fixed', bottom: 14, left: 14 }} onClick={() => so(true)}>Nyalakan suara</button>}</div>
 }

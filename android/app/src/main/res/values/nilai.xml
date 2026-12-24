@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nama">Kasir Vibetool</string>
+    <color name="nila">#27357E</color>
+    <style name="Tema" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/nila</item>
+        <item name="android:colorAccent">@color/nila</item>
+        <item name="android:statusBarColor">@color/nila</item>
+        <item name="android:windowBackground">@color/nila</item>
+    </style>
+</resources>

@@ -68,12 +68,17 @@ class SyncService
                     return ['id' => $id, 'status' => 'ok', 'result' => $res];
                 }, 3);
             } catch (Fail $e) {
-                DB::transaction(function () use ($dev, $op, $id, $e) {
-                    if (! DB::table('sync_ops')->where('id', $id)->exists()) {
-                        self::record($dev, $op, $id, 'ditolak', null, $e->getMessage());
-                    }
-                });
-                $out[] = ['id' => $id, 'status' => 'ditolak', 'error' => $e->getMessage()];
+                try {
+                    DB::transaction(function () use ($dev, $op, $id, $e) {
+                        if (! DB::table('sync_ops')->where('id', $id)->exists()) {
+                            self::record($dev, $op, $id, 'ditolak', null, $e->getMessage());
+                        }
+                    }, 3);
+                    $out[] = ['id' => $id, 'status' => 'ditolak', 'error' => $e->getMessage()];
+                } catch (\Throwable $x) {
+                    Log::error("sync $id: penolakan belum tercatat, {$x->getMessage()}");
+                    $out[] = ['id' => $id, 'status' => 'coba_lagi', 'error' => 'Server sedang bermasalah, akan dicoba lagi.'];
+                }
             } catch (\Throwable $e) {
                 // Kesalahan server: perangkat menyimpan operasi ini dan mencoba lagi.
                 Log::error('sync '.$op['type'].' '.$id.': '.$e->getMessage(), ['exception' => $e]);

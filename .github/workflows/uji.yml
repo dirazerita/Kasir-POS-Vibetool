@@ -1,0 +1,101 @@
+name: Uji dan rakit
+on:
+  push:
+  workflow_dispatch:
+concurrency: { group: "${{ github.ref }}", cancel-in-progress: true }
+permissions: { contents: read }
+
+jobs:
+  server:
+    name: Server (${{ matrix.db }})
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { db: [sqlite, mysql] } }
+    services:
+      mysql:
+        image: ${{ matrix.db == 'mysql' && 'mysql:8.4' || '' }}
+        env: { MYSQL_DATABASE: kasir, MYSQL_ROOT_PASSWORD: uji }
+        ports: ["3306:3306"]
+        options: --health-cmd="mysqladmin ping -puji" --health-interval=5s --health-timeout=5s --health-retries=20
+    env: { DB_CONNECTION: "${{ matrix.db }}", DB_HOST: 127.0.0.1, DB_USERNAME: root, DB_PASSWORD: uji, DB_DATABASE: "${{ matrix.db == 'mysql' && 'kasir' || ':memory:' }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: "8.3", extensions: "gd, pdo_mysql, pdo_sqlite, mbstring, bcmath", coverage: none }
+      - run: composer install --no-interaction --prefer-dist --no-progress
+        working-directory: server
+      - run: cp .env.example .env && php artisan key:generate
+        working-directory: server
+      - run: vendor/bin/phpunit
+        working-directory: server
+      - name: Beberapa kasir serentak
+        run: |
+          export POS_LIMIT_FACTOR=100 APP_ENV=local
+          if [ "$DB_CONNECTION" = sqlite ]; then export DB_DATABASE="$RUNNER_TEMP/uji.sqlite"; touch "$DB_DATABASE"; fi
+          (cd server && php artisan migrate:fresh --force -q)
+          (cd server/public && PHP_CLI_SERVER_WORKERS=12 php -S 127.0.0.1:8123 -t . ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php > "$RUNNER_TEMP/server.log" 2>&1 &)
+          sleep 3
+          node tools/uji-serentak.mjs || { tail -c 4000 server/storage/logs/*.log; exit 1; }
+
+  web:
+    name: Web, uji di browser, dan paket hosting
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: "8.3", extensions: "gd, pdo_sqlite, mbstring, bcmath", coverage: none }
+      - run: npm ci
+        working-directory: web
+      - run: npx tsc --noEmit && npx vitest run && npm run build
+        working-directory: web
+      - run: composer install --no-interaction --prefer-dist --no-progress && cp .env.example .env && php artisan key:generate
+        working-directory: server
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      - run: npx playwright test
+        working-directory: web
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: hasil-uji-browser, path: web/test-results }
+      - name: Rakit paket siap unggah ke hosting
+        run: sh tools/rakit-hosting.sh "$RUNNER_TEMP/paket"
+      - uses: actions/upload-artifact@v4
+        with: { name: kasir-vibetool-hosting, path: "${{ runner.temp }}/paket", include-hidden-files: true }
+
+  android:
+    name: Aplikasi Android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug
+        working-directory: android
+      - uses: actions/upload-artifact@v4
+        with: { name: kasir-vibetool-android-uji, path: android/app/build/outputs/apk/debug/*.apk }
+
+  windows:
+    name: Aplikasi Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+        working-directory: desktop
+      - run: npm test
+        working-directory: desktop
+      - name: Skrip cetak bisa dimuat
+        shell: pwsh
+        run: |
+          'x' | Set-Content uji.bin
+          $o = powershell -NoProfile -ExecutionPolicy Bypass -File desktop/cetak-mentah.ps1 -Printer 'TidakAda' -Berkas uji.bin 2>&1 | Out-String
+          if ($o -notmatch 'Printer tidak bisa dibuka') { Write-Host $o; exit 1 }
+          exit 0
+      - run: npm run dist
+        working-directory: desktop
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: "false" }
+      - uses: actions/upload-artifact@v4
+        with: { name: kasir-vibetool-windows, path: desktop/dist/*.exe }

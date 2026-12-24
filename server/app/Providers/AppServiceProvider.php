@@ -17,6 +17,7 @@ class AppServiceProvider extends ServiceProvider
             URL::forceScheme('https');
         }
         $who = fn (Request $r) => $r->bearerToken() ? sha1($r->bearerToken()) : $r->ip();
+        \Illuminate\Database\Connection::resolverFor('sqlite', fn (...$a) => new \App\Database\SqliteConnection(...$a));
         $k = max(1, (int) config('pos.limit_factor')); // hanya dinaikkan untuk uji otomatis
         RateLimiter::for('masuk', fn (Request $r) => [Limit::perMinute($k * 10)->by($r->ip()), Limit::perMinute($k * 6)->by('e'.strtolower((string) $r->input('email', $r->ip())))]);
         RateLimiter::for('pin', fn (Request $r) => Limit::perMinute(20)->by($who($r)));

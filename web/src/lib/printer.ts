@@ -3,7 +3,7 @@ import type { Row } from './receipt'
 
 /** Sambungan ke printer. Aplikasi Android dan Windows menyediakan window.KasirBridge; browser memakai Bluetooth LE, USB, atau serial. */
 export interface PrinterCfg { id: string; name: string; via: 'bridge' | 'ble' | 'usb' | 'serial' | 'sistem'; address: string; width: number; cut: boolean; drawer: boolean; receipt: boolean; stations: string[]; label?: boolean }
-interface Bridge { platform: string; version?: string; list(): string | Promise<string>; print(address: string, base64: string): string | Promise<string>; printHtml?(address: string, html: string): Promise<string> }
+interface Bridge { platform: string; version?: string; list(): string | Promise<string>; print(address: string, base64: string): string | Promise<string>; printHtml?(address: string, html: string): Promise<string>; say?(text: string): void }
 declare global { interface Window { KasirBridge?: Bridge } interface Navigator { bluetooth?: any; usb?: any } }
 
 const nav = navigator as any
@@ -72,18 +72,20 @@ export async function fillQr(root: ParentNode) {
   const QR = (await import('qrcode')).default
   for (const i of root.querySelectorAll<HTMLImageElement>('img[data-qr]')) i.src = await QR.toDataURL(i.dataset.qr!, { margin: 1, width: 220 })
 }
-export async function printSystem(rows: Row[], width = 32, copies = 1) { return printHtml(html(rows, width).repeat(copies)) }
-export async function printHtml(h: string) {
+export async function printSystem(rows: Row[], width = 32, address = '') { return printHtml(html(rows, width), address) }
+export async function printHtml(h: string, address = '') {
   const f = Object.assign(document.createElement('iframe'), { style: 'position:fixed;width:0;height:0;border:0;left:-99px' })
   document.body.append(f)
   f.contentDocument!.body.innerHTML = h
   await fillQr(f.contentDocument!)
+  const b = bridge()
+  if (b?.printHtml) { for (const i of f.contentDocument!.images) i.setAttribute('src', i.src); const r = await b.printHtml(address, f.contentDocument!.documentElement.outerHTML); f.remove(); if (r !== 'ok') throw new Error(r); return }
   await Promise.all([...f.contentDocument!.images].map(i => i.decode().catch(() => {})))
   f.contentWindow!.focus(); f.contentWindow!.print()
   setTimeout(() => f.remove(), 60000)
 }
 export async function printTo(p: PrinterCfg, rows: Row[], drawer = false) {
-  if (p.via === 'sistem') return bridge()?.printHtml && p.address ? void (await bridge()!.printHtml!(p.address, html(rows, p.width))) : printSystem(rows, p.width)
+  if (p.via === 'sistem') return printSystem(rows, p.width, p.address)
   const images = new Map()
   for (const r of rows) if (r.t === 'logo') await raster(r.v, p.width > 40 ? 384 : 256).then(x => images.set(r.v, x)).catch(() => {})
   return send(p, encode(rows, { width: p.width, cut: p.cut, drawer: drawer && p.drawer, images }))

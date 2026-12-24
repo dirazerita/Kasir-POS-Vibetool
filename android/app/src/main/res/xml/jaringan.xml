@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- http diizinkan karena server boleh dipasang di komputer toko, misalnya http://192.168.1.10. Untuk server di internet pakai https. -->
+<network-security-config><base-config cleartextTrafficPermitted="true" /></network-security-config>

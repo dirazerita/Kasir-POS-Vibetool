@@ -1,0 +1,9 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>Kasir Vibetool</title>
+<style>body{margin:0;height:100vh;display:grid;place-items:center;background:#f4f2ea;color:#1c2036;font:16px system-ui}form{background:#fffefb;border:1px solid #dcd8ca;border-radius:16px;padding:28px;width:380px;display:grid;gap:12px}h1{font-size:22px;margin:0}p{margin:0;color:#666a80}input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #dcd8ca}button{background:#27357e;color:#fff;font-weight:700;border:0;cursor:pointer}#e{color:#b3372a}</style>
+<form id="f"><h1>Alamat server kasir</h1><p id="t">Isi alamat tempat Kasir Vibetool dipasang.</p><input id="s" placeholder="kasir.tokoanda.com" autofocus aria-label="Alamat server"><p id="e" role="alert"></p><button>Sambungkan</button></form>
+<script>
+const q = new URLSearchParams(location.search), $ = i => document.getElementById(i)
+$('s').value = q.get('server') || ''
+if (q.get('gagal')) $('t').textContent = 'Server belum terjangkau (' + q.get('gagal') + '). Aplikasi perlu internet saat dibuka pertama kali.'
+$('f').onsubmit = e => { e.preventDefault(); const v = $('s').value.trim(); document.title = 'server=' + v; setTimeout(() => { $('e').textContent = 'Alamat tidak dikenali.'; document.title = 'Kasir Vibetool' }, 1500) }
+</script></html>

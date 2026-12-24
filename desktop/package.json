@@ -1,0 +1,19 @@
+{
+  "name": "kasir-vibetool-desktop",
+  "productName": "Kasir Vibetool",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kasir Vibetool untuk Windows",
+  "author": "Vibetool",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "test": "node --test", "dist": "electron-builder --win --publish never" },
+  "devDependencies": { "electron": "^45.8.0", "electron-builder": "^26.0.0" },
+  "build": {
+    "appId": "id.vibetool.kasir",
+    "files": ["*.js", "*.html", "ikon.png"],
+    "extraResources": [{ "from": "cetak-mentah.ps1", "to": "cetak-mentah.ps1" }],
+    "directories": { "output": "dist" },
+    "win": { "target": ["nsis"], "icon": "ikon.png" },
+    "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true, "artifactName": "KasirVibetool-Setup-${version}.exe" }
+  }
+}
