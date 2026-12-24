@@ -217,7 +217,7 @@ class MoneyController
         $d = $r->validate(['supplier_id' => 'required|uuid', 'amount' => 'required|integer|min:1', 'method' => 'required|in:brankas,transfer,pemilik']);
         $n = \App\Models\Supplier::whereKey($d['supplier_id'])->value('name') ?? throw new Fail('Pemasok tidak ditemukan.');
         $id = (string) Str::uuid7();
-        Books::post("titip|$id", Settings::today(), "Bayar titipan $n", ['2109' => $d['amount'], Books::cashAccount($d['method']) => -$d['amount']], null, 'titipan', $id);
+        Books::post("titip|$id", Settings::today(), "Bayar titipan $n", ['2109' => $d['amount'], Books::cashAccount($d['method']) => -$d['amount']], null, 'titipan', $d['supplier_id']);
 
         return ['ok' => true];
     }

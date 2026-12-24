@@ -153,9 +153,18 @@ class PublicController
         return ['token' => $b->token, 'status' => $b->status];
     }
 
-    /** Layar antrean dan pengecek harga dipanggil dengan token perangkat, lihat routes. */
-    public function manifest()
+    /** Mesin pesan sendiri di dalam toko: memakai token perangkat, bayar di kasir atau lewat QRIS. */
+    public function kiosk()
     {
-        return ['name' => config('app.name')];
+        return PublicService::catalog(Outlet::find(Ctx::$device->outlet_id), 'kiosk');
+    }
+
+    public function kioskOrder(Request $r)
+    {
+        $d = $r->validate(['items' => 'required|array|min:1|max:100', 'name' => 'nullable|string|max:60', 'phone' => 'nullable|string|max:30', 'note' => 'nullable|string|max:300']);
+        $o = Outlet::find(Ctx::$device->outlet_id);
+        $or = DB::transaction(fn () => PublicService::order($o, 'kiosk', $d));
+
+        return ['token' => $or->token, 'no' => $or->no, 'total' => $or->total, 'queue_no' => $or->queue_no];
     }
 }

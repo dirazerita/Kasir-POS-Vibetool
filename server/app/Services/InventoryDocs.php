@@ -213,9 +213,9 @@ class InventoryDocs
                 foreach ($items as &$l) {
                     $p = self::prod($l);
                     $q = self::base($l);
-                    $got = isset($l['received_m']) && $l['received_m'] > 0 ? min($q, (int) $l['received_m']) : $q;
+                    $got = ! empty($l['counted']) ? min($q, (int) $l['received_m']) : $q;
                     $unit = Cart::mulDiv($l['value'], 1000, $q);
-                    $v = StockService::move($doc->to_outlet_id, $p, $got, 'terima', "trm|{$l['id']}", ['unit_cost' => $unit] + $ref);
+                    $v = $got === 0 ? 0 : StockService::move($doc->to_outlet_id, $p, $got, 'terima', "trm|{$l['id']}", ['unit_cost' => $unit] + $ref);
                     $j['1104'] = ($j['1104'] ?? 0) + $v - $l['value']; // yang hilang di jalan atau selisih pembulatan
                     $l['received_m'] = $got;
                     if (! empty($l['serials'])) {

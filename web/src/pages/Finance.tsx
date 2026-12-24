@@ -1,0 +1,80 @@
+import { useMemo, useState } from 'react'
+import { useLocation } from 'wouter'
+import { del, get, post } from '../lib/api'
+import { outletId, useSession } from '../lib/session'
+import type { Product } from '../lib/types'
+import { local, num, rp, sumBy, tgl } from '../lib/util'
+import { METHODS } from '../lib/pos'
+import { anyDate, anyNum, readSheet } from '../lib/xlsx'
+import { Crud, editBox, Range, useR } from '../ui/crud'
+import { Act, ask, confirmBox, exportXlsx, F, fail, Load, Modal, Money, Page, Sel, Tabs, Tag, Tbl, Text, toast, useLoad } from '../ui/kit'
+import { Rows } from './Products'
+import { PurchBox } from './Stock'
+
+const PAY: [string, string][] = [['brankas', 'Kas besar / brankas'], ['transfer', 'Rekening bank'], ['pemilik', 'Uang pribadi pemilik']]
+const month = () => ({ from: local().date.slice(0, 8) + '01', to: local().date, outlet: '' })
+export function Finance() {
+  const [path, go] = useLocation(), tab = path.split('/')[2] ?? '', [r, sr] = useState(month())
+  return <Page title="Keuangan"><Tabs value={tab} onChange={t => go('/keuangan' + (t ? '/' + t : ''))} items={[['', 'Laba rugi'], ['pengeluaran', 'Pengeluaran'], ['neraca', 'Neraca'], ['jurnal', 'Jurnal'], ['utang', 'Utang'], ['bank', 'Cocokkan bank'], ['titipan', 'Barang titipan'], ['akun', 'Akun']]} />
+    {!['utang', 'akun', 'neraca'].includes(tab) && <Range v={r} on={sr} />}{tab === 'neraca' && <Range one v={r} on={sr} />}
+    {tab === '' && <PL r={r} />}{tab === 'pengeluaran' && <Exp r={r} />}{tab === 'neraca' && <Balance r={r} />}{tab === 'jurnal' && <Journal r={r} />}{tab === 'utang' && <Payables />}{tab === 'bank' && <Bank r={r} />}{tab === 'titipan' && <Consign r={r} />}
+    {tab === 'akun' && <Crud name="accounts" one="akun" write={['keuangan']} filter={a => !!a.code} hint="Akun bawaan tidak bisa diubah. Tambahkan akun sendiri, misalnya Biaya iklan." cols={[{ h: 'Kode', v: a => a.code }, { h: 'Nama', v: a => <b>{a.name}</b> }, { h: 'Jenis', v: a => a.type }, { h: '', v: a => (a.system ? <Tag>bawaan</Tag> : null) }]} f={[{ k: 'code', l: 'Kode (4 sampai 6 angka)', req: true }, { k: 'name', l: 'Nama', req: true }, { k: 'type', l: 'Jenis', t: 'sel', req: true, o: [['beban', 'Beban'], ['aset', 'Aset'], ['utang', 'Utang'], ['modal', 'Modal'], ['pendapatan', 'Pendapatan']] }]} def={{ type: 'beban' }} />}
+  </Page>
+}
+const L = ({ k, v, b, sub }: { k: string; v: number; b?: boolean; sub?: boolean }) => <div className="row sb" style={{ padding: '5px 0', paddingLeft: sub ? 14 : 0, fontWeight: b ? 750 : 500, borderTop: b ? '1px solid var(--line)' : 0 }}><span>{k}</span><span className={v < 0 ? 'bad' : ''}>{rp(v)}</span></div>
+function PL({ r }: { r: any }) {
+  const l = useLoad(() => get('/reports/laba_rugi', r), [r]), d = l.data
+  return <Load q={l}>{d && <div className="card" style={{ maxWidth: 620 }}><h2>Laba rugi</h2><p className="mut sm">{tgl(r.from)} sampai {tgl(r.to)}</p>{d.rows.filter((x: any) => x.type === 'pendapatan').map((x: any) => <L key={x.code} k={x.name} v={x.amount} sub />)}<L k="Pendapatan" v={d.revenue} b /><L k="Modal barang terjual" v={-d.cogs} sub /><L k="Laba kotor" v={d.gross_profit} b />{d.rows.filter((x: any) => x.type === 'beban' && !x.code.startsWith('51')).map((x: any) => <L key={x.code} k={x.name} v={-x.amount} sub />)}<L k="Laba bersih" v={d.net_profit} b /><button className="btn sm" onClick={() => exportXlsx('laba-rugi', [{ h: 'Kode', v: (x: any) => x.code }, { h: 'Akun', v: (x: any) => x.name }, { h: 'Jumlah', v: (x: any) => x.amount }], [...d.rows, { code: '', name: 'Laba bersih', amount: d.net_profit }])}>Ekspor Excel</button></div>}</Load>
+}
+function Balance({ r }: { r: any }) {
+  const l = useLoad(() => get('/reports/neraca', r), [r]), d = l.data
+  return <Load q={l}>{d && <div className="split"><div className="card"><h2>Aset</h2>{d.assets.map((x: any) => <L key={x.code} k={x.name} v={x.amount} sub />)}<L k="Total aset" v={d.total_assets} b /></div><div className="card"><h2>Utang dan modal</h2>{[...d.liabilities, ...d.equity].map((x: any) => <L key={x.code} k={x.name} v={x.amount} sub />)}<L k="Total utang dan modal" v={d.total_liabilities + d.total_equity} b />{d.balanced ? <Tag k="ok">seimbang</Tag> : <Tag k="bad">tidak seimbang</Tag>}</div></div>}</Load>
+}
+function Exp({ r }: { r: any }) {
+  const l = useLoad(() => get<any[]>('/expenses', r), [r]), acc = useR('accounts'), s = useSession()
+  const add = () => editBox({ title: 'Catat pengeluaran', v: { date: local().date, method: 'brankas', outlet_id: outletId() }, f: [{ k: 'amount', l: 'Jumlah', t: 'money', req: true }, { k: 'account_id', l: 'Untuk apa', t: 'sel', req: true, o: (acc.data ?? []).filter(a => (a.type === 'beban' && !a.code.startsWith('51')) || (a.type === 'aset' && a.code >= '1200')).sort((a, b) => a.code.localeCompare(b.code)) }, { k: 'method', l: 'Dibayar dari', t: 'sel', req: true, o: PAY, h: 'Dari laci kasir? Catat di Shift dan kas.' }, { k: 'date', l: 'Tanggal', t: 'date', req: true }, ...(s.me!.outlets.length > 1 ? [{ k: 'outlet_id', l: 'Outlet', t: 'sel', req: true, o: s.me!.outlets } as any] : []), { k: 'note', l: 'Catatan', full: true }], save: async v => { const x = await post('/expenses', v); l.reload(); return x } })
+  return <Load q={l}><div className="row"><span className="grow">Total <b>{rp(sumBy(l.data ?? [], x => x.amount))}</b></span><button className="btn pri" onClick={add}>Catat pengeluaran</button></div><Tbl name="pengeluaran" rows={l.data ?? []} empty="Belum ada pengeluaran" cols={[{ h: 'Tanggal', v: x => tgl(x.date) }, { h: 'Untuk', v: x => <><b>{x.account}</b><br /><small className="mut">{x.note}</small></>, x: x => `${x.account} ${x.note ?? ''}` }, { h: 'Dari', hide: true, v: x => ({ tunai: 'Laci kasir', brankas: 'Brankas', transfer: 'Bank', pemilik: 'Pemilik' })[x.method as string] ?? x.method }, { h: 'Jumlah', r: true, v: x => rp(x.amount), x: x => x.amount }, { h: '', v: x => <Act className="btn sm gh" onClick={async () => { if (await confirmBox('Hapus pengeluaran?', `${x.account} ${rp(x.amount)}`, 'Hapus', true)) { await del(`/expenses/${x.id}`); l.reload() } }}>Hapus</Act> }]} /></Load>
+}
+function Journal({ r }: { r: any }) {
+  const l = useLoad(() => get<any[]>('/reports/buku_besar', r), [r]), acc = useR('accounts')
+  const flat = useMemo(() => (l.data ?? []).flatMap(j => j.lines.map((x: any) => ({ date: j.date, memo: j.memo, ...x }))), [l.data])
+  return <Load q={l}><div className="row"><span className="grow mut sm">Semua penjualan, pembelian, stok, dan gaji dijurnal otomatis.</span><button className="btn" onClick={() => exportXlsx('jurnal', [{ h: 'Tanggal', v: (x: any) => x.date }, { h: 'Keterangan', v: (x: any) => x.memo }, { h: 'Kode', v: (x: any) => x.code }, { h: 'Akun', v: (x: any) => x.name }, { h: 'Debit', v: (x: any) => x.debit }, { h: 'Kredit', v: (x: any) => x.credit }], flat)}>Ekspor Excel</button><button className="btn pri" onClick={() => ask<void>(d => <JBox acc={acc.data ?? []} onClose={() => { d(null); l.reload() }} />)}>Jurnal manual</button></div>
+    <div className="card p0"><div className="tw"><table className="t"><thead><tr><th>Tanggal</th><th>Akun</th><th className="r">Debit</th><th className="r">Kredit</th></tr></thead><tbody>{(l.data ?? []).slice(0, 150).flatMap(j => j.lines.map((x: any, i: number) => <tr key={j.id + i}><td>{i === 0 && <>{tgl(j.date)}<br /><small className="mut">{j.memo}</small></>}</td><td>{x.code} {x.name}</td><td className="r">{x.debit ? num(x.debit) : ''}</td><td className="r">{x.credit ? num(x.credit) : ''}</td></tr>))}</tbody></table></div></div></Load>
+}
+function JBox({ acc, onClose }: { acc: any[]; onClose: () => void }) {
+  const [v, s] = useState<any>({ date: local().date, memo: '', lines: [{ debit: 0, credit: 0 }, { debit: 0, credit: 0 }] }), d = sumBy(v.lines, (x: any) => x.debit || 0), c = sumBy(v.lines, (x: any) => x.credit || 0), o = [...acc].sort((a, b) => a.code.localeCompare(b.code)).map(a => [a.id, `${a.code} ${a.name}`] as [string, string])
+  return <Modal title="Jurnal manual" size={3} onClose={onClose} footer={<><span className={d === c ? 'ok' : 'bad'}>{d === c ? 'Seimbang' : `Selisih ${rp(Math.abs(d - c))}`}</span><Act className="btn pri" disabled={d !== c || !d || !v.memo} onClick={async () => { await post('/journals', v); toast('Jurnal tersimpan'); onClose() }}>Simpan</Act></>}><div className="grid2"><F label="Tanggal"><Text type="date" value={v.date} onChange={x => s({ ...v, date: x })} /></F><F label="Keterangan"><Text value={v.memo} onChange={x => s({ ...v, memo: x })} placeholder="Contoh: setoran modal" /></F></div><Rows list={v.lines} on={x => s({ ...v, lines: x })} add={{ debit: 0, credit: 0 }} addBtn="Tambah baris" empty="" render={(x, up) => <><div style={{ flex: '2 1 200px' }}><Sel aria-label="Akun" value={x.account_id} onChange={a => up({ account_id: a })} options={o} empty="Pilih akun" /></div><div style={{ flex: '1 1 120px' }}><Money aria-label="Debit" value={x.debit} onChange={n => up({ debit: n, credit: 0 })} /></div><div style={{ flex: '1 1 120px' }}><Money aria-label="Kredit" value={x.credit} onChange={n => up({ credit: n, debit: 0 })} /></div></>} /></Modal>
+}
+function Payables() {
+  const l = useLoad(() => get<any[]>('/reports/utang'), []), pur = useLoad(() => get<any[]>('/purchases').catch(() => []), []), prods = useR<Product>('products')
+  return <Load q={l}><p>Total utang <b>{rp(sumBy(l.data ?? [], x => x.left))}</b></p><Tbl name="utang" rows={l.data ?? []} empty="Tidak ada utang ke pemasok" onRow={r => { const p = pur.data?.find(x => x.id === r.id); if (p) ask<void>(d => <PurchBox p={p} prods={prods.data ?? []} onClose={() => { d(null); l.reload(); pur.reload() }} />) }} cols={[{ h: 'Nota', v: r => <><b>{r.no}</b><br /><small className="mut">{r.supplier}</small></>, x: r => `${r.no} ${r.supplier}` }, { h: 'Jatuh tempo', v: r => <span className={r.overdue ? 'bad b' : ''}>{r.due_date ? tgl(r.due_date) : '-'}</span>, x: r => r.due_date }, { h: 'Total', r: true, hide: true, v: r => rp(r.total), x: r => r.total }, { h: 'Sisa', r: true, v: r => <b>{rp(r.left)}</b>, x: r => r.left }]} /></Load>
+}
+function Consign({ r }: { r: any }) {
+  const l = useLoad(() => get<any[]>('/reports/konsinyasi', r), [r])
+  return <Load q={l}><Tbl name="titipan" rows={l.data ?? []} empty="Belum ada barang titipan yang terjual. Tandai pemasok sebagai penitip, lalu pilih di produknya." cols={[{ h: 'Penitip', v: x => <b>{x.name}</b>, x: x => x.name }, { h: 'Terjual', r: true, v: x => num((x.qty_m ?? 0) / 1000) }, { h: 'Hak penitip', r: true, hide: true, v: x => rp(x.owed), x: x => x.owed }, { h: 'Belum dibayar', r: true, v: x => <b>{rp(x.left)}</b>, x: x => x.left }, { h: '', v: x => <Act className="btn sm" onClick={async () => { if (await editBox({ title: `Bayar ${x.name}`, v: { supplier_id: x.supplier_id, amount: Math.max(0, x.left), method: 'transfer' }, f: [{ k: 'amount', l: 'Jumlah', t: 'money', req: true }, { k: 'method', l: 'Dari', t: 'sel', req: true, o: PAY }], save: v => post('/consignors/pay', v) })) l.reload() }}>Bayar</Act> }]} /></Load>
+}
+function Bank({ r }: { r: any }) {
+  const l = useLoad(() => get('/bank', r), [r]), lines: any[] = l.data?.lines ?? [], pays: any[] = l.data?.payments ?? []
+  const load = async (f?: File) => {
+    if (!f) return
+    try {
+      const rows = await readSheet(f), h = Object.keys(rows[0] ?? {}), m = await ask<any>(d => <BankMap h={h} rows={rows} done={d} />)
+      if (!m) return
+      const out = rows.map(x => { const db = m.debit ? anyNum(x[m.debit]) ?? 0 : 0, cr = m.credit ? anyNum(x[m.credit]) ?? 0 : 0, a = m.amount ? (anyNum(x[m.amount]) ?? 0) * (m.kind && /db|debit|keluar|d$/i.test(String(x[m.kind] ?? '')) ? -1 : 1) : cr - db; return { date: anyDate(x[m.date]), amount: Math.round(a), description: m.desc ? String(x[m.desc] ?? '').slice(0, 250) : null } }).filter(x => x.date && x.amount)
+      if (!out.length) throw new Error('Tidak ada baris yang bisa dibaca. Periksa pilihan kolomnya.')
+      const res = await post('/bank/import', { rows: out }); toast(`${res.imported} mutasi masuk, ${res.matched} langsung cocok`); l.reload()
+    } catch (e) { fail(e) }
+  }
+  return <><div className="row wrap"><span className="grow mut sm" style={{ minWidth: 220 }}>Unggah mutasi rekening (Excel atau CSV dari internet banking). Pembayaran nontunai dicocokkan otomatis menurut jumlah dan tanggal.</span><label className="btn pri">Unggah mutasi<input type="file" hidden accept=".xlsx,.csv,.txt" onChange={e => { load(e.target.files?.[0]); e.target.value = '' }} /></label></div>
+    <Load q={l}><div className="split"><div className="col"><h2>Mutasi bank ({lines.filter(x => x.status === 'belum').length} belum cocok)</h2><Tbl rows={lines} empty="Belum ada mutasi di tanggal ini" onRow={x => x.amount > 0 && ask<void>(d => <Match x={x} pays={pays} onClose={() => { d(null); l.reload() }} />)} cols={[{ h: 'Tanggal', v: x => tgl(x.date) }, { h: 'Keterangan', v: x => <small>{x.description}</small> }, { h: 'Jumlah', r: true, v: x => <span className={x.amount < 0 ? 'bad' : ''}>{rp(x.amount)}</span> }, { h: '', v: x => <Tag k={x.status === 'cocok' ? 'ok' : x.status === 'belum' && x.amount > 0 ? 'warn' : undefined}>{x.amount < 0 ? 'keluar' : x.status}</Tag> }]} /></div>
+      <div className="col"><h2>Pembayaran yang belum terlihat di bank ({pays.length})</h2><Tbl rows={pays} empty="Semua pembayaran sudah cocok" cols={[{ h: 'Tanggal', v: x => tgl(x.business_date) }, { h: 'Cara', v: x => METHODS[x.method] ?? x.method }, { h: 'Masuk ke bank', r: true, v: x => rp(x.amount - x.fee) }]} /></div></div></Load></>
+}
+function BankMap({ h, rows, done }: { h: string[]; rows: any[]; done: (v: any) => void }) {
+  const g = (re: RegExp) => h.find(x => re.test(x)), [m, s] = useState<any>({ date: g(/tanggal|date|tgl/i), desc: g(/keterangan|desc|uraian|berita/i), credit: g(/kredit|credit|masuk/i), debit: g(/debit|debet|keluar/i), amount: g(/kredit|credit/i) ? undefined : g(/jumlah|amount|nominal|mutasi/i) })
+  const f = (k: string, l: string) => <F label={l}><Sel value={m[k]} onChange={x => s({ ...m, [k]: x || undefined })} options={h.map(x => [x, x] as [string, string])} empty="Tidak ada" /></F>
+  return <Modal title="Cocokkan kolom mutasi" size={2} onClose={() => done(null)} footer={<button className="btn pri" disabled={!m.date || (!m.credit && !m.amount)} onClick={() => done(m)}>Lanjut</button>}><div className="grid3">{f('date', 'Tanggal')}{f('desc', 'Keterangan')}{f('credit', 'Uang masuk')}{f('debit', 'Uang keluar')}{f('amount', 'atau satu kolom jumlah')}{f('kind', 'Kolom penanda debit/kredit')}</div><Tbl rows={rows.slice(0, 4)} cols={h.slice(0, 6).map(x => ({ h: x, v: (r: any) => (r[x] instanceof Date ? r[x].toLocaleDateString('id-ID') : String(r[x] ?? '')) }))} /></Modal>
+}
+function Match({ x, pays, onClose }: { x: any; pays: any[]; onClose: () => void }) {
+  const [sel, s] = useState<string[]>([]), sum = sumBy(pays.filter(p => sel.includes(p.id)), p => p.amount - p.fee)
+  return <Modal title={`${rp(x.amount)}, ${tgl(x.date)}`} size={2} onClose={onClose} footer={<><Act className="btn" onClick={async () => { await post(`/bank/${x.id}/match`, { payment_ids: [], ignore: x.status !== 'abaikan' }); onClose() }}>{x.status === 'abaikan' || x.status === 'cocok' ? 'Lepaskan' : 'Bukan penjualan'}</Act><Act className="btn pri" disabled={!sel.length} onClick={async () => { const d = x.amount - sum; if (d && !(await confirmBox('Jumlahnya berbeda', `Selisih ${rp(d)}. Tetap cocokkan?`, 'Tetap cocokkan'))) return; await post(`/bank/${x.id}/match`, { payment_ids: sel, force: d !== 0 }); onClose() }}>Cocokkan {rp(sum)}</Act></>}><p className="mut">{x.description}</p><Tbl rows={pays} empty="Tidak ada pembayaran yang menunggu" cols={[{ h: '', v: p => <input type="checkbox" aria-label={rp(p.amount)} checked={sel.includes(p.id)} onChange={e => s(e.target.checked ? [...sel, p.id] : sel.filter(i => i !== p.id))} /> }, { h: 'Tanggal', v: p => tgl(p.business_date) }, { h: 'Cara', v: p => METHODS[p.method] }, { h: 'Jumlah bersih', r: true, v: p => rp(p.amount - p.fee) }]} /></Modal>
+}

@@ -18,6 +18,8 @@ Route::prefix('api')->group(function () {
         Route::post('sync/push', [C\SyncController::class, 'push']);
         Route::post('sync/pull', [C\SyncController::class, 'pull']);
         Route::post('check', [C\SyncController::class, 'check'])->middleware('throttle:pin');
+        Route::get('kios', [C\PublicController::class, 'kiosk']);
+        Route::post('kios', [C\PublicController::class, 'kioskOrder']);
         Route::post('payments/intents', [C\PaymentController::class, 'create']);
         Route::get('payments/intents/{id}', [C\PaymentController::class, 'show']);
         Route::post('payments/intents/{id}/simulate', [C\PaymentController::class, 'simulate']);
@@ -125,6 +127,9 @@ Route::get('gambar/{path}', function (string $path) {
 
     return response(Storage::disk('local')->get("gambar/$path"), 200, ['Content-Type' => 'image/jpeg', 'Cache-Control' => 'public, max-age=31536000, immutable']);
 })->where('path', '.*');
+
+// Dilayani dari akar situs supaya berlaku untuk seluruh halaman
+Route::get('sw.js', fn () => is_file(public_path('app/sw.js')) ? response(file_get_contents(public_path('app/sw.js')), 200, ['Content-Type' => 'text/javascript', 'Cache-Control' => 'no-cache']) : abort(404));
 
 // Aplikasi web (hasil build web/ disalin ke public/app)
 Route::get('{any?}', function () {

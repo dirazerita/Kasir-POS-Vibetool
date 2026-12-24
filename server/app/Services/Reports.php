@@ -340,8 +340,15 @@ class Reports
         $sup = Supplier::withTrashed()->pluck('name', 'id');
         $prod = Product::withTrashed()->whereNotNull('consignor_id')->get(['id', 'consignor_id'])->keyBy('id');
 
-        return self::lines($f)->whereIn('i.product_id', $prod->keys())->selectRaw('i.product_id, sum(i.qty_m - i.refunded_m) q, sum(i.net) net, sum(i.cogs) cogs')->groupBy('i.product_id')->get()
-            ->groupBy(fn ($r) => $prod[$r->product_id]->consignor_id)->map(fn ($g, $id) => ['supplier_id' => $id, 'name' => $sup[$id] ?? '-', 'qty_m' => (int) $g->sum('q'), 'net' => (int) $g->sum('net'), 'owed' => (int) $g->sum('cogs')])->values()->all();
+        $sum = fn ($q) => $q->whereIn('i.product_id', $prod->keys())->selectRaw('i.product_id, sum(i.qty_m - i.refunded_m) q, sum(i.net) net, sum(case when i.qty_m > 0 then i.cogs * (i.qty_m - i.refunded_m) / i.qty_m else 0 end) cogs')->groupBy('i.product_id')->get()
+            ->groupBy(fn ($r) => $prod[$r->product_id]->consignor_id);
+        // Sisa hak penitip dihitung sejak awal, bukan hanya di rentang tanggal laporan.
+        $all = $sum(self::lines(['from' => '2000-01-01'] + $f));
+        $paid = DB::table('journals as j')->join('journal_lines as l', 'l.journal_id', '=', 'j.id')->join('accounts as a', 'a.id', '=', 'l.account_id')->where('j.business_id', Ctx::id())->where('j.ref_type', 'titipan')->where('a.code', '2109')
+            ->groupBy('j.ref_id')->selectRaw('j.ref_id, sum(l.debit) s')->pluck('s', 'ref_id');
+        $now = $sum(self::lines($f));
+
+        return $all->map(fn ($g, $id) => ['supplier_id' => $id, 'name' => $sup[$id] ?? '-', 'qty_m' => (int) ($now[$id] ?? collect())->sum('q'), 'net' => (int) ($now[$id] ?? collect())->sum('net'), 'owed' => (int) $g->sum('cogs'), 'paid' => (int) ($paid[$id] ?? 0), 'left' => (int) $g->sum('cogs') - (int) ($paid[$id] ?? 0)])->values()->all();
     }
 
     // ------------------------------------------------------------------ lain

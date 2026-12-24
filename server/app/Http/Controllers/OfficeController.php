@@ -177,7 +177,7 @@ class OfficeController
         Perm::need('stok.ubah');
         $d = StockDoc::findOrFail($id);
         if ($r->filled('received') && $d->status === 'dikirim') {
-            $d->items = array_map(fn ($l) => isset($r->input('received')[$l['id']]) ? ['received_m' => (int) $r->input('received')[$l['id']]] + $l : $l, $d->items);
+            $d->items = array_map(fn ($l) => isset($r->input('received')[$l['id']]) ? ['received_m' => max(0, (int) $r->input('received')[$l['id']]), 'counted' => true] + $l : $l, $d->items);
             $d->save();
         }
 
