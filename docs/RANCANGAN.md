@@ -1,6 +1,6 @@
 # Rancangan aplikasi
 
-Dibuat dari [matriks 37 pesaing](riset/MATRIKS.md) dan [riset pasar, aturan, dan API](riset/PASAR-DAN-ATURAN.md). Status tiap fitur ada di [FITUR.md](FITUR.md).
+Dibuat dari [matriks 37 pesaing](riset/MATRIKS.md) dan [riset pasar, aturan, dan API](riset/PASAR-DAN-ATURAN.md). Keadaan tiap fitur ada di [FITUR.md](FITUR.md).
 
 ## Bentuk aplikasi dan alasannya
 
@@ -8,7 +8,7 @@ Dibuat dari [matriks 37 pesaing](riset/MATRIKS.md) dan [riset pasar, aturan, dan
 |---|---|---|
 | `web/` aplikasi kasir dan kantor | React + TypeScript, PWA, data lokal di IndexedDB | Kasir, pelayan, dapur, pemilik, di HP, tablet, dan PC |
 | `server/` pusat data | Laravel, MySQL/MariaDB (SQLite untuk coba) | Bisa dipasang di shared hosting biasa atau PC toko |
-| `android/` | Kotlin + Jetpack Compose, membungkus aplikasi web | Printer Bluetooth, USB, LAN, dan laci kas di Android |
+| `android/` | Kotlin, membungkus aplikasi web | Printer Bluetooth, USB, LAN, dan laci kas di Android |
 | `desktop/` | Electron | Kasir ber-PC Windows, printer LAN dan printer Windows |
 
 Alasan: 78,86% ponsel di Indonesia memakai Android, sebagian besar pesaing lokal jalan di Android, dan pemilik membuka laporan dari komputer. Satu aplikasi web yang dibungkus membuat fitur sama di semua perangkat, bukan "ada di Android tetapi tidak di Windows". Safari di iPhone/iPad tidak punya akses printer dari web, jadi di sana struk lewat WhatsApp atau dialog cetak sistem.

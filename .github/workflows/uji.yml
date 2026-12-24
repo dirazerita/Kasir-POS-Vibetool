@@ -45,6 +45,8 @@ jobs:
         with: { node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json }
       - uses: shivammathur/setup-php@v2
         with: { php-version: "8.3", extensions: "gd, pdo_sqlite, mbstring, bcmath", coverage: none }
+      - name: Tabel fitur sesuai catatan
+        run: python3 tools/buat_fitur.py --cek
       - run: npm ci
         working-directory: web
       - run: npx tsc --noEmit && npx vitest run && npm run build

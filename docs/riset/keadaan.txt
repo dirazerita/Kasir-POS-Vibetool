@@ -1,0 +1,140 @@
+# kunci | keadaan | bukti | catatan
+# keadaan: jalan, alat (belum dicoba di alat asli), akun (simulasi jalan, sungguhan perlu akun), sebagian, belum
+# bukti: U = uji otomatis, L = layarnya dibuka dan diperiksa di browser, alurnya belum punya uji otomatis, - = tidak ada
+offline_mode|jalan|U|Voucher, kartu hadiah, poin, saldo toko, dan QRIS otomatis tetap perlu internet
+barcode_scan|jalan|U|Scanner USB/Bluetooth yang bekerja seperti papan ketik; pembacaan kode diuji, scanner fisiknya belum
+camera_scan|alat|-|Perlu https dan izin kamera
+open_price_item|jalan|L|
+variants|jalan|L|
+modifiers|jalan|U|Pilihan wajib, batas jumlah, bahan per topping
+bundles|jalan|U|Stok isi paket ikut berkurang
+item_note|jalan|L|
+hold_order|jalan|U|
+split_bill|jalan|U|
+merge_bill|jalan|U|
+split_payment|jalan|U|
+discount_item|jalan|U|
+discount_order|jalan|U|Melewati batas perlu persetujuan atasan
+promo_auto|jalan|U|Persen, potongan, beli X gratis Y, harga paket
+voucher_coupon|jalan|U|Kuota diuji dengan 6 kasir bersamaan
+happy_hour|jalan|U|
+multi_price_tier|jalan|U|Per kanal atau per tingkat pelanggan
+wholesale_qty_price|jalan|U|
+tax|jalan|U|Di luar atau termasuk harga
+service_charge|jalan|U|
+rounding|jalan|U|Hanya tunai, tampil sebagai baris sendiri
+tips|jalan|U|
+refund|jalan|U|Sebagian atau seluruhnya, uang dan stok kembali
+void_with_approval|jalan|U|PIN atasan, juga saat offline
+exchange|jalan|U|
+customer_display|alat|L|Jendela kedua di browser atau aplikasi Windows; monitor kedua belum dicoba
+pre_order|jalan|L|Mesin yang sama dengan servis, yang diuji otomatis
+deposit_dp|jalan|U|
+tempo_credit_sale|jalan|U|
+quotation|jalan|U|Bisa dicetak A4 dan diubah jadi penjualan
+delivery_order|jalan|U|Alamat, ongkir, kurir, surat jalan A4
+sales_by_weight_scale|sebagian|U|Jumlah pecahan dan barcode timbangan jalan; membaca timbangan langsung lewat kabel belum dibuat
+multi_currency|jalan|U|Kurs diisi sendiri, kembalian rupiah
+sales_target|jalan|L|
+cash|jalan|U|
+qris_static|jalan|L|Kasir memastikan sendiri uangnya masuk
+qris_dynamic|akun|U|Midtrans atau Xendit. Diuji dengan jawaban tiruan, belum dengan akun asli
+card_edc|sebagian|L|Dicatat dengan nomor persetujuan; mesin EDC tidak tersambung otomatis
+ewallet|jalan|L|Dicatat kasir, atau lewat QRIS otomatis
+bank_transfer|jalan|L|Dicatat kasir, dicocokkan dengan mutasi bank
+payment_link|akun|L|Midtrans atau Xendit
+gift_card|jalan|U|
+store_credit|jalan|U|
+print_bluetooth|alat|-|Lewat aplikasi Android
+print_usb|alat|-|Lewat aplikasi Android atau printer Windows
+print_lan|alat|-|Lewat aplikasi Android atau Windows
+receipt_digital_wa|jalan|U|Membuka WhatsApp dengan pesan siap kirim, plus tautan struk
+receipt_email|jalan|L|Membuka aplikasi email dengan isi siap kirim
+receipt_custom|jalan|L|Logo, kepala, kaki, lebar kertas
+kitchen_printer|alat|-|Per stasiun dapur
+cash_drawer|alat|-|Lewat printer struk
+label_barcode_print|alat|L|Ukuran label diatur, printer label belum dicoba
+soundbox|sebagian|L|Perangkat kasir menyebut nominal yang masuk; alat soundbox penyedia tidak tersambung
+table_map|jalan|U|
+table_qr_order|jalan|U|
+kds|jalan|U|
+waiter_app|jalan|L|Peran pelayan: pesan dan kirim ke dapur, tanpa bayar
+queue_number|jalan|U|Dengan layar antrean bersuara
+reservation|jalan|U|Bisa dibuat sendiri oleh pelanggan
+course_menu|jalan|L|
+menu_availability_schedule|jalan|L|Per hari dan jam
+recipe_bom|jalan|U|
+online_food_integration|belum|-|Perlu kerja sama resmi dengan tiap platform. Pesanannya bisa dicatat manual dengan harga dan komisi tiap kanal
+self_order_kiosk|jalan|L|
+stock_tracking|jalan|U|Diuji dengan 6 kasir bersamaan
+low_stock_alert|jalan|L|
+stock_opname|jalan|U|
+purchase_order|jalan|U|Diterima bertahap
+supplier|jalan|U|
+stock_transfer|jalan|U|Selisih saat diterima tercatat
+multi_warehouse|jalan|U|
+batch_expiry|jalan|U|Yang lebih dulu kedaluwarsa keluar dulu
+serial_imei|jalan|U|
+multi_unit|jalan|U|
+cogs_fifo_avg|sebagian|U|Rata-rata bergerak saja, FIFO belum dibuat
+production|jalan|U|
+waste|jalan|U|
+consignment|jalan|U|Bagi hasil dan pembayaran ke penitip
+import_export_excel|jalan|U|
+stock_card|jalan|U|
+crm_customer|jalan|U|Termasuk gabung data dan hapus data atas permintaan
+loyalty_points|jalan|U|
+membership_tier|jalan|L|
+marketing_broadcast|sebagian|L|Satu per satu lewat WhatsApp, hanya ke yang setuju; kirim massal otomatis belum dibuat
+customer_debt|jalan|U|
+feedback|jalan|U|
+birthday_promo|jalan|U|
+prepaid_package|jalan|U|
+roles_permissions|jalan|U|
+pin_login|jalan|U|
+shift_cash|jalan|U|
+attendance|jalan|U|Foto dan jarak dari toko; perlu https
+commission|jalan|U|
+payroll|sebagian|U|Dari absensi, komisi, tunjangan; PPh 21 dan BPJS diisi sendiri
+activity_log|jalan|U|
+fingerprint_face|belum|-|Diganti absen dengan PIN, foto, dan lokasi
+schedule|jalan|L|
+expense_tracking|jalan|U|
+profit_loss|jalan|U|
+balance_sheet_accounting|jalan|U|
+debt_payable|jalan|U|
+tax_report|jalan|U|Rekap pajak; tidak tersambung ke Coretax atau e-Faktur
+invoice|jalan|U|Faktur A4; bukan faktur pajak
+bank_reconciliation|jalan|U|Dari berkas mutasi bank
+settlement_report|jalan|L|
+dashboard_realtime|jalan|U|
+sales_report|jalan|U|
+product_report|jalan|U|Termasuk analisis menu
+shift_report|jalan|U|
+hourly_report|jalan|U|
+export_report|jalan|L|Excel
+email_report|akun|-|Ringkasan harian; perlu akun email (SMTP) di server
+ai_insight|sebagian|L|Saran dihitung dari aturan atas data toko, bukan model AI
+forecast|jalan|U|
+multi_outlet|jalan|U|
+franchise|jalan|U|Royalti per outlet
+central_kitchen|jalan|U|Produksi lalu transfer
+central_product|jalan|U|
+online_store|jalan|U|
+marketplace_sync|belum|-|Shopee, Tokopedia, TikTok Shop perlu izin aplikasi mitra dari tiap platform
+product_catalog_link|jalan|L|
+open_api|jalan|U|Kunci API dan webhook, lihat API.md
+delivery_courier|sebagian|L|Kurir sendiri dan ongkir tetap; cek ongkir dan resi otomatis belum dibuat
+social_commerce|sebagian|L|Tautan toko untuk bio dan chat; balas chat otomatis belum dibuat
+appointment_booking|jalan|U|Jadwal petugas tidak bisa bertabrakan
+service_order_tracking|jalan|U|Pelanggan melihat tahapnya lewat tautan
+staff_assign|jalan|L|
+rental|jalan|L|Mesin yang sama dengan servis, yang diuji otomatis
+ppob|sebagian|L|Dicatat dengan modal dan untungnya; transaksi pulsa otomatis perlu mitra PPOB
+multi_device_sync|jalan|U|
+multi_language|sebagian|U|Indonesia lengkap; Inggris untuk layar kasir dan pembeli, kantor sebagian
+dark_mode|jalan|L|
+data_backup|sebagian|U|Unduh seluruh data usaha; memulihkan lewat tombol belum dibuat, pakai cadangan basis data hosting
+onboarding_import|jalan|U|
+demo_mode|jalan|U|
+local_network_sync|sebagian|-|Server bisa dipasang di PC toko dan dipakai lewat Wi-Fi; perangkat saling sambung tanpa server belum dibuat
