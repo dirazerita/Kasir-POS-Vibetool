@@ -138,6 +138,7 @@ class DemoData
         M\Booking::create(['outlet_id' => $o->id, 'kind' => $type === 'jasa' ? 'janji' : 'meja', 'name' => 'Citra Lestari', 'phone' => $cust[1]->phone, 'customer_id' => $cust[1]->id, 'pax' => 4, 'starts_at' => now()->addHours(5), 'ends_at' => now()->addHours(7), 'status' => 'dikonfirmasi', 'token' => Str::random(24),
             'product_id' => $type === 'jasa' ? $prods[4]->id : null, 'staff_id' => $type === 'jasa' ? $staff[0]->id : null]);
 
+        Books::post('modal|awal', now()->subDays(28)->toDateString(), 'Setoran modal awal', ['1102' => 10000000, '3101' => -10000000], null, 'manual');
         self::history($o, $o2, $prods, $staff, $cust, $type);
         foreach ([['5202', 1500000, 'Sewa tempat', 10], ['5206', 420000, 'Listrik dan internet', 6], ['5207', 185000, 'Kantong dan kertas struk', 3]] as [$acc, $amt, $note, $ago]) {
             $e = M\Expense::create(['outlet_id' => $o->id, 'account_id' => Books::id($acc), 'date' => now()->subDays($ago)->toDateString(), 'amount' => $amt, 'method' => 'transfer', 'note' => $note]);

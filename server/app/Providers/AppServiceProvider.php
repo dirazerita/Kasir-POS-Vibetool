@@ -17,10 +17,11 @@ class AppServiceProvider extends ServiceProvider
             URL::forceScheme('https');
         }
         $who = fn (Request $r) => $r->bearerToken() ? sha1($r->bearerToken()) : $r->ip();
-        RateLimiter::for('masuk', fn (Request $r) => [Limit::perMinute(10)->by($r->ip()), Limit::perMinute(6)->by('e'.strtolower((string) $r->input('email', $r->ip())))]);
+        $k = max(1, (int) config('pos.limit_factor')); // hanya dinaikkan untuk uji otomatis
+        RateLimiter::for('masuk', fn (Request $r) => [Limit::perMinute($k * 10)->by($r->ip()), Limit::perMinute($k * 6)->by('e'.strtolower((string) $r->input('email', $r->ip())))]);
         RateLimiter::for('pin', fn (Request $r) => Limit::perMinute(20)->by($who($r)));
         RateLimiter::for('pos', fn (Request $r) => Limit::perMinute(600)->by($who($r)));
         RateLimiter::for('publik', fn (Request $r) => Limit::perMinute(120)->by($r->ip()));
-        RateLimiter::for('pesan', fn (Request $r) => Limit::perMinute(12)->by($r->ip()));
+        RateLimiter::for('pesan', fn (Request $r) => Limit::perMinute($k * 12)->by($r->ip()));
     }
 }

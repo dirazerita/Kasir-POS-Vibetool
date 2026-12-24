@@ -31,7 +31,7 @@ export function available(p: Product, outlet: string): boolean {
 
 export function Pos() {
   const P = usePos(), { d, s, edit, map } = P
-  const [q, setQ] = useState(''), [cat, setCat] = useState('fav'), [mob, setMob] = useState(false), [pay, setPay] = useState(false), [done, setDone] = useState<any>(null), [line, setLine] = useState<string | null>(null), [more, setMore] = useState(false)
+  const [q, setQ] = useState(''), [cat, setCat] = useState('semua'), [mob, setMob] = useState(false), [pay, setPay] = useState(false), [done, setDone] = useState<any>(null), [line, setLine] = useState<string | null>(null), [more, setMore] = useState(false)
   const [, go] = useLocation(), sref = useRef<HTMLInputElement>(null), resto = s.me?.business.type === 'resto', outlet = s.me?.device?.outlet_id ?? ''
   const ex = d?.meta?.tukar as { id: string; amount: number; no: string } | undefined
   const tops = useMemo(() => P.products.filter(p => p.active && !p.parent_id && p.type !== 'bahan'), [P.products])
@@ -40,7 +40,7 @@ export function Pos() {
   const shown = useMemo(() => {
     const t = q.trim().toLowerCase()
     const l = t ? tops.filter(p => p.name.toLowerCase().includes(t) || p.sku?.toLowerCase().includes(t) || p.barcode === t || kids.get(p.id)?.some(k => k.variant_name?.toLowerCase().includes(t) || k.sku?.toLowerCase() === t || k.barcode === t)) : cat === 'fav' && hasFav ? tops.filter(p => p.favorite) : cat === 'fav' || cat === 'semua' ? tops : tops.filter(p => p.category_id === cat)
-    return l.sort((a, b) => a.name.localeCompare(b.name)).slice(0, 240)
+    return l.sort((a, b) => Number(b.favorite) - Number(a.favorite) || a.name.localeCompare(b.name)).slice(0, 240)
   }, [tops, q, cat, kids, hasFav])
   const inCart = useMemo(() => { const m = new Map<string, number>(); for (const l of d?.items ?? []) if (!l.voided) for (const k of [l.product_id, l.parent_id]) if (k) m.set(k, (m.get(k) ?? 0) + l.qty_m); return m }, [d])
 
@@ -121,7 +121,7 @@ export function Pos() {
         <div className="row"><div className="grow" style={{ position: 'relative' }}><Search size={17} className="mut" style={{ position: 'absolute', left: 12, top: 13 }} /><input ref={sref} className="inp" style={{ paddingLeft: 36 }} placeholder="Cari atau scan barang (F2)" aria-label="Cari barang" value={q} onChange={e => setQ(e.target.value)} onKeyDown={async e => { if (e.key === 'Enter' && q.trim()) { const r = await findByCode(q); if (r) { setQ(''); add(r.p, r) } else if (shown.length === 1) add(shown[0]) } if (e.key === 'Escape') setQ('') }} /></div>
           <button className="btn ic" aria-label="Scan dengan kamera" onClick={async () => { const c = await scanCamera(); if (c) code(c) }}><Camera size={18} /></button>
           <button className="btn hide-s" onClick={() => customItem(edit)}>Barang bebas</button></div>
-        {!q && <div className="chips">{hasFav && <button className={cx('chip', cat === 'fav' && 'on')} onClick={() => setCat('fav')}>Andalan</button>}<button className={cx('chip', (cat === 'semua' || (cat === 'fav' && !hasFav)) && 'on')} onClick={() => setCat('semua')}>Semua</button>{P.categories.map(c => <button key={c.id} className={cx('chip', cat === c.id && 'on')} onClick={() => setCat(c.id)}><i style={{ background: c.color ?? 'var(--line)' }} />{c.name}</button>)}</div>}
+        {!q && <div className="chips"><button className={cx('chip', cat === 'semua' && 'on')} onClick={() => setCat('semua')}>Semua</button>{hasFav && <button className={cx('chip', cat === 'fav' && 'on')} onClick={() => setCat('fav')}>Andalan</button>}{P.categories.map(c => <button key={c.id} className={cx('chip', cat === c.id && 'on')} onClick={() => setCat(c.id)}><i style={{ background: c.color ?? 'var(--line)' }} />{c.name}</button>)}</div>}
       </div>
       <div className="grid">
         {shown.map(p => { const c = P.categories.find(x => x.id === p.category_id), off = !available(p, outlet), k = kids.get(p.id), st = p.has_variants ? null : p.track_stock ? P.stocks.get(p.id) ?? 0 : null, price = p.has_variants && k?.length ? Math.min(...k.map(x => x.price)) : priceOf(p, outlet, levelFor(d, P.ctx!), 1000)
