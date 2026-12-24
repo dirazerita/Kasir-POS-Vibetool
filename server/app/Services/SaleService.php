@@ -257,7 +257,10 @@ class SaleService
         }
         [$date] = Settings::local(now(), Settings::for($outlet));
         if ($deposit > 0) {
-            $back = max(0, min($deposit, (int) ($d['refund_amount'] ?? $deposit)));
+            if (! isset($d['refund_amount'])) {
+                throw new Fail('Pesanan ini punya uang muka. Tentukan dulu berapa yang dikembalikan.');
+            }
+            $back = max(0, min($deposit, (int) $d['refund_amount']));
             $method = in_array($d['refund_method'] ?? 'tunai', ['tunai', 'transfer'], true) ? ($d['refund_method'] ?? 'tunai') : 'tunai';
             Books::post("batal|{$o->id}", $date, "Batal {$o->no}", ['2103' => $deposit, Books::cashAccount($method) => -$back, '4107' => -($deposit - $back)], $o->outlet_id, 'batal', $o->id);
             if ($back > 0 && $method === 'tunai' && ! empty($d['shift_id']) && Shift::whereKey($d['shift_id'])->whereNull('closed_at')->exists()) {
@@ -397,7 +400,15 @@ class SaleService
         $id = self::uuid($d['id'] ?? null, 'transaksi');
         $o = Order::lockForUpdate()->find($id);
         if ($o && $o->status === 'selesai') {
-            return $o->load('items', 'payments');
+            // Kiriman ulang membawa pembayaran yang sama. Pembayaran lain berarti uangnya diterima dua kali.
+            $o->load('items', 'payments');
+            foreach ($d['payments'] ?? [] as $p) {
+                if (! $o->payments->contains('id', strtolower($p['id'] ?? '')) && (empty($p['intent_id']) || ! $o->payments->contains('intent_id', $p['intent_id']))) {
+                    throw new Fail('Transaksi ini sudah lunas dengan pembayaran lain. Kembalikan '.Audit::rp((int) ($p['amount'] ?? 0)).' yang baru diterima.');
+                }
+            }
+
+            return $o;
         }
         if ($o && $o->status !== 'buka') {
             throw new Fail('Pesanan ini sudah dibatalkan di perangkat lain.');
@@ -485,13 +496,18 @@ class SaleService
         $o->points_used = $pointsUsed;
         $o->points_amount = $c['points_amount'];
         self::applyTotals($o, $c);
-        self::review($o, $lines, $c, $s, $actor, $d['approvals'] ?? [], $outlet);
+        self::review($o, $lines, $c, $s, $actor, $d['approvals'] ?? [], $outlet, $at);
+        $tempo = (int) collect($d['payments'] ?? [])->where('method', 'tempo')->sum('amount');
+        if ($tempo > 0 && ! self::approver($actor, 'pelanggan.piutang', $d['approvals'] ?? [], 'piutang', $o->id, (string) $tempo)) {
+            self::flag($o, 'tempo', 'Jual tempo '.Audit::rp($tempo).' tanpa persetujuan');
+        }
 
         // Pembayaran: jumlahnya harus tepat sama dengan total.
         $prev = $o->payments()->where('reversed', false)->get();
         $new = [];
         foreach ($d['payments'] ?? [] as $p) {
-            if ($prev->contains('id', strtolower($p['id'] ?? ''))) {
+            // Pesanan dari pelanggan: pembayaran online-nya sudah dicatat sendiri begitu lunas.
+            if ($prev->contains('id', strtolower($p['id'] ?? '')) || (! empty($p['intent_id']) && $prev->contains('intent_id', $p['intent_id']))) {
                 continue;
             }
             if ($pay = self::payment($o, $p, $actor, $s, $at, $o->shift_id)) {
@@ -601,8 +617,13 @@ class SaleService
      * Penjualan yang sudah terjadi tidak ditolak hanya karena melanggar kebijakan (uangnya sudah berpindah tangan),
      * tetapi ditandai supaya pemilik melihatnya.
      */
-    private static function review(Order $o, $lines, array $c, array $s, User $actor, array $approvals, Outlet $outlet): void
+    private static function review(Order $o, $lines, array $c, array $s, User $actor, array $approvals, Outlet $outlet, CarbonImmutable $at): void
     {
+        $mine = \App\Services\PublicService::cfg($s, $o->channel ?? 'toko');
+        $diff = array_filter(['tax_bp', 'service_bp'], fn ($k) => (int) ($o->cfg[$k] ?? 0) !== (int) $mine[$k]);
+        if ($diff || ((int) $mine['tax_bp'] > 0 && (bool) ($o->cfg['tax_inclusive'] ?? false) !== (bool) $mine['tax_inclusive'])) {
+            self::flag($o, 'tarif', 'Pajak atau service berbeda dengan Pengaturan');
+        }
         $manual = $c['manual_discount'];
         foreach ($lines as $l) {
             if ($l->discount && empty($l->meta['package_id'])) {
@@ -637,10 +658,22 @@ class SaleService
                 self::flag($o, 'harga', 'Dijual di bawah harga katalog: '.mb_substr(implode(', ', $low), 0, 300));
             }
         }
-        // Promo yang dipakai harus ada
-        foreach ($lines->where('promo_amount', '>', 0)->groupBy('promo_id') as $pid => $g) {
-            if (! \App\Models\Promo::withTrashed()->whereKey($pid)->exists()) {
-                self::flag($o, 'promo', 'Promo tidak dikenal, potongan '.Audit::rp((int) $g->sum('promo_amount')));
+        // Potongan promo dihitung ulang dari promo yang berlaku.
+        $cut = (int) $lines->sum('promo_amount');
+        if ($cut > 0) {
+            $l = $at->setTimezone($s['timezone']);
+            $cu = $o->customer_id ? Customer::find($o->customer_id) : null;
+            $promos = \App\Models\Promo::where('active', true)->get()->map->toArray()->all();
+            if ($o->opened_at && $o->opened_at->diffInMinutes($at, true) > 10) {
+                // Tagihan yang dibuka lebih awal boleh membawa promo jam saat dipesan.
+                $promos = array_map(fn ($p) => ['time_from' => null, 'time_to' => null, 'days' => null] + $p, $promos);
+            }
+            $parent = Product::withTrashed()->whereIn('id', $lines->pluck('product_id')->filter())->pluck('parent_id', 'id');
+            $ok = Promos::apply($lines->map(fn ($x) => $x->only(['id', 'product_id', 'category_id', 'qty_m', 'price', 'modifiers', 'discount']) + ['parent_id' => $parent[$x->product_id] ?? null])->all(), $promos,
+                ['outlet_id' => $outlet->id, 'channel' => $o->channel ?? 'toko', 'customer' => $cu ? ['tier_id' => $cu->tier_id, 'birthday' => $cu->birthday?->toDateString()] : null, 'date' => $l->toDateString(), 'time' => $l->format('H:i'), 'dow' => $l->dayOfWeek]);
+            $max = array_sum(array_column($ok, 'amount'));
+            if ($cut > $max) {
+                self::flag($o, 'promo', 'Potongan promo '.Audit::rp($cut).', seharusnya paling banyak '.Audit::rp($max));
             }
         }
     }
@@ -657,7 +690,7 @@ class SaleService
         if ($o->status !== 'selesai') {
             throw new Fail('Transaksi belum selesai, batalkan pesanannya saja.');
         }
-        if ($o->refunded > 0) {
+        if ($o->refunded > 0 || $o->items->sum('refunded_m') > 0) {
             throw new Fail('Transaksi ini sudah pernah diretur, tidak bisa di-void.');
         }
         $s = Settings::for($outlet);
@@ -673,7 +706,8 @@ class SaleService
             throw new Fail('Alasan void wajib diisi.');
         }
         $shift = $o->shift_id ? Shift::find($o->shift_id) : null;
-        $today = Settings::today($outlet);
+        // Void yang dibuat saat offline memakai waktu kejadiannya, bukan waktu tersambung.
+        $today = Settings::local(self::when($d['voided_at'] ?? null), $s)[0];
         if (($shift && $shift->closed_at) || $o->business_date->toDateString() !== $today) {
             throw new Fail('Shift atau hari transaksi ini sudah ditutup. Pakai retur/refund.');
         }
@@ -785,7 +819,7 @@ class SaleService
             $restock = (bool) ($l['restock'] ?? true);
             $back = 0;
             if ($restock) {
-                $back = StockService::restore("jual|{$it->id}", $q, $it->qty_m, "retur|$id|{$it->id}", ['ref_type' => 'refund', 'ref_id' => $id, 'note' => "Retur {$o->no}", 'at' => $at]);
+                $back = StockService::restore("jual|{$it->id}", $q, $it->qty_m, "retur|$id|{$it->id}", ['ref_type' => 'refund', 'ref_id' => $id, 'note' => "Retur {$o->no}", 'at' => $at], $outlet->id);
             }
             $sum += $amt;
             $net += $part($it->net);
@@ -803,7 +837,7 @@ class SaleService
             $it->refunded_amount += $amt;
             $it->save();
             if (! empty($l['serials'])) {
-                \App\Models\Serial::where('order_id', $o->id)->whereIn('serial', (array) $l['serials'])->update(['status' => $restock ? 'ada' : 'hilang', 'order_id' => null]);
+                \App\Models\Serial::where('order_id', $o->id)->whereIn('serial', (array) $l['serials'])->update(['status' => $restock ? 'ada' : 'hilang', 'order_id' => null, 'outlet_id' => $outlet->id]);
             }
             $items[$it->id] = ['line_id' => $it->id, 'product_id' => $it->product_id, 'name' => $it->name, 'qty_m' => $q, 'amount' => $amt, 'restock' => $restock];
         }

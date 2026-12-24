@@ -1,3 +1,4 @@
+import { ApiError } from './api'
 import { calc, type CalcOut, type Cfg } from './cart'
 import { applyPromos, priceOf } from './promo'
 import { db, kv } from './db'
@@ -107,6 +108,9 @@ export async function saveOpen(d: Draft, send = false): Promise<{ order: Order; 
 }
 /** Tutup penjualan. Selain cara bayar online, langsung selesai walau tanpa internet. */
 export async function finish(d: Draft, payments: Pay[], totals: { total: number; rounding: number }, kitchen: boolean): Promise<{ order: Order; sent: Line[] }> {
+  // Pembayaran sebelumnya bisa sudah sampai di server walau jawabannya hilang. Jangan sampai pelanggan membayar dua kali.
+  if (await db.queue.where('order_id').equals(d.id).filter(q => q.type === 'sale.create' && q.status === 'antre').count()) throw new ApiError('Pembayaran sebelumnya masih dipastikan ke server. Tunggu sampai tersambung, jangan terima uang lagi.', 0)
+  if ((await db.orders.get(d.id))?.status === 'selesai') throw new ApiError('Penjualan ini sudah lunas. Jangan terima uang lagi. Kosongkan keranjang dan lihat di Riwayat.', 409)
   if (!d.no) d.no = await nextNo()
   const at = nowIso(), s = session.get().settings!, t = local(new Date(now()), s.day_start_hour)
   const sent: Line[] = []

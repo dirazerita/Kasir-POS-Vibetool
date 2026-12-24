@@ -3,12 +3,12 @@ import { useEffect, useState } from 'react'
 import { useLocation } from 'wouter'
 import { post, put, del } from '../lib/api'
 import { db } from '../lib/db'
-import { live, saveOpen, toDraft } from '../lib/pos'
+import { deposits, live, saveOpen, toDraft } from '../lib/pos'
 import { cart } from '../lib/posstore'
 import { can, outletId, useSession } from '../lib/session'
 import { setPoll, syncNow } from '../lib/sync'
 import type { Order } from '../lib/types'
-import { cx, now, rp } from '../lib/util'
+import { cx, esc, now, rp } from '../lib/util'
 import { Act, ask, Empty, F, Modal, Page, Sel, Tabs, Text, toast } from '../ui/kit'
 import { Qr } from './PayBox'
 import { fail } from '../ui/kit'
@@ -25,6 +25,7 @@ export function Tables() {
     const os = by.get(t.id) ?? []
     if (move) {
       const target = os[0]
+      if (target && target.id !== move.id && deposits(move) > 0) throw new Error('Bill ini sudah ada pembayarannya, jadi tidak bisa digabung. Selesaikan dulu, atau gabungkan bill lain ke meja ini.')
       if (target && target.id !== move.id) { // gabung bill: barang pindah ke bill di meja tujuan
         const d = toDraft(target), m = toDraft(move), { uid } = await import('../lib/util')
         for (const l of live(m)) { d.items.push({ ...JSON.parse(JSON.stringify(l)), id: uid(), line_rev: Date.now(), sort: d.items.length }); l.voided = true; l.line_rev = Date.now() + 1; l.meta = { ...l.meta, moved_to: d.id } }
@@ -53,7 +54,7 @@ function TableForm({ t, onClose, save, remove }: { t: any; onClose: () => void; 
   const [f, s] = useState(t), u = (k: string) => (v: any) => s({ ...f, [k]: v }), url = t.qr_token ? `${location.origin}/m/${t.qr_token}` : ''
   return <Modal title={t.id ? `Meja ${t.name}` : 'Meja baru'} onClose={onClose} footer={<>{t.id && <Act className="btn dng" onClick={remove}>Hapus</Act>}<span className="grow" /><Act className="btn pri" onClick={() => save({ ...f, seats: Number(f.seats), time_limit_min: Number(f.time_limit_min) || 0 })}>Simpan</Act></>}>
     <div className="grid2 k"><F label="Nama"><Text value={f.name} onChange={u('name')} autoFocus /></F><F label="Area"><Text value={f.area} onChange={u('area')} /></F><F label="Kursi"><Text inputMode="numeric" value={String(f.seats)} onChange={u('seats')} /></F><F label="Bentuk"><Sel value={f.shape} onChange={u('shape')} options={[['kotak', 'Kotak'], ['bulat', 'Bulat']]} /></F><F label="Batas waktu (menit)" hint="Untuk makan sepuasnya. 0 = tanpa batas" full><Text inputMode="numeric" value={String(f.time_limit_min ?? 0)} onChange={u('time_limit_min')} /></F></div>
-    {url && <div className="c col"><Qr v={url} size={170} /><p className="xs mut">Pelanggan scan ini untuk pesan sendiri. Nyalakan dulu di Pengaturan, Online.</p><button className="btn" onClick={async () => { const { printHtml } = await import('../lib/printer'); await printHtml(`<div style="font-family:sans-serif;text-align:center;padding:30px"><h1 style="font-size:44px;margin:0">Meja ${t.name}</h1><img data-qr="${url}" width="300"><p style="font-size:20px">Scan untuk melihat menu dan memesan</p></div>`) }}>Cetak QR meja</button></div>}
+    {url && <div className="c col"><Qr v={url} size={170} /><p className="xs mut">Pelanggan scan ini untuk pesan sendiri. Nyalakan dulu di Pengaturan, Online.</p><button className="btn" onClick={async () => { const { printHtml } = await import('../lib/printer'); await printHtml(`<div style="font-family:sans-serif;text-align:center;padding:30px"><h1 style="font-size:44px;margin:0">Meja ${esc(t.name)}</h1><img data-qr="${url}" width="300"><p style="font-size:20px">Scan untuk melihat menu dan memesan</p></div>`) }}>Cetak QR meja</button></div>}
   </Modal>
 }
 export { ask }

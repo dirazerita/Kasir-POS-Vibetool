@@ -196,7 +196,7 @@ class SaleTest extends TestCase
         $this->rejected($this->op('sale.create', $this->sale([[$p, 1]], [], 'tempo')), 'pelanggan');
         $this->ok($this->op('sale.create', $this->sale([[$p, 1]], ['customer_id' => $c->id], 'tempo')));
         $o = $this->ok($this->op('sale.create', $this->sale([[$p, 1]], ['customer_id' => $c->id], 'tempo')));
-        $this->assertSame('piutang', $o['flags'][0]['code']);
+        $this->assertSame(['tempo', 'piutang'], array_column($o['flags'], 'code')); // kasir tanpa hak tempo, dan lewat batas
         $s = $this->openShift(0);
         $op = $this->op('debt.pay', ['id' => (string) Str::uuid7(), 'customer_id' => $c->id, 'amount' => 80000, 'method' => 'tunai', 'shift_id' => $s]);
         $this->ok($op);

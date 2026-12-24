@@ -59,3 +59,6 @@ export function download(name: string, data: BlobPart, type = 'text/plain') {
   a.click()
   setTimeout(() => URL.revokeObjectURL(u), 5000)
 }
+
+/** Untuk teks yang disisipkan ke HTML cetak. */
+export const esc = (s: unknown) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')

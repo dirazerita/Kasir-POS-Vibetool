@@ -134,8 +134,8 @@ class StockService
         return [$cogs, $credit, $minus];
     }
 
-    /** Kembalikan stok sebagian ($num/$den) dari mutasi penjualan satu baris. @return int nilai persediaan yang kembali */
-    public static function restore(string $saleUniq, int $num, int $den, string $uniq, array $o): int
+    /** Kembalikan stok sebagian ($num/$den) dari mutasi penjualan satu baris, ke outlet penerima retur bila berbeda. @return int nilai persediaan yang kembali */
+    public static function restore(string $saleUniq, int $num, int $den, string $uniq, array $o, ?string $outletId = null): int
     {
         $value = 0;
         $rows = StockMovement::where('uniq', 'like', Ctx::id().'|'.$saleUniq.'|%')->where('type', 'jual')->orderBy('uniq')->get();
@@ -143,7 +143,7 @@ class StockService
             $q = Cart::mulDiv(-$m->qty_m, $num, $den);
             $p = Product::withTrashed()->find($m->product_id);
             if ($p && $q > 0) {
-                $value += self::move($m->outlet_id, $p, $q, 'retur', "$uniq|$i", ['unit_cost' => $m->unit_cost] + $o);
+                $value += self::move($outletId ?? $m->outlet_id, $p, $q, 'retur', "$uniq|$i", ['unit_cost' => $m->unit_cost] + $o);
             }
         }
 

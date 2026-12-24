@@ -220,6 +220,9 @@ class ResourceController
                 if (isset($d['permissions'])) {
                     $d['permissions'] = array_values(array_intersect(array_keys(Perm::ALL), $d['permissions']));
                 }
+                if (array_diff([...($m->permissions ?? []), ...($d['permissions'] ?? [])], $me->role->permissions)) {
+                    throw new Fail('Anda hanya bisa mengatur hak yang Anda punya sendiri.', 403);
+                }
                 break;
             case 'users':
                 // Tidak boleh memberi atau mengubah hak yang lebih tinggi dari haknya sendiri.
@@ -227,6 +230,15 @@ class ResourceController
                 foreach ([$m->role_id, $d['role_id'] ?? null] as $rid) {
                     if ($rid && array_diff(M\Role::withTrashed()->find($rid)?->permissions ?? [], $mine)) {
                         throw new Fail('Hanya pemilik yang bisa mengatur karyawan dengan peran ini.', 403);
+                    }
+                }
+                // Pengatur yang dibatasi ke outlet tertentu tidak bisa menyentuh atau memberi outlet lain. Daftar kosong berarti semua outlet.
+                if ($me->outlet_ids) {
+                    $new = array_key_exists('outlet_ids', $d) || ! $m->exists ? ($d['outlet_ids'] ?? []) : $m->outlet_ids;
+                    foreach ($m->exists ? [$m->outlet_ids, $new] : [$new] as $l) {
+                        if (! $l || array_diff($l, $me->outlet_ids)) {
+                            throw new Fail('Anda hanya bisa mengatur karyawan di outlet Anda sendiri.', 403);
+                        }
                     }
                 }
                 if ($m->id === $me->id && (isset($d['role_id']) && $d['role_id'] !== $m->role_id || ($d['active'] ?? true) === false)) {
@@ -324,8 +336,8 @@ class ResourceController
         $block = match ($name) {
             'products' => M\Product::where('parent_id', $id)->exists() ? 'Hapus variannya dulu.' : (M\Stock::where('product_id', $id)->where('qty_m', '!=', 0)->exists() ? 'Stoknya belum nol. Nonaktifkan saja, atau nolkan lewat opname.' : null),
             'customers' => $m->debt != 0 || $m->store_credit != 0 ? 'Pelanggan ini masih punya piutang atau saldo.' : null,
-            'roles' => $m->locked ? 'Peran Pemilik tidak bisa dihapus.' : (M\User::where('role_id', $id)->exists() ? 'Masih ada karyawan dengan peran ini.' : null),
-            'users' => $id === Ctx::$user->id ? 'Anda tidak bisa menghapus akun sendiri.' : (array_diff($m->role?->permissions ?? [], Ctx::$user->role->permissions) ? 'Hanya pemilik yang bisa menghapus karyawan ini.' : null),
+            'roles' => array_diff($m->permissions ?? [], Ctx::$user->role->permissions) ? 'Anda hanya bisa mengatur hak yang Anda punya sendiri.' : ($m->locked ? 'Peran Pemilik tidak bisa dihapus.' : (M\User::where('role_id', $id)->exists() ? 'Masih ada karyawan dengan peran ini.' : null)),
+            'users' => $id === Ctx::$user->id ? 'Anda tidak bisa menghapus akun sendiri.' : (array_diff($m->role?->permissions ?? [], Ctx::$user->role->permissions) || (Ctx::$user->outlet_ids && (! $m->outlet_ids || array_diff($m->outlet_ids, Ctx::$user->outlet_ids))) ? 'Hanya pemilik yang bisa menghapus karyawan ini.' : null),
             'outlets' => M\Outlet::count() <= 1 ? 'Harus ada minimal satu outlet.' : (M\Order::where('outlet_id', $id)->exists() || M\Stock::where('outlet_id', $id)->where('qty_m', '!=', 0)->exists() ? 'Outlet ini sudah punya transaksi atau stok. Nonaktifkan saja.' : null),
             'dining_tables' => M\Order::where('table_id', $id)->where('status', 'buka')->exists() ? 'Meja ini masih terisi.' : null,
             'accounts' => $m->system || M\JournalLine::where('account_id', $id)->exists() ? 'Akun ini sudah dipakai atau bawaan.' : null,

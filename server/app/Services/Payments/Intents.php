@@ -75,14 +75,30 @@ class Intents
                 throw new Fail('Pembayaran demo tidak berlaku untuk usaha sungguhan.');
             }
             $i->update(['status' => $status, 'paid_at' => $status === 'lunas' ? now() : null]);
-            $o = Order::find($i->order_id);
+            $o = Order::lockForUpdate()->find($i->order_id);
             // Pesanan dari pelanggan (toko online, QR meja): tidak ada kasir yang menunggu, jadi langsung dicatat.
-            if ($status === 'lunas' && $o && $o->status === 'buka' && ! empty($o->meta['publik']) && ! Payment::where('intent_id', $i->id)->exists()) {
+            if ($status === 'lunas' && $o && ! empty($o->meta['publik']) && ! Payment::where('intent_id', $i->id)->exists()) {
+                // Uangnya sudah masuk, jadi status lunas selalu disimpan walau tagihannya sudah berubah atau ditutup.
+                if ($o->status !== 'buka' || $i->amount > $o->total - (int) $o->payments()->where('reversed', false)->sum('amount')) {
+                    self::orphan($i, $o);
+
+                    return $i;
+                }
                 $owner = User::with('role')->where('active', true)->get()->first(fn ($u) => $u->can_do('pengaturan'));
                 SaleService::deposit(['order_id' => $o->id, 'payment' => ['id' => (string) Str::uuid7(), 'method' => $i->kind === 'link' ? 'link' : 'qris_dinamis', 'amount' => $i->amount, 'intent_id' => $i->id]], $owner);
             }
 
             return $i;
         });
+    }
+
+    /** Uang masuk yang tidak terpasang ke penjualan mana pun: beri tahu pemilik sekali supaya dikembalikan. */
+    public static function orphan(PaymentIntent $i, ?Order $o): void
+    {
+        if (DB::table('audit_logs')->where('business_id', Ctx::id())->where('action', 'bayar_lebih')->where('subject_id', $i->id)->exists()) {
+            return;
+        }
+        Audit::log('bayar_lebih', 'Pembayaran online '.Audit::rp($i->amount).' untuk '.($o?->no ?? 'pesanan yang sudah dihapus').' masuk, tetapi tidak terpakai karena tagihannya sudah berubah atau ditutup. Kembalikan ke pelanggan lewat dasbor '.ucfirst($i->provider).", kode {$i->external_id}",
+            ['outlet_id' => $i->outlet_id, 'subject_type' => 'payment_intent', 'subject_id' => $i->id, 'warn' => true]);
     }
 }

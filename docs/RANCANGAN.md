@@ -38,6 +38,7 @@ Alasan: 78,86% ponsel di Indonesia memakai Android, sebagian besar pesaing lokal
 - Pesanan terbuka digabung per baris barang, jadi dua pelayan yang menambah pesanan di meja yang sama tidak saling menimpa.
 - Voucher, kartu hadiah, saldo, poin, dan QRIS dinamis wajib online, karena saldo yang sama bisa dipakai di dua perangkat.
 - Bila server menolak satu operasi, transaksi tetap ada di perangkat dan muncul di "Perlu ditinjau". Tidak ada yang dibuang diam-diam.
+- Bila server terganggu di tengah kiriman, sisanya ditahan supaya urutannya tetap: tutup shift tidak pernah mendahului penjualannya. Catatan yang gagal 15 kali ditandai untuk ditinjau, bukan dicoba selamanya.
 
 ## Stok
 

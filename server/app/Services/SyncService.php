@@ -44,8 +44,15 @@ class SyncService
     public static function push(Device $dev, array $ops): array
     {
         $out = [];
+        $stop = false;
         foreach ($ops as $op) {
             $id = strtolower((string) ($op['id'] ?? ''));
+            if ($stop) {
+                // Urutan dijaga: tutup shift tidak boleh mendahului penjualan yang masih harus dicoba lagi.
+                $out[] = ['id' => $op['id'] ?? null, 'status' => 'coba_lagi', 'error' => 'Menunggu catatan sebelumnya.'];
+
+                continue;
+            }
             if (! Str::isUuid($id) || ! isset(self::OPS[$op['type'] ?? '']) || ! is_string($op['payload'] ?? null)) {
                 $out[] = ['id' => $op['id'] ?? null, 'status' => 'ditolak', 'error' => 'Operasi tidak dikenal.'];
 
@@ -67,22 +74,29 @@ class SyncService
 
                     return ['id' => $id, 'status' => 'ok', 'result' => $res];
                 }, 3);
-            } catch (Fail $e) {
+            } catch (\Throwable $e) {
+                if (! $e instanceof Fail && ! self::hopeless($e, $id)) {
+                    // Kesalahan server: perangkat menyimpan operasi ini dan mencoba lagi.
+                    Log::error('sync '.$op['type'].' '.$id.': '.$e->getMessage(), ['exception' => $e]);
+                    $out[] = ['id' => $id, 'status' => 'coba_lagi', 'error' => 'Server sedang bermasalah, akan dicoba lagi.'];
+                    $stop = true;
+
+                    continue;
+                }
+                $why = $e instanceof Fail ? $e->getMessage() : 'Server gagal memproses catatan ini. Datanya masih aman di perangkat.';
+                $e instanceof Fail || Log::error('sync '.$op['type'].' '.$id.' ditolak: '.$e->getMessage(), ['exception' => $e]);
                 try {
-                    DB::transaction(function () use ($dev, $op, $id, $e) {
+                    DB::transaction(function () use ($dev, $op, $id, $why) {
                         if (! DB::table('sync_ops')->where('id', $id)->exists()) {
-                            self::record($dev, $op, $id, 'ditolak', null, $e->getMessage());
+                            self::record($dev, $op, $id, 'ditolak', null, $why);
                         }
                     }, 3);
-                    $out[] = ['id' => $id, 'status' => 'ditolak', 'error' => $e->getMessage()];
+                    $out[] = ['id' => $id, 'status' => 'ditolak', 'error' => $why];
                 } catch (\Throwable $x) {
                     Log::error("sync $id: penolakan belum tercatat, {$x->getMessage()}");
                     $out[] = ['id' => $id, 'status' => 'coba_lagi', 'error' => 'Server sedang bermasalah, akan dicoba lagi.'];
+                    $stop = true;
                 }
-            } catch (\Throwable $e) {
-                // Kesalahan server: perangkat menyimpan operasi ini dan mencoba lagi.
-                Log::error('sync '.$op['type'].' '.$id.': '.$e->getMessage(), ['exception' => $e]);
-                $out[] = ['id' => $id, 'status' => 'coba_lagi', 'error' => 'Server sedang bermasalah, akan dicoba lagi.'];
             } finally {
                 Ctx::clearRev();
                 Ctx::$user = null;
@@ -90,6 +104,17 @@ class SyncService
         }
 
         return $out;
+    }
+
+    /** Isi yang tidak muat di database, atau catatan yang sudah gagal belasan kali, tidak boleh menahan antrean selamanya. */
+    private static function hopeless(\Throwable $e, string $id): bool
+    {
+        if ($e instanceof \Illuminate\Database\QueryException && str_starts_with((string) $e->getCode(), '22')) {
+            return true;
+        }
+        \Illuminate\Support\Facades\Cache::add("gagal|$id", 0, 86400);
+
+        return \Illuminate\Support\Facades\Cache::increment("gagal|$id") >= 15;
     }
 
     private static function record(Device $dev, array $op, string $id, string $status, ?array $res, ?string $err): void
@@ -151,6 +176,9 @@ class SyncService
     {
         $c = Customer::find($d['id'] ?? '');
         $f = collect($d)->only(['name', 'phone', 'email', 'birthday', 'address', 'note', 'consent_marketing', 'member_no'])->map(fn ($v) => $v === '' ? null : $v)->all();
+        foreach (['name' => 100, 'email' => 150, 'address' => 250, 'note' => 500, 'member_no' => 30] as $k => $n) {
+            isset($f[$k]) && $f[$k] = mb_substr((string) $f[$k], 0, $n);
+        }
         if (trim((string) ($f['name'] ?? $c?->name)) === '') {
             throw new Fail('Nama pelanggan wajib diisi.');
         }

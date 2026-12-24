@@ -8,6 +8,7 @@ import { useSession } from '../lib/session'
 import { runOnline } from '../lib/sync'
 import type { Customer, Line, Order, Pay } from '../lib/types'
 import { cx, num, parseNum, rp, uid } from '../lib/util'
+import { approval } from '../ui/approve'
 import { Act, F, Modal, Money, Sel, Text, toast } from '../ui/kit'
 import { nextNo } from '../lib/pos'
 
@@ -48,6 +49,11 @@ export function PayBox({ d, customer, kitchen, onClose, onDone, exchange, deposi
     if (amount <= 0 && !(total - dep - got === 0)) return
     if (isCash && given < amount) throw new Error('Uang yang diterima kurang.')
     if (m === 'kartu_hadiah' && !ref.trim()) throw new Error('Isi kode kartu hadiah.')
+    if (m === 'tempo') {
+      const a = await approval('pelanggan.piutang', 'piutang', d.id, String(amount), `Jual tempo ${rp(amount)} untuk ${customer?.name ?? 'pelanggan'}`)
+      if (!a) return
+      d.approvals = [...d.approvals.filter(x => x.action !== 'piutang'), ...a]
+    }
     const p: Pay = { id: uid(), method: m, amount, ref: ref.trim() || null, ...(isCash ? { tendered: given, change: given - amount } : {}), ...(isCash && cur ? { currency: cur, fx_rate: rate, fx_amount_c: Math.round(parseNum(fx) * 100) } : {}), ...x }
     if (deposit) { await deposit(p); return }
     const list = amount > 0 ? [...pays, p] : pays

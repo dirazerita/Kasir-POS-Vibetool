@@ -53,8 +53,11 @@ export function startSync() {
 async function cycle() {
   if (!tokens.device) return
   try {
-    await push()
+    // Catatan yang gagal di server tidak boleh menghentikan data baru masuk.
+    let gagal: unknown = null
+    try { await push() } catch (e) { if (e instanceof ApiError && e.offline) throw e; gagal = e }
     await pull()
+    if (gagal) throw gagal
     fails = 0
     if (!session.get().online) session.set({ online: true })
     await kv.set('sinkron_terakhir', nowIso())

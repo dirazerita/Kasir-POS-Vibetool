@@ -66,7 +66,7 @@ Cukup shared hosting dengan PHP 8.3, MySQL 8 atau MariaDB 10.6 ke atas, SSH, dan
    ```
 
    Yang wajib diisi di `.env`: `APP_URL` (alamat https Anda), `DB_CONNECTION=mysql`, `DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`.
-5. Pasang cron tiap menit. Ini yang mengirim webhook dan ringkasan harian, serta menghapus usaha contoh yang sudah lama:
+5. Pasang cron tiap menit. Ini yang mengecek pembayaran online yang belum ada kabarnya, mengirim webhook dan ringkasan harian, serta menghapus usaha contoh yang sudah lama:
 
    ```
    * * * * * cd /alamat/folder && php artisan schedule:run > /dev/null 2>&1
@@ -114,7 +114,7 @@ Laci kas dibuka lewat printer struk yang tersambung ke laci.
 
 ## Pembayaran online
 
-QRIS otomatis dan tautan bayar perlu akun Midtrans atau Xendit milik Anda. Isi kuncinya di Pengaturan, Pembayaran, lalu salin alamat webhook yang ditampilkan ke dasbor penyedia. Pakai mode uji coba dulu. Kunci disimpan tersandi di server dan tidak pernah dikirim ke perangkat kasir. Transaksi baru dianggap lunas setelah penyedia menjawab lunas.
+QRIS otomatis dan tautan bayar perlu akun Midtrans atau Xendit milik Anda. Isi kuncinya di Pengaturan, Pembayaran, lalu salin alamat webhook yang ditampilkan ke dasbor penyedia. Pakai mode uji coba dulu. Kunci disimpan tersandi di server dan tidak pernah dikirim ke perangkat kasir. Transaksi baru dianggap lunas setelah penyedia menjawab lunas. Uang yang masuk setelah tagihannya diubah atau ditutup muncul sebagai peringatan di Aktivitas supaya bisa dikembalikan.
 
 ## Uji
 
