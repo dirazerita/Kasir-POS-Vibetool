@@ -1,0 +1,318 @@
+{
+ "name": "Luna POS",
+ "slug": "luna-pos",
+ "country": "Indonesia",
+ "segment": "semua (F&B, retail, jasa)",
+ "platforms": [
+  "Android (kasir + Owner app)",
+  "Web back office"
+ ],
+ "price": "Paket Special: listed normal price Rp3.500.000, offer Rp1.999.000 per year. Hardware bundles (tablet, printer, scanner, drawer): 'contact us'.",
+ "price_source": "https://lunapos.id/",
+ "free_plan": "no free plan stated on pages read",
+ "store_rating": "Cashier app: 4.9 header (~1.41K reviews; 4.5 in the reviews section), 50K+ downloads, updated Dec 1 2026. Owner app: 4.4 (56 reviews), 10K+ downloads.",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "cashier works online and offline",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "barcode_scan": [
+   "Y",
+   "barcode scanner support; 1D scanner sold in retail bundle",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "bundles": [
+   "Y",
+   "product/menu bundles; new combo set",
+   "https://play.google.com/store/apps/details?id=com.luna.pos&hl=in"
+  ],
+  "split_bill": [
+   "Y",
+   "split bill",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "merge_bill": [
+   "Y",
+   "merge bill",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "split_payment": [
+   "Y",
+   "'multi payment' listed, no detail",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "voucher_coupon": [
+   "Y",
+   "CRM and coupons in the special package",
+   "https://lunapos.id/"
+  ],
+  "multi_price_tier": [
+   "Y",
+   "price categories setting; different selling price per outlet",
+   "https://help.lunapos.id/en/collections/1946676-tutorial"
+  ],
+  "tax": [
+   "Y",
+   "tax settings",
+   "https://help.lunapos.id/en/collections/1946676-tutorial"
+  ],
+  "qris_static": [
+   "Y",
+   "QRIS payments; settlement without extra fee in special package (static/dynamic not specified)",
+   "https://lunapos.id/"
+  ],
+  "kitchen_printer": [
+   "Y",
+   "multi printer area",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "cash_drawer": [
+   "Y",
+   "drawer in hardware bundle",
+   "https://lunapos.id/"
+  ],
+  "print_bluetooth": [
+   "Y",
+   "Bluetooth printer in hardware bundle",
+   "https://lunapos.id/"
+  ],
+  "table_map": [
+   "Y",
+   "table management",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "stock_tracking": [
+   "Y",
+   "opening stock, in/out turnover report",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "low_stock_alert": [
+   "Y",
+   "minimum stock alert",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "stock_opname": [
+   "Y",
+   "opname and adjustment",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "purchase_order": [
+   "Y",
+   "purchase order with cost price",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "supplier": [
+   "Y",
+   "supplier contact database",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "stock_transfer": [
+   "Y",
+   "between warehouses",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "multi_warehouse": [
+   "Y",
+   "own warehouse per outlet",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "cogs_fifo_avg": [
+   "Y",
+   "COGS calculation (method not stated)",
+   "https://play.google.com/store/apps/details?id=com.luna.pos&hl=in"
+  ],
+  "production": [
+   "Y",
+   "production module, production cost calculation",
+   "https://lunapos.id/"
+  ],
+  "waste": [
+   "Y",
+   "waste goods module",
+   "https://lunapos.id/"
+  ],
+  "crm_customer": [
+   "Y",
+   "customer database and habit analysis (favourite item, visit time, spend)",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "commission": [
+   "Y",
+   "employee commission computed from performance",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "attendance": [
+   "Y",
+   "staff attendance",
+   "https://lunapos.id/"
+  ],
+  "shift_cash": [
+   "Y",
+   "shift sessions",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "roles_permissions": [
+   "Y",
+   "user settings, approval management",
+   "https://help.lunapos.id/en/collections/1946676-tutorial"
+  ],
+  "expense_tracking": [
+   "Y",
+   "other income/expense transactions",
+   "https://help.lunapos.id/en/collections/1946676-tutorial"
+  ],
+  "profit_loss": [
+   "Y",
+   "automatic P&L",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "balance_sheet_accounting": [
+   "Y",
+   "balance sheet, ledger, chart of accounts, manual journal",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "invoice": [
+   "Y",
+   "create sales invoice",
+   "https://help.lunapos.id/en/collections/1946676-tutorial"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "business analysis dashboard plus Owner app",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "sales_report": [
+   "Y",
+   "sales reports",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "product_report": [
+   "Y",
+   "best sellers, product report",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "hourly_report": [
+   "Y",
+   "peak hour/day charts",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "export_report": [
+   "Y",
+   "all reports downloadable as Excel",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "multi_outlet": [
+   "Y",
+   "per-outlet warehouse, products, price, stock",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "franchise": [
+   "Y",
+   "multi franchise system (listed only)",
+   "https://lunapos.id/feature/back-office/"
+  ],
+  "online_store": [
+   "Y",
+   "TokoLUNA online ordering",
+   "https://lunapos.id/"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Sales order to invoice",
+   "note": "process sales orders into sales invoices (help articles)",
+   "url": "https://help.lunapos.id/en/collections/1946676-tutorial"
+  },
+  {
+   "name": "Asset management",
+   "note": "asset register module",
+   "url": "https://lunapos.id/"
+  },
+  {
+   "name": "Approval management",
+   "note": "approval workflow across the back office",
+   "url": "https://lunapos.id/"
+  },
+  {
+   "name": "LUNA Ecosystem",
+   "note": "supply chain, funding, legal, digital marketing and bookkeeping-assistant services",
+   "url": "https://lunapos.id/"
+  },
+  {
+   "name": "Owner app",
+   "note": "separate monitoring app for owners",
+   "url": "https://play.google.com/store/apps/details?id=com.lunapos.app&hl=in"
+  },
+  {
+   "name": "Multi station cashier",
+   "note": "several stations per outlet",
+   "url": "https://lunapos.id/feature/back-office/"
+  },
+  {
+   "name": "Customer CRM portal",
+   "note": "separate customer-facing CRM app",
+   "url": "https://lunapos.id/"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Server outage/overload blocked access to store management",
+   "url": "https://play.google.com/store/apps/details?id=com.lunapos.app&hl=in"
+  },
+  {
+   "theme": "App slow when used beside other devices",
+   "url": "https://play.google.com/store/apps/details?id=com.lunapos.app&hl=in"
+  },
+  {
+   "theme": "Slow or unresponsive support, sales staff stop helping after the sale",
+   "url": "https://play.google.com/store/apps/details?id=com.lunapos.app&hl=in"
+  },
+  {
+   "theme": "QRIS totals do not always match the bank transfer",
+   "url": "https://play.google.com/store/apps/details?id=com.lunapos.app&hl=in"
+  },
+  {
+   "theme": "Balance sheet inaccessible for nearly three months despite repeated support chats",
+   "url": "https://play.google.com/store/apps/details?id=com.luna.pos&hl=in"
+  },
+  {
+   "theme": "Needed direct GrabFood integration (2020 review)",
+   "url": "https://play.google.com/store/apps/details?id=com.luna.pos&hl=in"
+  },
+  {
+   "theme": "Back office so extensive that it is hard to learn",
+   "url": "https://play.google.com/store/apps/details?id=com.luna.pos&hl=in"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://lunapos.id/",
+   "read": "2026-12-24",
+   "what": "home"
+  },
+  {
+   "url": "https://lunapos.id/feature/back-office/",
+   "read": "2026-12-24",
+   "what": "bo"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=com.luna.pos&hl=in",
+   "read": "2026-12-24",
+   "what": "play"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=com.lunapos.app&hl=in",
+   "read": "2026-12-24",
+   "what": "owner"
+  },
+  {
+   "url": "https://help.lunapos.id/en/collections/1946676-tutorial",
+   "read": "2026-12-24",
+   "what": "help"
+  }
+ ],
+ "unconfirmed": [
+  "Printer models, promo engine, KDS, food-delivery integration not stated on pages read"
+ ]
+}

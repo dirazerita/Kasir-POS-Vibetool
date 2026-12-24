@@ -1,0 +1,450 @@
+{
+ "name": "Loyverse POS",
+ "country": "not stated on pages read",
+ "segment": "retail & F&B kecil",
+ "platforms": [
+  "Android",
+  "iOS",
+  "Web back office"
+ ],
+ "price": "Core free. Add-ons per store: Unlimited Sales History USD7/mo or USD70/yr; Employee Management USD25/mo or USD250/yr; Advanced Inventory USD25/mo or USD250/yr",
+ "price_source": "https://loyverse.com/pricing",
+ "free_plan": "yes - POS, loyalty, KDS, customer display, multi-store, basic inventory; reports limited to last 31 days",
+ "store_rating": "4.8; ~15-18K reviews; 1M+ downloads (Play). Capterra 4.8/458",
+ "slug": "loyverse",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "Sales and shifts work; no refunds, customer sign-up or integrated cards offline",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "barcode_scan": [
+   "Y",
+   "USB/Bluetooth scanners",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "camera_scan": [
+   "Y",
+   "Built-in camera, 1D and QR",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "variants": [
+   "Y",
+   "Size, colour, material",
+   "https://loyverse.com/advanced-inventory"
+  ],
+  "modifiers": [
+   "Y",
+   "Priced options; no stock tracking on modifiers",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "bundles": [
+   "Y",
+   "Composite items/combos",
+   "https://loyverse.com/advanced-inventory"
+  ],
+  "item_note": [
+   "Y",
+   "Notes on item or receipt",
+   "https://loyverse.com/retail-pos"
+  ],
+  "hold_order": [
+   "Y",
+   "Named open tickets, predefined table names, synced",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "split_bill": [
+   "Y",
+   "Up to 20 tickets",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "merge_bill": [
+   "Y",
+   "Merge or move tickets",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "split_payment": [
+   "Y",
+   "Equal or custom portions, separate receipts",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "discount_item": [
+   "Y",
+   "Percent",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "discount_order": [
+   "Y",
+   "Percent or amount",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "tax": [
+   "Y",
+   "Configurable, can depend on dining option",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "rounding": [
+   "Y",
+   "Several steps and directions",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "tips": [
+   "Y",
+   "Preset or custom",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "refund": [
+   "Y",
+   "Partial by quantity; weighed items full only; online only",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "void_with_approval": [
+   "Y",
+   "Permission can block voiding saved items; no per-action approval described",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "customer_display": [
+   "Y",
+   "Free companion app",
+   "https://loyverse.com/pricing"
+  ],
+  "sales_by_weight_scale": [
+   "Y",
+   "Weight items and weight-embedded barcodes",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "cash": [
+   "Y",
+   "Cash type",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "card_edc": [
+   "Y",
+   "Integrated in 30+ countries, else manual entry",
+   "https://loyverse.com/restaurants-pos"
+  ],
+  "print_bluetooth": [
+   "Y",
+   "Supported",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "print_usb": [
+   "Y",
+   "Supported",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "print_lan": [
+   "Y",
+   "Ethernet",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "receipt_email": [
+   "Y",
+   "Queued when offline",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "receipt_custom": [
+   "Y",
+   "Logo and text",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "kitchen_printer": [
+   "Y",
+   "Per station, buzzer",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "cash_drawer": [
+   "Y",
+   "Supported",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "label_barcode_print": [
+   "A",
+   "In Advanced Inventory",
+   "https://loyverse.com/advanced-inventory"
+  ],
+  "kds": [
+   "Y",
+   "Free app, stations, elapsed time",
+   "https://loyverse.com/restaurants-pos"
+  ],
+  "online_food_integration": [
+   "S",
+   "GrabConnect app listed in Loyverse marketplace",
+   "https://loyverse.com/marketplace/grab-connect"
+  ],
+  "recipe_bom": [
+   "Y",
+   "Composite items deduct ingredients",
+   "https://loyverse.com/advanced-inventory"
+  ],
+  "stock_tracking": [
+   "Y",
+   "Free",
+   "https://loyverse.com/advanced-inventory"
+  ],
+  "low_stock_alert": [
+   "Y",
+   "Also negative-stock alert",
+   "https://loyverse.com/advanced-inventory"
+  ],
+  "stock_opname": [
+   "A",
+   "Full/partial counts",
+   "https://loyverse.com/advanced-inventory"
+  ],
+  "purchase_order": [
+   "A",
+   "With autofill",
+   "https://loyverse.com/advanced-inventory"
+  ],
+  "supplier": [
+   "A",
+   "Advanced Inventory",
+   "https://loyverse.com/advanced-inventory"
+  ],
+  "stock_transfer": [
+   "A",
+   "Sent/received tracking",
+   "https://loyverse.com/advanced-inventory"
+  ],
+  "multi_unit": [
+   "A",
+   "Buy by box, sell by piece described in manual",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "cogs_fifo_avg": [
+   "A",
+   "Valuation report with cost and margin",
+   "https://loyverse.com/advanced-inventory"
+  ],
+  "production": [
+   "A",
+   "Auto component deduction",
+   "https://loyverse.com/advanced-inventory"
+  ],
+  "waste": [
+   "A",
+   "Adjustment reasons: damage, loss",
+   "https://loyverse.com/advanced-inventory"
+  ],
+  "import_export_excel": [
+   "Y",
+   "CSV",
+   "https://loyverse.com/advanced-inventory"
+  ],
+  "stock_card": [
+   "A",
+   "Inventory history",
+   "https://loyverse.com/advanced-inventory"
+  ],
+  "crm_customer": [
+   "Y",
+   "Notes and history",
+   "https://loyverse.com/retail-pos"
+  ],
+  "loyalty_points": [
+   "Y",
+   "Free, card barcode identification",
+   "https://play.google.com/store/apps/details?id=com.loyverse.sale&hl=en_US"
+  ],
+  "roles_permissions": [
+   "A",
+   "Employee Management",
+   "https://loyverse.com/pricing"
+  ],
+  "pin_login": [
+   "Y",
+   "PIN switch user",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "shift_cash": [
+   "Y",
+   "Expected vs actual; can hide expected cash from cashier",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "attendance": [
+   "A",
+   "Clock in/out",
+   "https://loyverse.com/pricing"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "Dashboard app",
+   "https://loyverse.com/restaurants-pos"
+  ],
+  "sales_report": [
+   "Y",
+   "31 days free",
+   "https://loyverse.com/pricing"
+  ],
+  "product_report": [
+   "Y",
+   "Item, category, modifier",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "shift_report": [
+   "Y",
+   "Exportable",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "export_report": [
+   "Y",
+   "Spreadsheet; beyond 31 days paid",
+   "https://loyverse.com/pricing"
+  ],
+  "multi_outlet": [
+   "Y",
+   "Free, add-ons per store",
+   "https://loyverse.com/pricing"
+  ],
+  "open_api": [
+   "Y",
+   "API tokens",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "multi_device_sync": [
+   "Y",
+   "Tickets sync real time",
+   "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  ],
+  "multi_language": [
+   "Y",
+   "Site in ~16 languages incl. Bahasa Indonesia; one user finds multi-language weak",
+   "https://loyverse.com/retail-pos"
+  ],
+  "onboarding_import": [
+   "Y",
+   "CSV import",
+   "https://loyverse.com/advanced-inventory"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Hide expected cash",
+   "note": "Role setting so cashiers do a blind count at shift close",
+   "url": "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  },
+  {
+   "name": "Assign tickets to staff",
+   "note": "Permission-gated ticket ownership",
+   "url": "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  },
+  {
+   "name": "Custom sale-screen pages",
+   "note": "Tablet tile pages synced between devices",
+   "url": "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  },
+  {
+   "name": "Weight-embedded barcode",
+   "note": "Reads scale labels EAN-13/UPC-A",
+   "url": "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  },
+  {
+   "name": "Negative stock alert",
+   "note": "Warns when selling beyond stock",
+   "url": "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  },
+  {
+   "name": "Integration marketplace",
+   "note": "QuickBooks, Xero, Zapier, Make, Otter",
+   "url": "https://loyverse.com/restaurants-pos"
+  },
+  {
+   "name": "Delivery address on receipt",
+   "note": "Customer address printed for delivery orders",
+   "url": "https://play.google.com/store/apps/details?id=com.loyverse.sale&hl=en_US"
+  },
+  {
+   "name": "Tip prompt on customer display",
+   "note": "Customer picks tip on second screen",
+   "url": "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "No pay-later/customer credit option",
+   "url": "https://www.capterra.com/p/150632/Loyverse-POS/reviews/"
+  },
+  {
+   "theme": "No invoicing, estimates or receivables",
+   "url": "https://www.capterra.com/p/150632/Loyverse-POS/reviews/"
+  },
+  {
+   "theme": "Employee and stock features need paid add-ons, billed in USD only",
+   "url": "https://www.capterra.com/p/150632/Loyverse-POS/reviews/"
+  },
+  {
+   "theme": "Printer compatibility and Bluetooth pairing trouble; kitchen slip not customisable",
+   "url": "https://www.capterra.com/p/150632/Loyverse-POS/reviews/"
+  },
+  {
+   "theme": "App locks up / slow start",
+   "url": "https://www.capterra.com/p/150632/Loyverse-POS/reviews/"
+  },
+  {
+   "theme": "Cannot correct a wrong payment type after sale",
+   "url": "https://www.capterra.com/p/150632/Loyverse-POS/reviews/"
+  },
+  {
+   "theme": "Set meals with modifiers sent to different kitchens do not work properly",
+   "url": "https://play.google.com/store/apps/details?id=com.loyverse.sale&hl=en_US"
+  },
+  {
+   "theme": "No Windows version",
+   "url": "https://www.capterra.com/p/150632/Loyverse-POS/reviews/"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://loyverse.com/pricing",
+   "read": "2026-12-24",
+   "what": "pricing"
+  },
+  {
+   "url": "https://loyverse.com/advanced-inventory",
+   "read": "2026-12-24",
+   "what": "inventory"
+  },
+  {
+   "url": "https://loyverse.com/restaurants-pos",
+   "read": "2026-12-24",
+   "what": "restaurant page"
+  },
+  {
+   "url": "https://loyverse.com/retail-pos",
+   "read": "2026-12-24",
+   "what": "retail page"
+  },
+  {
+   "url": "https://help.loyverse.com/sites/default/files/loyverse-pos-manual-en.pdf",
+   "read": "2026-12-24",
+   "what": "POS manual (first ~100k chars)"
+  },
+  {
+   "url": "https://help.loyverse.com/help/sales",
+   "read": "2026-12-24",
+   "what": "help index"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=com.loyverse.sale&hl=en_US",
+   "read": "2026-12-24",
+   "what": "Play Store"
+  },
+  {
+   "url": "https://www.capterra.com/p/150632/Loyverse-POS/reviews/",
+   "read": "2026-12-24",
+   "what": "Capterra reviews"
+  },
+  {
+   "url": "https://loyverse.com/marketplace/grab-connect",
+   "read": null,
+   "what": "search result only, page not opened"
+  }
+ ],
+ "unconfirmed": [
+  "last ~20k characters of the manual",
+  "marketplace page (GrabConnect only seen in search result, not opened)",
+  "Country/HQ field is general knowledge, not read on a page"
+ ]
+}

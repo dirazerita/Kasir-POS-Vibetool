@@ -1,0 +1,305 @@
+{
+ "name": "Jubelio POS",
+ "slug": "jubelio-pos",
+ "country": "Indonesia",
+ "segment": "retail omnichannel",
+ "platforms": [
+  "iOS/iPadOS",
+  "Web back office"
+ ],
+ "price": "From Rp150 per processed order (terms apply), one plan incl. POS, WMS, accounting, chat, shipment; unlimited SKUs, users, locations, channels. Free trial; up to 30% off for new users.",
+ "price_source": "https://jubelio.com/pricing/",
+ "free_plan": "no; free trial",
+ "store_rating": "App Store 5.0 (8 ratings). Play Store not read.",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "sync when back online",
+   "https://jubelio.com/software-retail-terbaik"
+  ],
+  "variants": [
+   "S",
+   "SKU variations by size/colour",
+   "https://en.dailysocial.id/post/jubelio-features"
+  ],
+  "bundles": [
+   "S",
+   "bundles in catalogue",
+   "https://en.dailysocial.id/post/jubelio-features"
+  ],
+  "discount_item": [
+   "Y",
+   "strikethrough time-limited price applied automatically",
+   "https://apps.apple.com/id/app/id1636638412"
+  ],
+  "promo_auto": [
+   "Y",
+   "min quantity, buy X get Y, min purchase; by period, location, customer",
+   "https://apps.apple.com/id/app/id1636638412"
+  ],
+  "voucher_coupon": [
+   "Y",
+   "vouchers",
+   "https://jubelio.com/software-retail-terbaik"
+  ],
+  "happy_hour": [
+   "Y",
+   "price book by day",
+   "https://apps.apple.com/id/app/id1636638412"
+  ],
+  "multi_price_tier": [
+   "Y",
+   "price book by location, customer, day",
+   "https://apps.apple.com/id/app/id1636638412"
+  ],
+  "wholesale_qty_price": [
+   "Y",
+   "price by quantity",
+   "https://apps.apple.com/id/app/id1636638412"
+  ],
+  "refund": [
+   "Y",
+   "refund for input errors",
+   "https://apps.apple.com/id/app/id1636638412"
+  ],
+  "exchange": [
+   "S",
+   "return online purchases in store",
+   "https://en.dailysocial.id/post/jubelio-features"
+  ],
+  "deposit_dp": [
+   "S",
+   "partial/down payment",
+   "https://platform.softwareone.com/product/jubelio-pos/PCP-4955-3650"
+  ],
+  "cash": [
+   "Y",
+   "cash",
+   "https://apps.apple.com/id/app/id1636638412"
+  ],
+  "qris_static": [
+   "Y",
+   "QRIS in app (type not stated)",
+   "https://apps.apple.com/id/app/id1636638412"
+  ],
+  "card_edc": [
+   "Y",
+   "debit and credit cards",
+   "https://apps.apple.com/id/app/id1636638412"
+  ],
+  "ewallet": [
+   "Y",
+   "e-wallets",
+   "https://apps.apple.com/id/app/id1636638412"
+  ],
+  "bank_transfer": [
+   "Y",
+   "transfer",
+   "https://jubelio.com/software-retail-terbaik"
+  ],
+  "store_credit": [
+   "S",
+   "usable online or offline",
+   "https://en.dailysocial.id/post/jubelio-features"
+  ],
+  "receipt_email": [
+   "Y",
+   "emailed receipt with product promos",
+   "https://apps.apple.com/id/app/id1636638412"
+  ],
+  "stock_tracking": [
+   "Y",
+   "all branches and channels",
+   "https://jubelio.com/software-retail-terbaik"
+  ],
+  "low_stock_alert": [
+   "S",
+   "custom low-stock limits",
+   "https://en.dailysocial.id/post/jubelio-features"
+  ],
+  "stock_opname": [
+   "S",
+   "import counts, adjustments",
+   "https://en.dailysocial.id/post/jubelio-features"
+  ],
+  "purchase_order": [
+   "S",
+   "PO, goods receipt, invoice, return",
+   "https://en.dailysocial.id/post/jubelio-features"
+  ],
+  "stock_transfer": [
+   "S",
+   "via WMS",
+   "https://en.dailysocial.id/post/jubelio-features"
+  ],
+  "multi_warehouse": [
+   "Y",
+   "WMS included",
+   "https://jubelio.com/pricing/"
+  ],
+  "cogs_fifo_avg": [
+   "S",
+   "latest HPP shown",
+   "https://en.dailysocial.id/post/jubelio-features"
+  ],
+  "loyalty_points": [
+   "Y",
+   "points, vouchers",
+   "https://jubelio.com/software-retail-terbaik"
+  ],
+  "roles_permissions": [
+   "Y",
+   "cashier, supervisor, manager",
+   "https://jubelio.com/software-retail-terbaik"
+  ],
+  "balance_sheet_accounting": [
+   "Y",
+   "accounting included",
+   "https://jubelio.com/pricing/"
+  ],
+  "invoice": [
+   "S",
+   "sales invoicing",
+   "https://en.dailysocial.id/post/jubelio-features"
+  ],
+  "settlement_report": [
+   "S",
+   "marketplace payout settlement",
+   "https://en.dailysocial.id/post/jubelio-features"
+  ],
+  "expense_tracking": [
+   "S",
+   "cash and bank menu",
+   "https://en.dailysocial.id/post/jubelio-features"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "real-time dashboard",
+   "https://apps.apple.com/id/app/id1636638412"
+  ],
+  "sales_report": [
+   "Y",
+   "by cashier or branch",
+   "https://jubelio.com/software-retail-terbaik"
+  ],
+  "product_report": [
+   "Y",
+   "best sellers; dead stock 90 days (S)",
+   "https://jubelio.com/software-retail-terbaik"
+  ],
+  "multi_outlet": [
+   "Y",
+   "unlimited locations",
+   "https://jubelio.com/pricing/"
+  ],
+  "central_product": [
+   "Y",
+   "catalogue pushed to channels",
+   "https://jubelio.com/pricing/"
+  ],
+  "online_store": [
+   "S",
+   "Jubelio Store",
+   "https://en.dailysocial.id/post/jubelio-features"
+  ],
+  "marketplace_sync": [
+   "Y",
+   "Shopee, Tokopedia, Lazada, TikTok Shop",
+   "https://jubelio.com/software-retail-terbaik"
+  ],
+  "social_commerce": [
+   "Y",
+   "social commerce channels",
+   "https://jubelio.com/pricing/"
+  ],
+  "delivery_courier": [
+   "Y",
+   "Jubelio Shipment",
+   "https://jubelio.com/pricing/"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Self-service price checker",
+   "note": "device doubles as a customer price checker",
+   "url": "https://apps.apple.com/id/app/id1636638412"
+  },
+  {
+   "name": "Click and collect / BOPIS",
+   "note": "online order picked up in store",
+   "url": "https://landingpage.jubelio.store/?p=11700"
+  },
+  {
+   "name": "Buy online, return in store",
+   "note": "store handles online returns",
+   "url": "https://en.dailysocial.id/post/jubelio-features"
+  },
+  {
+   "name": "Nearest-store fulfilment",
+   "note": "online order fulfilled by nearest store",
+   "url": "https://en.dailysocial.id/post/jubelio-features"
+  },
+  {
+   "name": "Unified marketplace chat",
+   "note": "one inbox for buyers",
+   "url": "https://en.dailysocial.id/post/jubelio-features"
+  },
+  {
+   "name": "Warehouse management",
+   "note": "putaway, picking, packing roles",
+   "url": "https://en.dailysocial.id/post/jubelio-features"
+  },
+  {
+   "name": "Unlimited custom reports",
+   "note": "included",
+   "url": "https://jubelio.com/pricing/"
+  },
+  {
+   "name": "Printer partners",
+   "note": "Imin, Epson, Panda, Sunmi per a reseller page",
+   "url": "https://platform.softwareone.com/product/jubelio-pos/PCP-4955-3650"
+  }
+ ],
+ "complaints": [],
+ "sources": [
+  {
+   "url": "https://jubelio.com/pricing/",
+   "read": "2026-12-24",
+   "what": "price"
+  },
+  {
+   "url": "https://apps.apple.com/id/app/id1636638412",
+   "read": "2026-12-24",
+   "what": "ios"
+  },
+  {
+   "url": "https://jubelio.com/software-retail-terbaik",
+   "read": "2026-12-24",
+   "what": "ret"
+  },
+  {
+   "url": "https://landingpage.jubelio.store/?p=11700",
+   "read": "2026-12-24",
+   "what": "l1"
+  },
+  {
+   "url": "https://landingpage.jubelio.store/?p=13347",
+   "read": "2026-12-24",
+   "what": "l2"
+  },
+  {
+   "url": "https://platform.softwareone.com/product/jubelio-pos/PCP-4955-3650",
+   "read": "2026-12-24",
+   "what": "so"
+  },
+  {
+   "url": "https://en.dailysocial.id/post/jubelio-features",
+   "read": "2026-12-24",
+   "what": "ds"
+  }
+ ],
+ "unconfirmed": [
+  "jubelio.com/pos/ did not load",
+  "No critical user reviews visible"
+ ]
+}

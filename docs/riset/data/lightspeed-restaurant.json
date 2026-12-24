@@ -1,0 +1,333 @@
+{
+ "name": "Lightspeed Restaurant",
+ "country": "Canada",
+ "segment": "F&B",
+ "platforms": [
+  "iOS (iPad/iPhone)",
+  "Android (O-Series)",
+  "Web back office"
+ ],
+ "price": "Starter USD69, Essential USD189, Premium USD399 (monthly), Enterprise quote; KDS USD30/screen/mo. UK from GBP79/mo",
+ "price_source": "https://www.lightspeedhq.com/pos/restaurant/pricing/",
+ "free_plan": "no",
+ "store_rating": "O-Series Android 2.9-3.0; ~80-97 reviews; 50K+ downloads",
+ "slug": "lightspeed-restaurant",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "Orders and KDS continue, then sync",
+   "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  ],
+  "split_bill": [
+   "Y",
+   "By item, cover or seat",
+   "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  ],
+  "hold_order": [
+   "Y",
+   "Tabs with pre-authorisation",
+   "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  ],
+  "service_charge": [
+   "Y",
+   "Automatic surcharges (O-Series)",
+   "https://play.google.com/store/apps/details?id=com.kounta.androidapp&hl=en_IE"
+  ],
+  "tips": [
+   "Y",
+   "In QR ordering checkout",
+   "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  ],
+  "customer_display": [
+   "Y",
+   "Hardware option",
+   "https://www.lightspeedhq.com/pos/restaurant/pricing/"
+  ],
+  "delivery_order": [
+   "Y",
+   "Takeout and delivery on all plans",
+   "https://www.lightspeedhq.com/pos/restaurant/pricing/"
+  ],
+  "card_edc": [
+   "Y",
+   "Lightspeed Payments, pay at table",
+   "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  ],
+  "ewallet": [
+   "Y",
+   "Mobile wallet and QR",
+   "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  ],
+  "gift_card": [
+   "Y",
+   "Listed tool, no price",
+   "https://www.lightspeedhq.com/pos/restaurant/pricing/"
+  ],
+  "receipt_email": [
+   "Y",
+   "Digital receipt for QR orders",
+   "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  ],
+  "kitchen_printer": [
+   "Y",
+   "Dockets split kitchen/bar",
+   "https://www.lightspeedhq.com/au/pos/restaurant/restaurant-pos/"
+  ],
+  "cash_drawer": [
+   "Y",
+   "Modular hardware",
+   "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  ],
+  "table_map": [
+   "Y",
+   "Editable floor plan",
+   "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  ],
+  "table_qr_order": [
+   "Y",
+   "QR/link order and pay, no app",
+   "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  ],
+  "kds": [
+   "A",
+   "USD30/screen/mo; shows per-dish stage",
+   "https://www.lightspeedhq.com/pos/restaurant/pricing/"
+  ],
+  "waiter_app": [
+   "Y",
+   "Tableside on iPhone with allergen info",
+   "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  ],
+  "queue_number": [
+   "Y",
+   "Order pickup screen hardware",
+   "https://www.lightspeedhq.com/pos/restaurant/pricing/"
+  ],
+  "reservation": [
+   "A",
+   "Own reservations module",
+   "https://www.lightspeedhq.com/pos/restaurant/pricing/"
+  ],
+  "course_menu": [
+   "Y",
+   "Order by course or seat, course calls",
+   "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  ],
+  "recipe_bom": [
+   "Y",
+   "Recipe management (O-Series)",
+   "https://play.google.com/store/apps/details?id=com.kounta.androidapp&hl=en_IE"
+  ],
+  "online_food_integration": [
+   "A",
+   "Deliverect, Uber Eats, Deliveroo",
+   "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  ],
+  "self_order_kiosk": [
+   "Y",
+   "Kiosk module listed (AU)",
+   "https://www.lightspeedhq.com/au/pos/restaurant/restaurant-pos/"
+  ],
+  "stock_tracking": [
+   "Y",
+   "Advanced inventory",
+   "https://www.lightspeedhq.com/pos/restaurant/pricing/"
+  ],
+  "low_stock_alert": [
+   "Y",
+   "Restock to par (O-Series)",
+   "https://play.google.com/store/apps/details?id=com.kounta.androidapp&hl=en_IE"
+  ],
+  "stock_opname": [
+   "Y",
+   "Stocktake (O-Series)",
+   "https://play.google.com/store/apps/details?id=com.kounta.androidapp&hl=en_IE"
+  ],
+  "purchase_order": [
+   "Y",
+   "Purchasing support",
+   "https://www.lightspeedhq.com/au/pos/restaurant/restaurant-pos/"
+  ],
+  "cogs_fifo_avg": [
+   "Y",
+   "Cost of goods (O-Series)",
+   "https://play.google.com/store/apps/details?id=com.kounta.androidapp&hl=en_IE"
+  ],
+  "waste": [
+   "Y",
+   "Waste log (O-Series)",
+   "https://play.google.com/store/apps/details?id=com.kounta.androidapp&hl=en_IE"
+  ],
+  "crm_customer": [
+   "Y",
+   "Guest visits, spend, favourites",
+   "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  ],
+  "loyalty_points": [
+   "Y",
+   "Loyalty module",
+   "https://www.lightspeedhq.com/au/pos/restaurant/restaurant-pos/"
+  ],
+  "schedule": [
+   "Y",
+   "Via integrations",
+   "https://www.lightspeedhq.com/au/pos/restaurant/restaurant-pos/"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "Pulse app: live revenue, covers, table turn time",
+   "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  ],
+  "sales_report": [
+   "Y",
+   "Advanced Insights",
+   "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  ],
+  "product_report": [
+   "Y",
+   "Menu performance",
+   "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  ],
+  "hourly_report": [
+   "Y",
+   "Benchmarks hourly sales",
+   "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  ],
+  "email_report": [
+   "Y",
+   "Scheduled reports (O-Series)",
+   "https://play.google.com/store/apps/details?id=com.kounta.androidapp&hl=en_IE"
+  ],
+  "ai_insight": [
+   "Y",
+   "Lightspeed AI on all plans",
+   "https://www.lightspeedhq.com/pos/restaurant/pricing/"
+  ],
+  "multi_outlet": [
+   "Y",
+   "All plans",
+   "https://www.lightspeedhq.com/pos/restaurant/pricing/"
+  ],
+  "central_product": [
+   "Y",
+   "Menus and prices sync",
+   "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  ],
+  "online_store": [
+   "Y",
+   "Online ordering",
+   "https://www.lightspeedhq.com/pos/restaurant/pricing/"
+  ],
+  "open_api": [
+   "Y",
+   "Raw API access",
+   "https://www.lightspeedhq.com/pos/restaurant/pricing/"
+  ],
+  "settlement_report": [
+   "Y",
+   "Single-view reconciliation",
+   "https://www.lightspeedhq.com/pos/restaurant/pricing/"
+  ],
+  "activity_log": [
+   "Y",
+   "Pulse tracks voids, discounts, refunds by staff",
+   "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  ],
+  "balance_sheet_accounting": [
+   "A",
+   "Accounting integration listed",
+   "https://www.lightspeedhq.com/pos/restaurant/pricing/"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Tempo service pacing alerts",
+   "note": "Flags tables that need attention/are running late (Alerts add-on on Essential)",
+   "url": "https://www.lightspeedhq.com/pos/restaurant/pricing/"
+  },
+  {
+   "name": "Local benchmark",
+   "note": "Compare hourly sales with similar venues nearby",
+   "url": "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  },
+  {
+   "name": "Seat-level ordering",
+   "note": "Order and split by seat; move orders between seats/tables",
+   "url": "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  },
+  {
+   "name": "Task checklists",
+   "note": "Lightspeed Tasks for opening/closing routines",
+   "url": "https://www.lightspeedhq.com/pos/restaurant/pricing/"
+  },
+  {
+   "name": "Hotel PMS charge to room",
+   "note": "PMS integration, revenue centres",
+   "url": "https://www.lightspeedhq.com/pos/restaurant/pricing/"
+  },
+  {
+   "name": "Allergen info on waiter device",
+   "note": "Shown while ordering",
+   "url": "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  },
+  {
+   "name": "Fraud watch by staff",
+   "note": "Live view of voids, discounts and refunds",
+   "url": "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  },
+  {
+   "name": "Table turnover and revenue per table",
+   "note": "Insight report",
+   "url": "https://www.lightspeedhq.com/au/pos/restaurant/restaurant-pos/"
+  },
+  {
+   "name": "Cash advance",
+   "note": "Repaid from sales",
+   "url": "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Card payments fail during service; tickets/receipts do not print",
+   "url": "https://play.google.com/store/apps/details?id=com.kounta.androidapp&hl=en_IE"
+  },
+  {
+   "theme": "Pushed to own payment processing and higher plans",
+   "url": "https://play.google.com/store/apps/details?id=com.kounta.androidapp&hl=en_IE"
+  },
+  {
+   "theme": "Hard for staff to use",
+   "url": "https://play.google.com/store/apps/details?id=com.kounta.androidapp&hl=en_IE"
+  },
+  {
+   "theme": "Support slower since acquisition",
+   "url": "https://play.google.com/store/apps/details?id=com.kounta.androidapp&hl=en_IE"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.lightspeedhq.com/pos/restaurant/pricing/",
+   "read": "2026-12-24",
+   "what": "restaurant pricing"
+  },
+  {
+   "url": "https://www.lightspeedhq.com/uk/blog/lightspeed-restaurant-k-series/",
+   "read": "2026-12-24",
+   "what": "K-Series overview"
+  },
+  {
+   "url": "https://www.lightspeedhq.com/au/pos/restaurant/restaurant-pos/",
+   "read": "2026-12-24",
+   "what": "restaurant POS (AU)"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=com.kounta.androidapp&hl=en_IE",
+   "read": "2026-12-24",
+   "what": "Play: Lightspeed Restaurant O-Series"
+  }
+ ],
+ "unconfirmed": [
+  "K-Series Play/App Store rating",
+  "Country/HQ field is general knowledge, not read on a page"
+ ]
+}

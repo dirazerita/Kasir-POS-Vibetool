@@ -1,0 +1,162 @@
+{
+ "name": "BukuWarung",
+ "slug": "bukuwarung",
+ "country": "Indonesia",
+ "segment": "warung/UMKM mikro, agen PPOB",
+ "platforms": [
+  "Android"
+ ],
+ "price": "Core bookkeeping free (third-party source); earns on payments/PPOB/EDC. No plan prices published on the listing.",
+ "price_source": "https://yespress.io/bukuwarung",
+ "free_plan": "yes (core ledger free, per third-party article)",
+ "store_rating": "3.2 (94.8K reviews), 5M+ downloads, updated Nov 16 2026",
+ "features": {
+  "qris_static": [
+   "S",
+   "QRIS acceptance",
+   "https://teknologi.bisnis.com/read/20260127/84/1947604/bukuwarung-cetak-60-juta-transaksi-pada-2025-punya-8-juta-pengguna"
+  ],
+  "bank_transfer": [
+   "Y",
+   "instant interbank disbursement",
+   "https://play.google.com/store/apps/details?id=com.bukuwarung"
+  ],
+  "payment_link": [
+   "S",
+   "collect by payment link",
+   "https://yespress.io/bukuwarung"
+  ],
+  "card_edc": [
+   "S",
+   "BukuAgen EDC Saku",
+   "https://yespress.io/bukuwarung"
+  ],
+  "soundbox": [
+   "S",
+   "BukuPay QRIS soundbox, soft launch",
+   "https://teknologi.bisnis.com/read/20260127/84/1947604/bukuwarung-cetak-60-juta-transaksi-pada-2025-punya-8-juta-pengguna"
+  ],
+  "print_bluetooth": [
+   "Y",
+   "Bluetooth receipts",
+   "https://play.google.com/store/apps/details?id=com.bukuwarung"
+  ],
+  "receipt_digital_wa": [
+   "Y",
+   "WhatsApp receipt",
+   "https://play.google.com/store/apps/details?id=com.bukuwarung"
+  ],
+  "stock_tracking": [
+   "Y",
+   "automatic updates",
+   "https://play.google.com/store/apps/details?id=com.bukuwarung"
+  ],
+  "low_stock_alert": [
+   "Y",
+   "low-stock alert",
+   "https://play.google.com/store/apps/details?id=com.bukuwarung"
+  ],
+  "customer_debt": [
+   "Y",
+   "receivables with SMS/WhatsApp reminders",
+   "https://play.google.com/store/apps/details?id=com.bukuwarung"
+  ],
+  "debt_payable": [
+   "Y",
+   "own debts",
+   "https://play.google.com/store/apps/details?id=com.bukuwarung"
+  ],
+  "expense_tracking": [
+   "Y",
+   "expenses and purchases",
+   "https://play.google.com/store/apps/details?id=com.bukuwarung"
+  ],
+  "profit_loss": [
+   "Y",
+   "daily to yearly profit reports",
+   "https://play.google.com/store/apps/details?id=com.bukuwarung"
+  ],
+  "sales_report": [
+   "Y",
+   "online cashier sales",
+   "https://play.google.com/store/apps/details?id=com.bukuwarung"
+  ],
+  "export_report": [
+   "Y",
+   "PDF or Excel",
+   "https://play.google.com/store/apps/details?id=com.bukuwarung"
+  ],
+  "multi_outlet": [
+   "Y",
+   "separate books for several businesses",
+   "https://play.google.com/store/apps/details?id=com.bukuwarung"
+  ],
+  "ppob": [
+   "Y",
+   "airtime, data, electricity tokens, e-wallet top-up, bills",
+   "https://play.google.com/store/apps/details?id=com.bukuwarung"
+  ],
+  "data_backup": [
+   "Y",
+   "cloud storage",
+   "https://play.google.com/store/apps/details?id=com.bukuwarung"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Agent banking",
+   "note": "cash withdrawal, transfer, balance check with commissions",
+   "url": "https://yespress.io/bukuwarung"
+  },
+  {
+   "name": "Micro loans",
+   "note": "working capital via partners",
+   "url": "https://teknologi.bisnis.com/read/20260127/84/1947604/bukuwarung-cetak-60-juta-transaksi-pada-2025-punya-8-juta-pengguna"
+  },
+  {
+   "name": "Business savings account",
+   "note": "BukuSimpan at a partner bank",
+   "url": "https://yespress.io/bukuwarung"
+  },
+  {
+   "name": "Debt reminders",
+   "note": "automatic SMS/WhatsApp reminders",
+   "url": "https://play.google.com/store/apps/details?id=com.bukuwarung"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Updates added unused features and made entry slower; note field hidden behind keyboard",
+   "url": "https://play.google.com/store/apps/details?id=com.bukuwarung"
+  },
+  {
+   "theme": "Repeated account verification, limited to some users",
+   "url": "https://play.google.com/store/apps/details?id=com.bukuwarung"
+  },
+  {
+   "theme": "Getting worse with bugs and wrong figures when filtering by date",
+   "url": "https://play.google.com/store/apps/details?id=com.bukuwarung"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://play.google.com/store/apps/details?id=com.bukuwarung",
+   "read": "2026-12-24",
+   "what": "play"
+  },
+  {
+   "url": "https://yespress.io/bukuwarung",
+   "read": "2026-12-24",
+   "what": "yes"
+  },
+  {
+   "url": "https://teknologi.bisnis.com/read/20260127/84/1947604/bukuwarung-cetak-60-juta-transaksi-pada-2025-punya-8-juta-pengguna",
+   "read": "2026-12-24",
+   "what": "bis"
+  }
+ ],
+ "unconfirmed": [
+  "bukuwarung.com did not load",
+  "Visible reviews date from 2021-2022"
+ ]
+}

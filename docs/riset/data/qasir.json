@@ -1,0 +1,415 @@
+{
+ "name": "Qasir",
+ "country": "Indonesia",
+ "segment": "UMKM: retail, F&B, jasa",
+ "platforms": [
+  "Android",
+  "Web back office"
+ ],
+ "price": "Pro Rp699.000 and Pro Plus Rp1.199.000 per 12 months excl. tax (24-month option); extra outlet at extra fee; Insight Bisnis Rp25.000/outlet/month; Enterprise custom",
+ "price_source": "https://www.qasir.id/qasir-pro?region=id&lang=id",
+ "free_plan": "7-day trial only; afterwards owner has limited access. Play listing still mentions free basic features (negotiable price, basic report, calculator, receipt)",
+ "store_rating": "Play Store 4.0 header / 3.7 ratings section, ~32K reviews, 1M+ downloads, updated 2026-12-18",
+ "slug": "qasir",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "Sales recorded without signal, uploaded later; warns not to delete the app before sync",
+   "https://www.qasir.id/en"
+  ],
+  "camera_scan": [
+   "Y",
+   "Barcode scan by phone camera (help article)",
+   "https://bantuan.qasir.id/id/collections/420618-3-kelola-produk-inventori"
+  ],
+  "open_price_item": [
+   "Y",
+   "Negotiable price; calculator mode",
+   "https://play.google.com/store/apps/details?id=com.innovecto.etalastic"
+  ],
+  "variants": [
+   "Y",
+   "Product variations",
+   "https://bantuan.qasir.id/id/collections/420618-3-kelola-produk-inventori"
+  ],
+  "modifiers": [
+   "A",
+   "Subscription; add-on options in Pro Plus",
+   "https://play.google.com/store/apps/details?id=com.innovecto.etalastic"
+  ],
+  "bundles": [
+   "A",
+   "Pro Plus",
+   "https://bantuan.qasir.id/id/articles/6961727-qasir-pro-plus"
+  ],
+  "item_note": [
+   "A",
+   "Transaction notes, Pro Plus",
+   "https://bantuan.qasir.id/id/articles/6961727-qasir-pro-plus"
+  ],
+  "hold_order": [
+   "Y",
+   "Save transaction before payment",
+   "https://bantuan.qasir.id/id/collections/420610-4-transaksi-pembayaran"
+  ],
+  "split_payment": [
+   "Y",
+   "Split payment",
+   "https://bantuan.qasir.id/id/collections/420610-4-transaksi-pembayaran"
+  ],
+  "discount_item": [
+   "Y",
+   "Product discount",
+   "https://bantuan.qasir.id/id/collections/420610-4-transaksi-pembayaran"
+  ],
+  "discount_order": [
+   "A",
+   "Discount templates in Pro Plus",
+   "https://www.qasir.id/en/qasir-pro"
+  ],
+  "multi_price_tier": [
+   "A",
+   "Membership discount (Pro); different price per outlet",
+   "https://bantuan.qasir.id/id/collections/2671935-qasir-pro"
+  ],
+  "wholesale_qty_price": [
+   "A",
+   "Pro Plus",
+   "https://bantuan.qasir.id/id/articles/6961727-qasir-pro-plus"
+  ],
+  "tax": [
+   "A",
+   "Per product, subscription",
+   "https://www.qasir.id/en/qasir-pro"
+  ],
+  "service_charge": [
+   "A",
+   "Service fee by order type, Pro Plus per help article",
+   "https://bantuan.qasir.id/id/collections/420610-4-transaksi-pembayaran"
+  ],
+  "refund": [
+   "Y",
+   "Partial refund and cancellation",
+   "https://bantuan.qasir.id/id/collections/420610-4-transaksi-pembayaran"
+  ],
+  "deposit_dp": [
+   "A",
+   "Down payment, Pro Plus",
+   "https://bantuan.qasir.id/id/articles/6961727-qasir-pro-plus"
+  ],
+  "tempo_credit_sale": [
+   "A",
+   "Debt paid in instalments",
+   "https://www.qasir.id/en/qasir-pro"
+  ],
+  "cash": [
+   "Y",
+   "Cash summary with cash in/out",
+   "https://www.qasir.id/en"
+  ],
+  "qris_static": [
+   "Y",
+   "Single QR for all payment apps",
+   "https://bantuan.qasir.id/id/collections/2671935-qasir-pro"
+  ],
+  "ewallet": [
+   "Y",
+   "Digital payments, MDR article",
+   "https://bantuan.qasir.id/id/collections/420610-4-transaksi-pembayaran"
+  ],
+  "bank_transfer": [
+   "Y",
+   "BCA unique code payment",
+   "https://bantuan.qasir.id/id/collections/420610-4-transaksi-pembayaran"
+  ],
+  "receipt_digital_wa": [
+   "Y",
+   "WhatsApp",
+   "https://www.qasir.id/en"
+  ],
+  "receipt_custom": [
+   "A",
+   "Layout, compact (saves up to 35% paper), logo; Pro Plus",
+   "https://bantuan.qasir.id/id/articles/6961727-qasir-pro-plus"
+  ],
+  "kitchen_printer": [
+   "A",
+   "Kitchen ticket, per category, Pro Plus",
+   "https://www.qasir.id/en/qasir-pro"
+  ],
+  "customer_display": [
+   "Y",
+   "Dual-screen cashier app",
+   "https://www.qasir.id/en/qasir-pro"
+  ],
+  "table_map": [
+   "A",
+   "Table management in Pro Plus",
+   "https://www.qasir.id/en/qasir-pro"
+  ],
+  "table_qr_order": [
+   "A",
+   "Self-order menu (subscription)",
+   "https://play.google.com/store/apps/details?id=com.innovecto.etalastic"
+  ],
+  "queue_number": [
+   "A",
+   "Pro Plus",
+   "https://bantuan.qasir.id/id/articles/6961727-qasir-pro-plus"
+  ],
+  "recipe_bom": [
+   "A",
+   "Raw material and recipe, Pro",
+   "https://bantuan.qasir.id/id/collections/2671935-qasir-pro"
+  ],
+  "online_food_integration": [
+   "N",
+   "States there is no automatic GoFood/GrabFood import yet",
+   "https://www.qasir.id/en"
+  ],
+  "stock_tracking": [
+   "Y",
+   "Automatic deduction",
+   "https://www.qasir.id/en"
+  ],
+  "stock_opname": [
+   "Y",
+   "Stock adjustment",
+   "https://www.qasir.id/en"
+  ],
+  "batch_expiry": [
+   "A",
+   "Reminder near expiry, Pro Plus",
+   "https://bantuan.qasir.id/id/articles/6961727-qasir-pro-plus"
+  ],
+  "stock_card": [
+   "A",
+   "Stock history with who and when, Pro",
+   "https://bantuan.qasir.id/id/collections/2671935-qasir-pro"
+  ],
+  "import_export_excel": [
+   "A",
+   "Bulk export/edit, subscription",
+   "https://www.qasir.id/en/qasir-pro"
+  ],
+  "crm_customer": [
+   "A",
+   "Pro Plus; upload/export customers",
+   "https://www.qasir.id/en/qasir-pro"
+  ],
+  "loyalty_points": [
+   "A",
+   "Pro",
+   "https://bantuan.qasir.id/id/collections/2671935-qasir-pro"
+  ],
+  "customer_debt": [
+   "Y",
+   "Kasbon feature",
+   "https://bantuan.qasir.id/id/collections/420610-4-transaksi-pembayaran"
+  ],
+  "feedback": [
+   "Y",
+   "Customer survey",
+   "https://bantuan.qasir.id/id/collections/420610-4-transaksi-pembayaran"
+  ],
+  "roles_permissions": [
+   "A",
+   "Pro",
+   "https://bantuan.qasir.id/id/collections/2671935-qasir-pro"
+  ],
+  "pin_login": [
+   "Y",
+   "Phone number and PIN",
+   "https://www.qasir.id/en"
+  ],
+  "shift_cash": [
+   "Y",
+   "Cash difference shown at register close",
+   "https://www.qasir.id/en"
+  ],
+  "attendance": [
+   "A",
+   "Pro",
+   "https://bantuan.qasir.id/id/collections/2671935-qasir-pro"
+  ],
+  "staff_assign": [
+   "A",
+   "Assign staff to transactions/tasks and see report, Pro Plus",
+   "https://bantuan.qasir.id/id/articles/6961727-qasir-pro-plus"
+  ],
+  "expense_tracking": [
+   "Y",
+   "Expense log with note and daily total",
+   "https://www.qasir.id/en"
+  ],
+  "profit_loss": [
+   "Y",
+   "Profit from cost price, before expenses",
+   "https://www.qasir.id/en"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "Today's sales, profit, expenses and 7-day chart",
+   "https://www.qasir.id/en"
+  ],
+  "sales_report": [
+   "Y",
+   "Basic free, comprehensive in subscription",
+   "https://play.google.com/store/apps/details?id=com.innovecto.etalastic"
+  ],
+  "hourly_report": [
+   "Y",
+   "Insight card: busiest day and hours",
+   "https://www.qasir.id/en"
+  ],
+  "email_report": [
+   "A",
+   "Daily email, Pro",
+   "https://www.qasir.id/en/qasir-pro"
+  ],
+  "ai_insight": [
+   "A",
+   "Insight Bisnis Rp25.000 per outlet/month: tips, bundle ideas, quiet hours, weekly stock advice",
+   "https://bantuan.qasir.id/id/articles/13192499-maksimalkan-keuntungan-outlet-dengan-fitur-insight-bisnis"
+  ],
+  "multi_outlet": [
+   "A",
+   "Extra fee per outlet",
+   "https://www.qasir.id/en/qasir-pro"
+  ],
+  "online_store": [
+   "Y",
+   "Business website receives online orders",
+   "https://bantuan.qasir.id/id/collections/2297677-fitur-tambahan"
+  ],
+  "service_order_tracking": [
+   "A",
+   "Order status, Pro Plus",
+   "https://bantuan.qasir.id/id/collections/2671935-qasir-pro"
+  ],
+  "multi_device_sync": [
+   "Y",
+   "Several devices at once",
+   "https://www.qasir.id/en"
+  ],
+  "multi_currency": [
+   "Y",
+   "Local currency choice and decimal prices; not several currencies at once",
+   "https://play.google.com/store/apps/details?id=com.innovecto.etalastic"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Decimal stock quantity",
+   "note": "Stock in fractional units",
+   "url": "https://bantuan.qasir.id/id/collections/420610-4-transaksi-pembayaran"
+  },
+  {
+   "name": "Own-page limits",
+   "note": "Android only, web only for monitoring; after the 7-day trial staff cannot sign in and owner access is limited",
+   "url": "https://www.qasir.id/en"
+  },
+  {
+   "name": "Compact receipt",
+   "note": "Uses up to 35% less paper",
+   "url": "https://bantuan.qasir.id/id/articles/6961727-qasir-pro-plus"
+  },
+  {
+   "name": "Custom payment labels",
+   "note": "Name each payment type",
+   "url": "https://bantuan.qasir.id/id/articles/6961727-qasir-pro-plus"
+  },
+  {
+   "name": "Ticket for order changes only",
+   "note": "Print changed items to kitchen",
+   "url": "https://bantuan.qasir.id/id/collections/2297677-fitur-tambahan"
+  },
+  {
+   "name": "Dedicated insight card",
+   "note": "Average ticket, busiest day and hour on home",
+   "url": "https://www.qasir.id/en"
+  },
+  {
+   "name": "Stock turnover report",
+   "note": "Fast/slow movers",
+   "url": "https://bantuan.qasir.id/id/collections/420618-3-kelola-produk-inventori"
+  },
+  {
+   "name": "Enterprise custom POS",
+   "note": "Built to order",
+   "url": "https://www.qasir.id/en/qasir-pro"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Newest version does not run on Android 11, forcing new tablets; 10-minute lockout after two logins",
+   "url": "https://play.google.com/store/apps/details?id=com.innovecto.etalastic"
+  },
+  {
+   "theme": "Stock of two outlets gets mixed and transfers do not always complete",
+   "url": "https://play.google.com/store/apps/details?id=com.innovecto.etalastic"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.qasir.id/en/qasir-pro",
+   "read": "2026-12-24",
+   "what": "Pro page EN"
+  },
+  {
+   "url": "https://www.qasir.id/qasir-pro?region=id&lang=id",
+   "read": "2026-12-24",
+   "what": "Pro page ID prices"
+  },
+  {
+   "url": "https://www.qasir.id/en",
+   "read": "2026-12-24",
+   "what": "home"
+  },
+  {
+   "url": "https://www.qasir.id/en/pricing",
+   "read": "2026-12-24",
+   "what": "pricing"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=com.innovecto.etalastic",
+   "read": "2026-12-24",
+   "what": "Play Store + reviews"
+  },
+  {
+   "url": "https://bantuan.qasir.id/id/collections/420610-4-transaksi-pembayaran",
+   "read": "2026-12-24",
+   "what": "help: transactions (titles)"
+  },
+  {
+   "url": "https://bantuan.qasir.id/id/collections/2297677-fitur-tambahan",
+   "read": "2026-12-24",
+   "what": "help: add-ons (titles)"
+  },
+  {
+   "url": "https://bantuan.qasir.id/id/collections/2671935-qasir-pro",
+   "read": "2026-12-24",
+   "what": "help: Pro (titles)"
+  },
+  {
+   "url": "https://bantuan.qasir.id/id/collections/420618-3-kelola-produk-inventori",
+   "read": "2026-12-24",
+   "what": "help: products (titles)"
+  },
+  {
+   "url": "https://bantuan.qasir.id/id/articles/6961727-qasir-pro-plus",
+   "read": "2026-12-24",
+   "what": "help: Pro Plus article"
+  },
+  {
+   "url": "https://bantuan.qasir.id/id/articles/13192499-maksimalkan-keuntungan-outlet-dengan-fitur-insight-bisnis",
+   "read": "2026-12-24",
+   "what": "help: Insight Bisnis"
+  }
+ ],
+ "unconfirmed": [
+  "Plan table is flattened; Pro vs Pro Plus split partly from help articles",
+  "Printer connection types not stated",
+  "Many help features read as article titles only"
+ ]
+}

@@ -1,0 +1,292 @@
+{
+ "name": "SumUp POS / POS Pro",
+ "country": "UK/EU",
+ "segment": "semua (F&B, retail, jasa)",
+ "platforms": [
+  "SumUp terminals",
+  "Web dashboard"
+ ],
+ "price": "POS Pro GBP49/mo ex VAT. Modules GBP19/mo each: Advanced Stock, KDS (per terminal), Advanced Loyalty, Advanced Promotions, Business Intelligence, Hospitality. Online ordering: table 1.7%+12p, delivery/collection 2.7%+12p",
+ "price_source": "https://sumup.com/en-gb/pos/pricing",
+ "free_plan": "POS Lite exists; monthly cost not read",
+ "store_rating": "Capterra 4.8/17",
+ "slug": "sumup",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "Listed for US POS",
+   "https://www.sumup.com/en-us/pos/sumup-pos/features/"
+  ],
+  "variants": [
+   "Y",
+   "Yes",
+   "https://www.sumup.com/en-gb/point-of-sale-overview/pos-pro/features/"
+  ],
+  "modifiers": [
+   "Y",
+   "Yes",
+   "https://www.sumup.com/en-gb/point-of-sale-overview/pos-pro/features/"
+  ],
+  "bundles": [
+   "A",
+   "Multi-buy/cross-buy in Advanced Promotions",
+   "https://sumup.com/en-gb/pos/pricing"
+  ],
+  "split_bill": [
+   "Y",
+   "By payment type, customer or item",
+   "https://sumup.com/en-gb/pos/pricing"
+  ],
+  "discount_order": [
+   "Y",
+   "Included",
+   "https://sumup.com/en-gb/pos/pricing"
+  ],
+  "promo_auto": [
+   "A",
+   "BOGO, multi-buy module",
+   "https://sumup.com/en-gb/pos/pricing"
+  ],
+  "voucher_coupon": [
+   "A",
+   "Module",
+   "https://sumup.com/en-gb/pos/pricing"
+  ],
+  "tips": [
+   "Y",
+   "Included",
+   "https://sumup.com/en-gb/pos/pricing"
+  ],
+  "refund": [
+   "Y",
+   "Included",
+   "https://sumup.com/en-gb/pos/pricing"
+  ],
+  "cash": [
+   "Y",
+   "Cashbook tool",
+   "https://sumup.com/en-gb/pos/pricing"
+  ],
+  "card_edc": [
+   "Y",
+   "Own or other reader",
+   "https://sumup.com/en-gb/pos/pricing"
+  ],
+  "ewallet": [
+   "Y",
+   "Apple/Google Pay",
+   "https://sumup.com/en-gb/pos/pricing"
+  ],
+  "store_credit": [
+   "Y",
+   "Included",
+   "https://sumup.com/en-gb/pos/pricing"
+  ],
+  "gift_card": [
+   "A",
+   "Module",
+   "https://sumup.com/en-gb/pos/pricing"
+  ],
+  "receipt_email": [
+   "Y",
+   "Print or email",
+   "https://sumup.com/en-gb/pos/pricing"
+  ],
+  "table_map": [
+   "A",
+   "Hospitality module",
+   "https://sumup.com/en-gb/pos/pricing"
+  ],
+  "table_qr_order": [
+   "A",
+   "1.7%+12p per order",
+   "https://sumup.com/en-gb/pos/pricing"
+  ],
+  "kds": [
+   "A",
+   "GBP19 per terminal",
+   "https://sumup.com/en-gb/pos/pricing"
+  ],
+  "recipe_bom": [
+   "A",
+   "Hospitality module",
+   "https://sumup.com/en-gb/pos/pricing"
+  ],
+  "online_food_integration": [
+   "Y",
+   "Delivery app integrations",
+   "https://www.sumup.com/en-gb/point-of-sale-overview/pos-pro/features/"
+  ],
+  "stock_tracking": [
+   "Y",
+   "Basic; control/audit in Advanced Stock",
+   "https://www.sumup.com/en-gb/point-of-sale-overview/pos-pro/features/"
+  ],
+  "low_stock_alert": [
+   "Y",
+   "Automatic (US)",
+   "https://www.sumup.com/en-us/pos/sumup-pos/features/"
+  ],
+  "stock_opname": [
+   "A",
+   "Stock audit reports",
+   "https://sumup.com/en-gb/pos/pricing"
+  ],
+  "purchase_order": [
+   "A",
+   "Advanced Stock",
+   "https://sumup.com/en-gb/pos/pricing"
+  ],
+  "crm_customer": [
+   "Y",
+   "Profiles; US Pro only",
+   "https://www.sumup.com/en-gb/point-of-sale-overview/pos-pro/features/"
+  ],
+  "loyalty_points": [
+   "A",
+   "Goodies app; US points on every payment",
+   "https://sumup.com/en-gb/pos/pricing"
+  ],
+  "marketing_broadcast": [
+   "A",
+   "AI SMS campaigns (US Pro)",
+   "https://www.sumup.com/en-us/pos/sumup-pos/features/"
+  ],
+  "birthday_promo": [
+   "A",
+   "AI SMS birthday (US Pro)",
+   "https://www.sumup.com/en-us/pos/sumup-pos/features/"
+  ],
+  "attendance": [
+   "Y",
+   "Clock in/out",
+   "https://www.sumup.com/en-gb/point-of-sale-overview/pos-pro/features/"
+  ],
+  "roles_permissions": [
+   "Y",
+   "Per-user access",
+   "https://www.sumup.com/en-gb/point-of-sale-overview/pos-pro/features/"
+  ],
+  "shift_cash": [
+   "Y",
+   "Cashbook",
+   "https://sumup.com/en-gb/pos/pricing"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "Included",
+   "https://sumup.com/en-gb/pos/pricing"
+  ],
+  "sales_report": [
+   "Y",
+   "By product, seller, store",
+   "https://sumup.com/en-gb/pos/pricing"
+  ],
+  "product_report": [
+   "Y",
+   "Best/worst sellers, margin",
+   "https://www.sumup.com/en-us/pos/sumup-pos/features/"
+  ],
+  "ai_insight": [
+   "A",
+   "AI promo writer",
+   "https://www.sumup.com/en-us/pos/sumup-pos/features/"
+  ],
+  "multi_outlet": [
+   "Y",
+   "Multi-store",
+   "https://www.sumup.com/en-gb/point-of-sale-overview/pos-pro/features/"
+  ],
+  "online_store": [
+   "A",
+   "Goodeats per-order fee",
+   "https://sumup.com/en-gb/pos/pricing"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Table timer",
+   "note": "How long a table has been occupied",
+   "url": "https://sumup.com/en-gb/pos/pricing"
+  },
+  {
+   "name": "Win-back automation",
+   "note": "AI SMS to lapsed or one-time visitors",
+   "url": "https://www.sumup.com/en-us/pos/sumup-pos/features/"
+  },
+  {
+   "name": "Shared loyalty app",
+   "note": "Customers collect in one app across merchants",
+   "url": "https://sumup.com/en-gb/pos/pricing"
+  },
+  {
+   "name": "Custom data alerts",
+   "note": "Threshold alerts in BI module",
+   "url": "https://sumup.com/en-gb/pos/pricing"
+  },
+  {
+   "name": "Revenue guarantee",
+   "note": "US: refunds difference if loyalty visits earn less than fee",
+   "url": "https://www.sumup.com/en-us/pos/sumup-pos/features/"
+  },
+  {
+   "name": "Pass card fee to card payers (dual pricing)",
+   "note": "US",
+   "url": "https://www.sumup.com/en-us/pos/sumup-pos/features/"
+  },
+  {
+   "name": "Feature toggles",
+   "note": "Turn off unused functions",
+   "url": "https://www.sumup.com/en-gb/point-of-sale-overview/pos-pro/features/"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Confusing plan structure; free plan not practical",
+   "url": "https://www.capterra.com/p/276402/SumUp-Point-of-Sale/reviews/"
+  },
+  {
+   "theme": "Reports lack detail and export",
+   "url": "https://www.capterra.com/p/276402/SumUp-Point-of-Sale/reviews/"
+  },
+  {
+   "theme": "Drops on weak networks",
+   "url": "https://www.capterra.com/p/276402/SumUp-Point-of-Sale/reviews/"
+  },
+  {
+   "theme": "Hardware and fees high",
+   "url": "https://www.capterra.com/p/276402/SumUp-Point-of-Sale/reviews/"
+  },
+  {
+   "theme": "Limited inventory depth and accounting links",
+   "url": "https://www.capterra.com/p/276402/SumUp-Point-of-Sale/reviews/"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://sumup.com/en-gb/pos/pricing",
+   "read": "2026-12-24",
+   "what": "UK pricing"
+  },
+  {
+   "url": "https://www.sumup.com/en-gb/point-of-sale-overview/pos-pro/features/",
+   "read": "2026-12-24",
+   "what": "POS Pro features"
+  },
+  {
+   "url": "https://www.sumup.com/en-us/pos/sumup-pos/features/",
+   "read": "2026-12-24",
+   "what": "US features"
+  },
+  {
+   "url": "https://www.capterra.com/p/276402/SumUp-Point-of-Sale/reviews/",
+   "read": "2026-12-24",
+   "what": "Capterra"
+  }
+ ],
+ "unconfirmed": [
+  "Play Store listing not found",
+  "POS Lite price",
+  "Country/HQ field is general knowledge, not read on a page"
+ ]
+}

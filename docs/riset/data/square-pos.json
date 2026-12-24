@@ -1,0 +1,633 @@
+{
+ "name": "Square POS",
+ "country": "US",
+ "segment": "semua (retail, F&B, jasa/booking)",
+ "platforms": [
+  "Android",
+  "iOS",
+  "Web dashboard",
+  "Square hardware"
+ ],
+ "price": "Free USD0; Plus USD49/mo per location; Premium USD149/mo per location; Pro custom (>USD250k/yr). In-person card fee 2.6%+15c / 2.5%+15c / 2.4%+15c. Add-ons: KDS USD30 (Plus) or USD20 (Premium)/device/mo; Kiosk USD99/device/mo, Kiosk Lite USD50/USD30; Payroll from USD35/mo + USD6/person; MarketMan inventory USD99/mo",
+ "price_source": "https://squareup.com/us/en/point-of-sale/software/pricing",
+ "free_plan": "yes - USD0/location, pays card fees; no SMS marketing, KDS or kiosk; phone support first 90 days only",
+ "store_rating": "4.5; ~242-262K reviews; 10M+ downloads (Play)",
+ "slug": "square-pos",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "Offline card payments included in all plans; must reconnect within 24 h",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "barcode_scan": [
+   "Y",
+   "Scanners supported; barcode (GTIN) scan auto-creates items",
+   "https://squareup.com/us/en/point-of-sale/retail/pricing"
+  ],
+  "modifiers": [
+   "Y",
+   "Item modifiers printed on receipts; advanced modifiers for franchises",
+   "https://squareup.com/ca/en/point-of-sale/features"
+  ],
+  "bundles": [
+   "Y",
+   "Product bundles in store and online",
+   "https://squareup.com/us/en/point-of-sale/retail/pricing"
+  ],
+  "item_note": [
+   "Y",
+   "Order notes on items or custom amounts",
+   "https://squareup.com/ca/en/point-of-sale/features"
+  ],
+  "open_price_item": [
+   "Y",
+   "Custom amounts can be rung up",
+   "https://squareup.com/ca/en/point-of-sale/features"
+  ],
+  "hold_order": [
+   "Y",
+   "Open tickets / open checks and tabs",
+   "https://squareup.com/help/gb/en/article/8439-split-and-merge-open-tickets"
+  ],
+  "split_bill": [
+   "Y",
+   "Split by item, seat or equal payments; reopen checks",
+   "https://squareup.com/us/en/point-of-sale/restaurants/pricing"
+  ],
+  "merge_bill": [
+   "Y",
+   "Merge/move open tickets, iPad only, max 500 items",
+   "https://squareup.com/help/gb/en/article/8439-split-and-merge-open-tickets"
+  ],
+  "split_payment": [
+   "Y",
+   "Split tender across several payment types, one receipt each",
+   "https://squareup.com/ca/en/point-of-sale/features"
+  ],
+  "discount_item": [
+   "Y",
+   "Percent or amount",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "discount_order": [
+   "Y",
+   "Percent or amount",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "promo_auto": [
+   "Y",
+   "Automatic discounts by item, category, quantity or limited time",
+   "https://squareup.com/ca/en/point-of-sale/features"
+  ],
+  "voucher_coupon": [
+   "Y",
+   "Coupons",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "service_charge": [
+   "Y",
+   "Percent or fixed; auto-gratuity by party size",
+   "https://squareup.com/us/en/point-of-sale/restaurants/pricing"
+  ],
+  "tips": [
+   "Y",
+   "Preset/custom tips, tip pooling",
+   "https://squareup.com/ca/en/point-of-sale/features"
+  ],
+  "refund": [
+   "Y",
+   "Full/partial, original method or store credit",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "exchange": [
+   "Y",
+   "Exchanges; cross-location returns on Premium",
+   "https://squareup.com/us/en/point-of-sale/retail/pricing"
+  ],
+  "customer_display": [
+   "Y",
+   "Second screen via Register/Terminal",
+   "https://squareup.com/ca/en/point-of-sale/features"
+  ],
+  "pre_order": [
+   "Y",
+   "Retail and restaurant preorders online",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "deposit_dp": [
+   "Y",
+   "Deposits on invoices and appointments",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "tempo_credit_sale": [
+   "Y",
+   "House accounts invoiced to the customer",
+   "https://squareup.com/us/en/point-of-sale/restaurants/pricing"
+  ],
+  "quotation": [
+   "Y",
+   "Estimates incl. multi-package, auto-convert to invoice",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "sales_by_weight_scale": [
+   "Y",
+   "Decimal quantities by weight/length; scales supported",
+   "https://squareup.com/ca/en/point-of-sale/features"
+  ],
+  "cash": [
+   "Y",
+   "Free to record",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "card_edc": [
+   "Y",
+   "Own readers, terminals and Tap to Pay on phone",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "ewallet": [
+   "Y",
+   "Apple Pay, Google Pay, Cash App Pay QR",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "bank_transfer": [
+   "Y",
+   "ACH via invoice 1%",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "payment_link": [
+   "Y",
+   "Online checkout links",
+   "https://squareup.com/ca/en/point-of-sale/features"
+  ],
+  "gift_card": [
+   "Y",
+   "Physical and eGift; 2.5% load fee on Free/Plus",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "store_credit": [
+   "Y",
+   "Refund to store credit",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "receipt_email": [
+   "Y",
+   "Digital receipt by text or email",
+   "https://squareup.com/ca/en/point-of-sale/features"
+  ],
+  "receipt_custom": [
+   "Y",
+   "Customised per location",
+   "https://squareup.com/ca/en/point-of-sale/features"
+  ],
+  "cash_drawer": [
+   "Y",
+   "Compatible drawers",
+   "https://squareup.com/ca/en/point-of-sale/features"
+  ],
+  "label_barcode_print": [
+   "Y",
+   "Barcode labels, also straight from purchase orders",
+   "https://squareup.com/us/en/point-of-sale/retail/pricing"
+  ],
+  "table_map": [
+   "Y",
+   "Custom floor plans",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "table_qr_order": [
+   "Y",
+   "QR ordering and QR payment on the receipt",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "kds": [
+   "A",
+   "USD30/20 per device/mo on Plus/Premium; not on Free",
+   "https://squareup.com/us/en/point-of-sale/restaurants/pricing"
+  ],
+  "waiter_app": [
+   "Y",
+   "Tableside ordering on handheld",
+   "https://squareup.com/us/en/point-of-sale/restaurants/pricing"
+  ],
+  "queue_number": [
+   "Y",
+   "Order auto-numbering and order-ready texts",
+   "https://squareup.com/us/en/point-of-sale/restaurants/pricing"
+  ],
+  "reservation": [
+   "Y",
+   "Through OpenTable/SevenRooms integrations",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "course_menu": [
+   "A",
+   "Coursing and seat management are Premium features",
+   "https://squareup.com/us/en/point-of-sale/restaurants/pricing"
+  ],
+  "menu_availability_schedule": [
+   "Y",
+   "Time-based categories online; real-time item availability",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "recipe_bom": [
+   "A",
+   "Ingredient-level via MarketMan add-on USD99/mo",
+   "https://squareup.com/us/en/point-of-sale/restaurants/pricing"
+  ],
+  "online_food_integration": [
+   "Y",
+   "DoorDash, Grubhub, Uber Eats (not Indonesian apps)",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "self_order_kiosk": [
+   "A",
+   "USD99/device/mo; Lite USD50/USD30",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "stock_tracking": [
+   "Y",
+   "Integrated tracking a Plus highlight",
+   "https://squareup.com/us/en/point-of-sale/restaurants/pricing"
+  ],
+  "low_stock_alert": [
+   "Y",
+   "Daily alert emails",
+   "https://squareup.com/ca/en/point-of-sale/features"
+  ],
+  "stock_opname": [
+   "Y",
+   "Full and cycle counts",
+   "https://squareup.com/us/en/point-of-sale/retail/pricing"
+  ],
+  "purchase_order": [
+   "Y",
+   "PO incl. CSV/Excel import; Plus highlight",
+   "https://squareup.com/us/en/point-of-sale/retail/pricing"
+  ],
+  "supplier": [
+   "Y",
+   "Vendor profiles and vendor sales report",
+   "https://squareup.com/us/en/point-of-sale/retail/pricing"
+  ],
+  "stock_transfer": [
+   "A",
+   "Transfer orders, Premium highlight",
+   "https://squareup.com/us/en/point-of-sale/retail/pricing"
+  ],
+  "cogs_fifo_avg": [
+   "Y",
+   "Unit costs and COGS report; Plus highlight",
+   "https://squareup.com/us/en/point-of-sale/retail/pricing"
+  ],
+  "import_export_excel": [
+   "Y",
+   "Bulk item import, inventory export",
+   "https://squareup.com/ca/en/point-of-sale/features"
+  ],
+  "stock_card": [
+   "Y",
+   "Inventory history",
+   "https://squareup.com/us/en/point-of-sale/retail/pricing"
+  ],
+  "crm_customer": [
+   "Y",
+   "Auto profiles, segments, purchase history",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "loyalty_points": [
+   "Y",
+   "Loyalty rewards listed for Plus",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "marketing_broadcast": [
+   "A",
+   "Email and SMS campaigns; 500 SMS in Plus, 2,500 in Premium",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "feedback": [
+   "Y",
+   "Private feedback from the digital receipt; Google review monitoring",
+   "https://squareup.com/ca/en/point-of-sale/features"
+  ],
+  "prepaid_package": [
+   "Y",
+   "Class packages",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "roles_permissions": [
+   "Y",
+   "Unlimited custom permission sets",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "pin_login": [
+   "Y",
+   "Passcode or badge for clock in",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "shift_cash": [
+   "Y",
+   "Close-of-day/shift reports with tip payouts",
+   "https://squareup.com/us/en/point-of-sale/restaurants/pricing"
+  ],
+  "attendance": [
+   "Y",
+   "Timecards, breaks, overtime, geofencing, early clock-in block",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "commission": [
+   "Y",
+   "Commission tracking",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "payroll": [
+   "A",
+   "From USD35/mo + USD6/person",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "activity_log": [
+   "A",
+   "Part of Advanced Access team add-on (Canada page)",
+   "https://squareup.com/ca/en/point-of-sale/features"
+  ],
+  "schedule": [
+   "Y",
+   "Shifts, time off, trades",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "profit_loss": [
+   "Y",
+   "Projected profit report (not full P&L)",
+   "https://squareup.com/us/en/point-of-sale/retail/pricing"
+  ],
+  "invoice": [
+   "Y",
+   "Recurring, batch, milestone schedules, reminders",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "settlement_report": [
+   "Y",
+   "Transfer/reconciliation report",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "Sales insights and live section reporting",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "sales_report": [
+   "Y",
+   "By item, category, location",
+   "https://squareup.com/us/en/point-of-sale/restaurants/pricing"
+  ],
+  "product_report": [
+   "Y",
+   "Sell-through, ageing inventory, menu reports",
+   "https://squareup.com/us/en/point-of-sale/retail/pricing"
+  ],
+  "shift_report": [
+   "Y",
+   "Live section and shift reports",
+   "https://squareup.com/us/en/point-of-sale/restaurants/pricing"
+  ],
+  "export_report": [
+   "Y",
+   "Dashboard export",
+   "https://squareup.com/ca/en/point-of-sale/features"
+  ],
+  "email_report": [
+   "Y",
+   "Daily summary email, rolling out",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "ai_insight": [
+   "Y",
+   "Squaremates AI assistant",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "forecast": [
+   "Y",
+   "Labour cost forecasting",
+   "https://squareup.com/us/en/point-of-sale/restaurants/pricing"
+  ],
+  "multi_outlet": [
+   "Y",
+   "Multi-location; plan priced per location",
+   "https://squareup.com/ca/en/point-of-sale/features"
+  ],
+  "franchise": [
+   "Y",
+   "Square for Franchises",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "central_product": [
+   "Y",
+   "Multi-channel menu/item management",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "online_store": [
+   "Y",
+   "Website builder with SEO on Free",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "product_catalog_link": [
+   "Y",
+   "Ordering profile/online ordering page",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "open_api": [
+   "Y",
+   "Developer APIs",
+   "https://squareup.com/ca/en/point-of-sale/features"
+  ],
+  "delivery_courier": [
+   "Y",
+   "Local delivery, shipping labels, live rates",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "social_commerce": [
+   "Y",
+   "Instagram/Facebook/Google integrations",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "appointment_booking": [
+   "Y",
+   "Calendars, waitlist, no-show fees, classes, resources",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "staff_assign": [
+   "Y",
+   "Multi-staff appointment booking",
+   "https://squareup.com/us/en/point-of-sale/software/pricing"
+  ],
+  "multi_device_sync": [
+   "Y",
+   "Terminal, Register and tablets on one account",
+   "https://squareup.com/ca/en/point-of-sale/features"
+  ],
+  "onboarding_import": [
+   "Y",
+   "Bulk catalogue import",
+   "https://squareup.com/us/en/point-of-sale/retail/pricing"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "No-show and cancellation fees",
+   "note": "Card held at booking, processing-time blocks, daily booking limits",
+   "url": "https://squareup.com/us/en/point-of-sale/software/pricing"
+  },
+  {
+   "name": "Voice ordering (AI, beta)",
+   "note": "AI takes phone orders into the POS",
+   "url": "https://squareup.com/us/en/point-of-sale/software/pricing"
+  },
+  {
+   "name": "Contracts with e-signature",
+   "note": "Can require signature before the invoice is payable",
+   "url": "https://squareup.com/us/en/point-of-sale/software/pricing"
+  },
+  {
+   "name": "Milestone payment schedules",
+   "note": "Invoices split into staged payments",
+   "url": "https://squareup.com/us/en/point-of-sale/software/pricing"
+  },
+  {
+   "name": "Bar-tab pre-authorisation",
+   "note": "Holds card when opening a tab",
+   "url": "https://squareup.com/us/en/point-of-sale/restaurants/pricing"
+  },
+  {
+   "name": "Order-ready text",
+   "note": "KDS sends SMS when food is done",
+   "url": "https://squareup.com/us/en/point-of-sale/restaurants/pricing"
+  },
+  {
+   "name": "Age verification prompt",
+   "note": "Checkout prompt for restricted goods",
+   "url": "https://squareup.com/us/en/point-of-sale/retail/pricing"
+  },
+  {
+   "name": "Bottle deposits",
+   "note": "Refundable container deposit line",
+   "url": "https://squareup.com/us/en/point-of-sale/retail/pricing"
+  },
+  {
+   "name": "Business phone number",
+   "note": "Call-to-text, voicemail transcription, shared inbox",
+   "url": "https://squareup.com/us/en/point-of-sale/software/pricing"
+  },
+  {
+   "name": "Bitcoin acceptance",
+   "note": "0% until 2027",
+   "url": "https://squareup.com/us/en/point-of-sale/software/pricing"
+  },
+  {
+   "name": "Working capital and banking",
+   "note": "Loans up to USD350K, checking/savings linked to sales",
+   "url": "https://squareup.com/us/en/point-of-sale/retail/pricing"
+  },
+  {
+   "name": "Ageing inventory and sell-through report",
+   "note": "Highlights dead stock",
+   "url": "https://squareup.com/us/en/point-of-sale/retail/pricing"
+  },
+  {
+   "name": "AI photo polish",
+   "note": "Automatic background removal for item images",
+   "url": "https://squareup.com/us/en/point-of-sale/retail/pricing"
+  },
+  {
+   "name": "Geofenced clock-in",
+   "note": "Blocks clock-in away from site or too early",
+   "url": "https://squareup.com/us/en/point-of-sale/software/pricing"
+  },
+  {
+   "name": "Abandoned cart emails",
+   "note": "Online store recovery",
+   "url": "https://squareup.com/us/en/point-of-sale/software/pricing"
+  },
+  {
+   "name": "Drive-thru workflow",
+   "note": "Hardware via partner",
+   "url": "https://squareup.com/us/en/point-of-sale/software/pricing"
+  },
+  {
+   "name": "Remote device management",
+   "note": "Manage POS devices centrally",
+   "url": "https://squareup.com/us/en/point-of-sale/software/pricing"
+  },
+  {
+   "name": "Buy-now-pay-later",
+   "note": "Afterpay, 6%+30c",
+   "url": "https://squareup.com/us/en/point-of-sale/software/pricing"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Sudden account freezes and held payouts with little explanation",
+   "url": "https://www.trustpilot.com/review/squareup.com%2Fus"
+  },
+  {
+   "theme": "Support reached only through bots or scripts; missed callbacks",
+   "url": "https://www.trustpilot.com/review/squareup.com%2Fus"
+  },
+  {
+   "theme": "Fees and plan prices keep rising",
+   "url": "https://www.trustpilot.com/review/squareup.com%2Fus"
+  },
+  {
+   "theme": "Disputes/chargebacks usually go against the merchant",
+   "url": "https://www.trustpilot.com/review/squareup.com%2Fus"
+  },
+  {
+   "theme": "Tap to Pay fails on some Android phones; app unreliable",
+   "url": "https://play.google.com/store/apps/details?id=com.squareup&hl=en_CA"
+  },
+  {
+   "theme": "Billing continues or is wrong after downgrade",
+   "url": "https://www.trustpilot.com/review/squareup.com%2Fus"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://squareup.com/us/en/point-of-sale/software/pricing",
+   "read": "2026-12-24",
+   "what": "pricing, all modes"
+  },
+  {
+   "url": "https://squareup.com/us/en/point-of-sale/retail/pricing",
+   "read": "2026-12-24",
+   "what": "retail pricing"
+  },
+  {
+   "url": "https://squareup.com/us/en/point-of-sale/restaurants/pricing",
+   "read": "2026-12-24",
+   "what": "restaurant pricing"
+  },
+  {
+   "url": "https://squareup.com/ca/en/point-of-sale/features",
+   "read": "2026-12-24",
+   "what": "POS features (Canada)"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=com.squareup&hl=en_CA",
+   "read": "2026-12-24",
+   "what": "Play Store listing"
+  },
+  {
+   "url": "https://squareup.com/help/gb/en/article/8439-split-and-merge-open-tickets",
+   "read": "2026-12-24",
+   "what": "help: split/merge tickets"
+  },
+  {
+   "url": "https://www.trustpilot.com/review/squareup.com%2Fus",
+   "read": "2026-12-24",
+   "what": "Trustpilot reviews"
+  }
+ ],
+ "unconfirmed": [
+  "Which plan holds each untiered feature: the page only states tier for a few",
+  "print interfaces (BT/USB/LAN) not read",
+  "Country/HQ field is general knowledge, not read on a page"
+ ]
+}

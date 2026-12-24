@@ -1,0 +1,306 @@
+{
+ "name": "Pawoon",
+ "country": "Indonesia",
+ "segment": "F&B, retail",
+ "platforms": [
+  "Android",
+  "Web dashboard",
+  "iOS (App Store listing exists, not readable)"
+ ],
+ "price": "Own price page not readable. Third-party, conflicting: Rp229.000-329.000 or Rp299.000 per outlet/month (HashMicro 2026); older Basic Rp149.000, Pro Rp250.000/month (DailySocial, undated)",
+ "price_source": "https://www.hashmicro.com/id/blog/5-pos-retail-terbaik-di-indonesia-blog",
+ "free_plan": "yes per developer reply on Play (2019): 500 transactions/month; third party says 1 outlet, 1 cashier",
+ "store_rating": "Play Store 3.8, 2.42K reviews, 100K+ downloads, last update 2025-08-13",
+ "slug": "pawoon",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "Works without internet, uploads when back online",
+   "https://www.pawoon.com/features/"
+  ],
+  "barcode_scan": [
+   "Y",
+   "Barcode scanner support",
+   "https://play.google.com/store/apps/details?id=com.pawoon.pos"
+  ],
+  "variants": [
+   "S",
+   "Product variants or options (third-party tutorial)",
+   "https://en.dailysocial.id/post/penggunakan-aplikasi-kasir-pawoon"
+  ],
+  "item_note": [
+   "S",
+   "Order notes from waiter",
+   "https://en.dailysocial.id/post/what-is-pawoon"
+  ],
+  "hold_order": [
+   "S",
+   "Saved unpaid transactions",
+   "https://en.dailysocial.id/post/penggunakan-aplikasi-kasir-pawoon"
+  ],
+  "split_bill": [
+   "Y",
+   "Split bill with receipt per person's items",
+   "https://www.pawoon.com/features/"
+  ],
+  "split_payment": [
+   "Y",
+   "Several payment methods in one transaction",
+   "https://play.google.com/store/apps/details?id=com.pawoon.pos"
+  ],
+  "promo_auto": [
+   "Y",
+   "Applied automatically on criteria; buy A free B",
+   "https://www.pawoon.com/features/"
+  ],
+  "voucher_coupon": [
+   "Y",
+   "Vouchers",
+   "https://play.google.com/store/apps/details?id=com.pawoon.pos"
+  ],
+  "happy_hour": [
+   "Y",
+   "With or without minimum purchase",
+   "https://www.pawoon.com/features/"
+  ],
+  "multi_price_tier": [
+   "Y",
+   "Only per-outlet price stated on own page",
+   "https://www.pawoon.com/features/"
+  ],
+  "tax": [
+   "S",
+   "Tax setting per product",
+   "https://en.dailysocial.id/post/penggunakan-aplikasi-kasir-pawoon"
+  ],
+  "cash": [
+   "Y",
+   "Cash",
+   "https://play.google.com/store/apps/details?id=com.pawoon.pos"
+  ],
+  "card_edc": [
+   "Y",
+   "Card payments",
+   "https://play.google.com/store/apps/details?id=com.pawoon.pos"
+  ],
+  "ewallet": [
+   "Y",
+   "GoPay, OVO, DANA, LinkAja",
+   "https://play.google.com/store/apps/details?id=com.pawoon.pos"
+  ],
+  "print_bluetooth": [
+   "Y",
+   "Thermal and dot-matrix, Bluetooth/LAN",
+   "https://play.google.com/store/apps/details?id=com.pawoon.pos"
+  ],
+  "print_lan": [
+   "Y",
+   "LAN printers",
+   "https://play.google.com/store/apps/details?id=com.pawoon.pos"
+  ],
+  "receipt_email": [
+   "Y",
+   "Printed or emailed receipt",
+   "https://www.pawoon.com/features/"
+  ],
+  "kitchen_printer": [
+   "Y",
+   "Split printer routes food and drinks to separate kitchens",
+   "https://www.pawoon.com/features/"
+  ],
+  "cash_drawer": [
+   "Y",
+   "Supported",
+   "https://play.google.com/store/apps/details?id=com.pawoon.pos"
+  ],
+  "table_map": [
+   "Y",
+   "Table occupancy view and order tracking",
+   "https://www.pawoon.com/features/"
+  ],
+  "waiter_app": [
+   "Y",
+   "Separate waiter app sends to POS and kitchen",
+   "https://www.pawoon.com/features/"
+  ],
+  "recipe_bom": [
+   "Y",
+   "Raw material recipe with auto deduction",
+   "https://www.pawoon.com/features/"
+  ],
+  "stock_tracking": [
+   "Y",
+   "Real-time stock",
+   "https://play.google.com/store/apps/details?id=com.pawoon.pos"
+  ],
+  "stock_opname": [
+   "Y",
+   "Regular stock taking",
+   "https://www.pawoon.com/features/"
+  ],
+  "purchase_order": [
+   "Y",
+   "PO to suppliers",
+   "https://www.pawoon.com/features/"
+  ],
+  "supplier": [
+   "S",
+   "Supplier listed in comparison table",
+   "https://www.hashmicro.com/id/blog/5-pos-retail-terbaik-di-indonesia-blog"
+  ],
+  "stock_transfer": [
+   "Y",
+   "Between branches",
+   "https://www.pawoon.com/features/"
+  ],
+  "import_export_excel": [
+   "S",
+   "Bulk product import/export",
+   "https://en.dailysocial.id/post/penggunakan-aplikasi-kasir-pawoon"
+  ],
+  "crm_customer": [
+   "Y",
+   "Customer profiles and purchase tracking",
+   "https://www.pawoon.com/features/"
+  ],
+  "loyalty_points": [
+   "Y",
+   "Coalition loyalty with Ponta; Play listing also mentions own points and rewards",
+   "https://www.pawoon.com/features/"
+  ],
+  "roles_permissions": [
+   "Y",
+   "Permissions per staff",
+   "https://www.pawoon.com/features/"
+  ],
+  "shift_cash": [
+   "S",
+   "Cash recap with cash in/out",
+   "https://en.dailysocial.id/post/penggunakan-aplikasi-kasir-pawoon"
+  ],
+  "expense_tracking": [
+   "S",
+   "Cash in and out per outlet",
+   "https://en.dailysocial.id/post/penggunakan-aplikasi-kasir-pawoon"
+  ],
+  "profit_loss": [
+   "Y",
+   "COGS-based gross profit report",
+   "https://www.pawoon.com/features/"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "Reports from phone, tablet, PC",
+   "https://www.pawoon.com/features/"
+  ],
+  "sales_report": [
+   "Y",
+   "18+ reports",
+   "https://play.google.com/store/apps/details?id=com.pawoon.pos"
+  ],
+  "product_report": [
+   "Y",
+   "Top products in owner app",
+   "https://apps.apple.com/se/app/my-pawoon/id1590616846?l=en-GB"
+  ],
+  "sales_target": [
+   "Y",
+   "Track progress to sales target in owner app",
+   "https://apps.apple.com/se/app/my-pawoon/id1590616846?l=en-GB"
+  ],
+  "multi_outlet": [
+   "Y",
+   "Multi-branch",
+   "https://play.google.com/store/apps/details?id=com.pawoon.pos"
+  ],
+  "ppob": [
+   "Y",
+   "Sells phone credit and data packages",
+   "https://play.google.com/store/apps/details?id=com.pawoon.pos"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Coalition loyalty (Ponta)",
+   "note": "Points usable at other merchants",
+   "url": "https://www.pawoon.com/features/"
+  },
+  {
+   "name": "Kiosk lock (Samsung Knox)",
+   "note": "Locks tablet to the POS app",
+   "url": "https://play.google.com/store/apps/details?id=com.pawoon.pos"
+  },
+  {
+   "name": "Owner app My Pawoon",
+   "note": "Sales graph, top outlet, targets",
+   "url": "https://apps.apple.com/se/app/my-pawoon/id1590616846?l=en-GB"
+  },
+  {
+   "name": "Raw-material ordering and business loans",
+   "note": "Ecosystem services",
+   "url": "https://midtrans.com/partners/details/pawoon-1"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "After trial ends no upgrade guidance; free plan capped at 500 transactions/month; no PC version (2019)",
+   "url": "https://play.google.com/store/apps/details?id=com.pawoon.pos"
+  },
+  {
+   "theme": "Data could not be migrated v1 to v2; frequent errors and server outages; confusing UI; slow support (2019)",
+   "url": "https://play.google.com/store/apps/details?id=com.pawoon.pos"
+  },
+  {
+   "theme": "Recurring monthly problems, slow support, not fit for fast-moving business (2019)",
+   "url": "https://play.google.com/store/apps/details?id=com.pawoon.pos"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.pawoon.com/features/",
+   "read": "2026-12-24",
+   "what": "features (stored copy)"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=com.pawoon.pos",
+   "read": "2026-12-24",
+   "what": "Play Store listing + reviews"
+  },
+  {
+   "url": "https://play.google.com/store/apps/developer?id=Pawoon",
+   "read": "2026-12-24",
+   "what": "Play developer page"
+  },
+  {
+   "url": "https://en.dailysocial.id/post/what-is-pawoon",
+   "read": "2026-12-24",
+   "what": "3rd-party feature/price article, undated"
+  },
+  {
+   "url": "https://en.dailysocial.id/post/penggunakan-aplikasi-kasir-pawoon",
+   "read": "2026-12-24",
+   "what": "3rd-party tutorial"
+  },
+  {
+   "url": "https://midtrans.com/partners/details/pawoon-1",
+   "read": "2026-12-24",
+   "what": "Midtrans partner page"
+  },
+  {
+   "url": "https://apps.apple.com/se/app/my-pawoon/id1590616846?l=en-GB",
+   "read": "2026-12-24",
+   "what": "owner app listing"
+  },
+  {
+   "url": "https://www.hashmicro.com/id/blog/5-pos-retail-terbaik-di-indonesia-blog",
+   "read": "2026-12-24",
+   "what": "competitor's comparison"
+  }
+ ],
+ "unconfirmed": [
+  "pawoon.com home and pricing blocked by robots rules",
+  "App Store listing (id1546031246) returned an error twice",
+  "Current price and plan limits",
+  "Play listing last updated Aug 2025: product may be slow-moving"
+ ]
+}

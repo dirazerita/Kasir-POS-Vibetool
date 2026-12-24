@@ -1,0 +1,422 @@
+{
+ "name": "Nuta POS (Nutapos)",
+ "slug": "nuta-pos",
+ "country": "Indonesia",
+ "segment": "F&B",
+ "platforms": [
+  "Android phone",
+  "Android tablet",
+  "Web/Windows (Chrome)"
+ ],
+ "price": "Pay-per-receipt from Rp200/nota (min top-up Rp50.000, balance never expires, fee can be passed to the customer) OR subscription per outlet: phone Rp125.000/month, tablet Rp250.000/month, web Rp250.000/month (yearly discounts). Add-ons: selfie attendance Rp2.500/employee/month; QRIS 0.7%; tables Rp50.000/month; loyalty Rp99.000/month; KDS Rp99.000/month; accounting Rp200.000/month (each or Rp200/nota); My Nutapos Rp200/transaction; WhatsApp daily report Rp500/send.",
+ "price_source": "https://nutapos.com/harga/",
+ "free_plan": "no; 14-day trial, pay-per-receipt has no monthly fee",
+ "store_rating": "4.7 (1.06K reviews), 50K+ downloads, updated Nov 25 2026",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "sales and printing continue offline, sync later",
+   "https://nutapos.com/fitur-dasar/kasir/"
+  ],
+  "variants": [
+   "Y",
+   "size, flavour etc., sales report per variant",
+   "https://nutapos.com/fitur-dasar/kasir/"
+  ],
+  "modifiers": [
+   "Y",
+   "paid add-on options with own report",
+   "https://www.nutapos.com/"
+  ],
+  "bundles": [
+   "Y",
+   "e.g. buy 1 get 1 packages",
+   "https://www.nutapos.com/"
+  ],
+  "hold_order": [
+   "Y",
+   "save unpaid orders",
+   "https://nutapos.com/fitur-dasar/kasir/"
+  ],
+  "discount_order": [
+   "Y",
+   "percent or price cut",
+   "https://www.nutapos.com/"
+  ],
+  "promo_auto": [
+   "Y",
+   "conditions set in back office, applied automatically at cashier, with validity period",
+   "https://nutapos.com/fitur-dasar/promo-diskon/"
+  ],
+  "multi_price_tier": [
+   "Y",
+   "price markup by sale type, e.g. GoFood",
+   "https://nutapos.com/fitur-dasar/kasir/"
+  ],
+  "tax": [
+   "Y",
+   "automatic",
+   "https://nutapos.com/fitur-dasar/kasir/"
+  ],
+  "rounding": [
+   "Y",
+   "price rounding, with report",
+   "https://nutapos.com/fitur-dasar/kasir/"
+  ],
+  "customer_display": [
+   "Y",
+   "added in v10.3.0 with promo images/video",
+   "https://play.google.com/store/apps/details?id=com.lentera.nuta"
+  ],
+  "cash": [
+   "Y",
+   "cash",
+   "https://nutapos.com/fitur-dasar/kasir/"
+  ],
+  "qris_static": [
+   "Y",
+   "static QR",
+   "https://nutapos.com/fitur-dasar/kasir/"
+  ],
+  "qris_dynamic": [
+   "A",
+   "digital payment add-on 0.7%, needs internet",
+   "https://nutapos.com/pertanyaan-pengguna/"
+  ],
+  "card_edc": [
+   "Y",
+   "EDC recorded as a payment method",
+   "https://nutapos.com/fitur-dasar/kasir/"
+  ],
+  "ewallet": [
+   "Y",
+   "e-wallets",
+   "https://nutapos.com/fitur-dasar/kasir/"
+  ],
+  "bank_transfer": [
+   "Y",
+   "bank transfer",
+   "https://nutapos.com/fitur-dasar/kasir/"
+  ],
+  "print_bluetooth": [
+   "Y",
+   "Bluetooth/thermal",
+   "https://www.nutapos.com/"
+  ],
+  "receipt_digital_wa": [
+   "Y",
+   "automatic by WhatsApp",
+   "https://nutapos.com/fitur-dasar/kasir/"
+  ],
+  "receipt_email": [
+   "Y",
+   "automatic by email",
+   "https://nutapos.com/fitur-dasar/kasir/"
+  ],
+  "receipt_custom": [
+   "Y",
+   "receipt layout customisable",
+   "https://www.nutapos.com/"
+  ],
+  "kitchen_printer": [
+   "Y",
+   "separate kitchen and bar printing",
+   "https://nutapos.com/pertanyaan-pengguna/"
+  ],
+  "cash_drawer": [
+   "Y",
+   "optional hardware sold",
+   "https://www.nutapos.com/"
+  ],
+  "table_map": [
+   "A",
+   "drag-and-drop floors/tables, status; tablet only",
+   "https://nutapos.com/fitur-tambahan/meja/"
+  ],
+  "table_qr_order": [
+   "A",
+   "My Nutapos: scan, order, pay without app",
+   "https://www.nutapos.com/"
+  ],
+  "kds": [
+   "A",
+   "colour timers, sound alert, 4 kitchen reports",
+   "https://nutapos.com/fitur-tambahan/kitchen-display-system/"
+  ],
+  "reservation": [
+   "Y",
+   "reservation detail report, reservation areas",
+   "https://nutapos.com/fitur-dasar/laporan/"
+  ],
+  "recipe_bom": [
+   "Y",
+   "ingredient deduction per sale",
+   "https://www.nutapos.com/"
+  ],
+  "stock_tracking": [
+   "Y",
+   "products and ingredients",
+   "https://nutapos.com/fitur-dasar/stok/"
+  ],
+  "low_stock_alert": [
+   "Y",
+   "email and tablet alerts",
+   "https://nutapos.com/fitur-dasar/stok/"
+  ],
+  "purchase_order": [
+   "Y",
+   "record purchases paid or on credit",
+   "https://nutapos.com/fitur-dasar/stok/"
+  ],
+  "supplier": [
+   "Y",
+   "supplier list",
+   "https://nutapos.com/fitur-dasar/stok/"
+  ],
+  "stock_transfer": [
+   "Y",
+   "between outlets",
+   "https://nutapos.com/fitur-dasar/stok/"
+  ],
+  "batch_expiry": [
+   "Y",
+   "waste/expiry report only",
+   "https://nutapos.com/fitur-dasar/stok/"
+  ],
+  "waste": [
+   "Y",
+   "waste report",
+   "https://nutapos.com/fitur-dasar/stok/"
+  ],
+  "cogs_fifo_avg": [
+   "Y",
+   "COGS reports (method not stated)",
+   "https://nutapos.com/fitur-dasar/laporan/"
+  ],
+  "stock_card": [
+   "Y",
+   "movement history",
+   "https://nutapos.com/fitur-dasar/stok/"
+  ],
+  "import_export_excel": [
+   "Y",
+   "product import/export Excel",
+   "https://nutapos.com/pertanyaan-pengguna/"
+  ],
+  "crm_customer": [
+   "Y",
+   "purchase history",
+   "https://www.nutapos.com/"
+  ],
+  "loyalty_points": [
+   "A",
+   "points, multiple rewards, expiry, manual correction",
+   "https://nutapos.com/fitur-tambahan/loyalty-pelanggan/"
+  ],
+  "roles_permissions": [
+   "Y",
+   "per role",
+   "https://www.nutapos.com/"
+  ],
+  "attendance": [
+   "A",
+   "selfie clock in/out",
+   "https://www.nutapos.com/"
+  ],
+  "shift_cash": [
+   "Y",
+   "open/close outlet with opening cash; sales by shift",
+   "https://nutapos.com/fitur-dasar/kasir/"
+  ],
+  "expense_tracking": [
+   "Y",
+   "operational expenses, by recipient",
+   "https://nutapos.com/fitur-dasar/laporan/"
+  ],
+  "profit_loss": [
+   "Y",
+   "profit reports in base; accounting P&L is an add-on",
+   "https://nutapos.com/fitur-dasar/laporan/"
+  ],
+  "balance_sheet_accounting": [
+   "A",
+   "balance sheet, ledger, journals",
+   "https://nutapos.com/fitur-tambahan/akuntansi/"
+  ],
+  "debt_payable": [
+   "Y",
+   "debt per supplier, debt card, payments",
+   "https://nutapos.com/fitur-dasar/laporan/"
+  ],
+  "tax_report": [
+   "Y",
+   "tax report",
+   "https://nutapos.com/fitur-dasar/laporan/"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "live sales, gross profit",
+   "https://www.nutapos.com/"
+  ],
+  "sales_report": [
+   "Y",
+   "40+ reports",
+   "https://nutapos.com/pertanyaan-pengguna/"
+  ],
+  "product_report": [
+   "Y",
+   "by item, variant, add-on",
+   "https://nutapos.com/fitur-dasar/laporan/"
+  ],
+  "shift_report": [
+   "Y",
+   "sales and profit by shift",
+   "https://nutapos.com/fitur-dasar/laporan/"
+  ],
+  "hourly_report": [
+   "Y",
+   "sales by time period",
+   "https://nutapos.com/fitur-dasar/laporan/"
+  ],
+  "export_report": [
+   "Y",
+   "Excel or PDF",
+   "https://nutapos.com/pertanyaan-pengguna/"
+  ],
+  "email_report": [
+   "A",
+   "daily summary to WhatsApp, Rp500/send",
+   "https://nutapos.com/harga/"
+  ],
+  "multi_outlet": [
+   "Y",
+   "one back office",
+   "https://www.nutapos.com/"
+  ],
+  "multi_device_sync": [
+   "Y",
+   "several tablets per outlet",
+   "https://nutapos.com/pertanyaan-pengguna/"
+  ],
+  "central_product": [
+   "Y",
+   "products managed from back office",
+   "https://www.nutapos.com/"
+  ],
+  "demo_mode": [
+   "Y",
+   "14-day trial of all features",
+   "https://nutapos.com/harga/"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Hide sold-out items",
+   "note": "products with empty stock cannot be picked at the cashier",
+   "url": "https://nutapos.com/fitur-dasar/stok/"
+  },
+  {
+   "name": "Hybrid pricing",
+   "note": "choose pay-per-receipt or subscription and switch any time; balance does not expire",
+   "url": "https://nutapos.com/harga/"
+  },
+  {
+   "name": "Pass usage fee to diner",
+   "note": "the Rp200 fee can be printed on the customer's receipt",
+   "url": "https://nutapos.com/harga/"
+  },
+  {
+   "name": "Free thermal paper offer",
+   "note": "Rp400/transaction option includes free thermal paper",
+   "url": "https://nutapos.com/harga/"
+  },
+  {
+   "name": "Deleted-order report",
+   "note": "separate reports for deleted, unpaid and cancelled orders",
+   "url": "https://nutapos.com/fitur-dasar/laporan/"
+  },
+  {
+   "name": "Visitor analytics",
+   "note": "guest count per table shown as daily/monthly charts",
+   "url": "https://nutapos.com/fitur-tambahan/meja/"
+  },
+  {
+   "name": "Loyalty self-redemption",
+   "note": "customer redeems rewards in the self-order page",
+   "url": "https://nutapos.com/fitur-tambahan/loyalty-pelanggan/"
+  },
+  {
+   "name": "Average spend report",
+   "note": "average per customer and by price range",
+   "url": "https://nutapos.com/fitur-dasar/laporan/"
+  }
+ ],
+ "complaints": [],
+ "sources": [
+  {
+   "url": "https://www.nutapos.com/",
+   "read": "2026-12-24",
+   "what": "home"
+  },
+  {
+   "url": "https://nutapos.com/harga/",
+   "read": "2026-12-24",
+   "what": "harga"
+  },
+  {
+   "url": "https://nutapos.com/fitur-dasar/kasir/",
+   "read": "2026-12-24",
+   "what": "kasir"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=com.lentera.nuta",
+   "read": "2026-12-24",
+   "what": "play"
+  },
+  {
+   "url": "https://nutapos.com/fitur-tambahan/loyalty-pelanggan/",
+   "read": "2026-12-24",
+   "what": "loy"
+  },
+  {
+   "url": "https://nutapos.com/fitur-dasar/stok/",
+   "read": "2026-12-24",
+   "what": "stok"
+  },
+  {
+   "url": "https://nutapos.com/pertanyaan-pengguna/",
+   "read": "2026-12-24",
+   "what": "faq"
+  },
+  {
+   "url": "https://nutapos.com/fitur-dasar/laporan/",
+   "read": "2026-12-24",
+   "what": "lap"
+  },
+  {
+   "url": "https://nutapos.com/fitur-tambahan/meja/",
+   "read": "2026-12-24",
+   "what": "meja"
+  },
+  {
+   "url": "https://nutapos.com/fitur-dasar/promo-diskon/",
+   "read": "2026-12-24",
+   "what": "promo"
+  },
+  {
+   "url": "https://nutapos.com/fitur-tambahan/akuntansi/",
+   "read": "2026-12-24",
+   "what": "akt"
+  },
+  {
+   "url": "https://nutapos.com/fitur-tambahan/kitchen-display-system/",
+   "read": "2026-12-24",
+   "what": "kds"
+  }
+ ],
+ "unconfirmed": [
+  "The three Play Store reviews shown had no complaints",
+  "GoFood is only a sale type with price markup; no direct food-app integration found",
+  "Split bill, merge bill, refund not mentioned on the cashier/table pages read"
+ ]
+}

@@ -1,0 +1,358 @@
+{
+ "name": "StoreHub",
+ "country": "Malaysia (MY, PH)",
+ "segment": "F&B & retail",
+ "platforms": [
+  "iPad",
+  "Android tablet",
+  "Web BackOffice"
+ ],
+ "price": "Malaysia: Starter from RM122/mo, Advanced from RM235/mo, Pro from RM471/mo, 1 register + 1 store each (cafe page lists RM1,456 / 2,811 / 5,645 per year). Philippines: PHP26,988 / 53,988 / 107,988 per year. Card: debit 0.60%, credit 1.20%. Membership, Engage, SuperBundle add-ons unpriced",
+ "price_source": "https://www.storehub.com/my/blog/pos-system-for-grocery-store-malaysia",
+ "free_plan": "no - 14-day trial (PH), 45-day trial on Advanced/Pro (MY)",
+ "store_rating": "Capterra 3.1/7 reviews",
+ "slug": "storehub",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "Cash only offline; card/e-wallet need internet",
+   "https://www.storehub.com/my/blog/pos-system-for-grocery-store-malaysia"
+  ],
+  "barcode_scan": [
+   "Y",
+   "Checkout and stocktake",
+   "https://www.storehub.com/my/blog/pos-system-for-grocery-store-malaysia"
+  ],
+  "variants": [
+   "Y",
+   "Stock per variant, custom attributes",
+   "https://www.storehub.com/ph/blog/specialty-store-pos-system-philippines"
+  ],
+  "modifiers": [
+   "Y",
+   "Tap-through groups, ingredient deduction on modifiers too",
+   "https://www.storehub.com/ph/blog/bakery-pos-system-philippines"
+  ],
+  "bundles": [
+   "Y",
+   "Composite inventory",
+   "https://www.storehub.com/ph/blog/specialty-store-pos-system-philippines"
+  ],
+  "promo_auto": [
+   "Y",
+   "Customisable promotions, multi-item promos",
+   "https://www.storehub.com/my/blog/pos-system-for-grocery-store-malaysia"
+  ],
+  "discount_item": [
+   "Y",
+   "Item-level discounts on receipt",
+   "https://www.storehub.com/ph/blog/specialty-store-pos-system-philippines"
+  ],
+  "pre_order": [
+   "Y",
+   "Pickup date, orders with reminders",
+   "https://www.storehub.com/ph/blog/bakery-pos-system-philippines"
+  ],
+  "deposit_dp": [
+   "Y",
+   "Deposit tracking for pre-orders",
+   "https://www.storehub.com/ph/blog/bakery-pos-system-philippines"
+  ],
+  "delivery_order": [
+   "Y",
+   "Own riders or StoreHub network",
+   "https://www.storehub.com/my/blog/best-pos-system-for-fnb-malaysia"
+  ],
+  "cash": [
+   "Y",
+   "Yes",
+   "https://www.storehub.com/my/blog/pos-system-for-grocery-store-malaysia"
+  ],
+  "card_edc": [
+   "Y",
+   "StoreHub Pay",
+   "https://www.storehub.com/my/blog/pos-system-for-grocery-store-malaysia"
+  ],
+  "ewallet": [
+   "Y",
+   "Touch n Go, GrabPay, DuitNow QR",
+   "https://www.storehub.com/my/blog/pos-system-for-grocery-store-malaysia"
+  ],
+  "store_credit": [
+   "Y",
+   "Cashback spendable at any branch",
+   "https://www.storehub.com/ph/blog/multi-outlet-cafe-pos-philippines"
+  ],
+  "table_qr_order": [
+   "Y",
+   "QR Order & Pay",
+   "https://www.storehub.com/my/blog/best-pos-system-for-fnb-malaysia"
+  ],
+  "kds": [
+   "Y",
+   "By station and timing",
+   "https://www.storehub.com/my/blog/best-pos-system-for-fnb-malaysia"
+  ],
+  "recipe_bom": [
+   "Y",
+   "Recipe-level deduction and cost per item",
+   "https://www.storehub.com/ph/blog/bakery-pos-system-philippines"
+  ],
+  "online_food_integration": [
+   "Y",
+   "Foodpanda, ShopeeFood",
+   "https://www.storehub.com/blog/storehub-vs-loyverse"
+  ],
+  "stock_tracking": [
+   "Y",
+   "Basic on Starter, advanced on Advanced",
+   "https://www.storehub.com/my/blog/pos-system-for-grocery-store-malaysia"
+  ],
+  "low_stock_alert": [
+   "Y",
+   "Reorder level, plan varies",
+   "https://www.storehub.com/my/blog/pos-system-for-grocery-store-malaysia"
+  ],
+  "stock_opname": [
+   "Y",
+   "Scanner stocktakes",
+   "https://www.storehub.com/my/blog/pos-system-for-grocery-store-malaysia"
+  ],
+  "stock_transfer": [
+   "A",
+   "Between outlets, Advanced up; two-tap with log at both ends",
+   "https://www.storehub.com/my/blog/pos-system-for-grocery-store-malaysia"
+  ],
+  "cogs_fifo_avg": [
+   "Y",
+   "Component cost tracked",
+   "https://www.storehub.com/ph/blog/specialty-store-pos-system-philippines"
+  ],
+  "import_export_excel": [
+   "Y",
+   "Data import",
+   "https://www.storehub.com/ph/blog/specialty-store-pos-system-philippines"
+  ],
+  "crm_customer": [
+   "Y",
+   "Purchase history",
+   "https://www.storehub.com/ph/blog/specialty-store-pos-system-philippines"
+  ],
+  "loyalty_points": [
+   "A",
+   "Membership add-on",
+   "https://www.storehub.com/my/blog/pos-system-for-restaurant-malaysia"
+  ],
+  "membership_tier": [
+   "A",
+   "Tiered with cashback",
+   "https://www.storehub.com/my/blog/pos-system-for-cafe-malaysia"
+  ],
+  "marketing_broadcast": [
+   "A",
+   "Automated SMS campaigns (Engage add-on)",
+   "https://www.storehub.com/my/blog/pos-system-for-restaurant-malaysia"
+  ],
+  "birthday_promo": [
+   "A",
+   "Birthday SMS/voucher",
+   "https://www.storehub.com/my/blog/pos-system-for-cafe-malaysia"
+  ],
+  "shift_cash": [
+   "Y",
+   "Shift report to BackOffice",
+   "https://www.storehub.com/blog/storehub-vs-loyverse"
+  ],
+  "shift_report": [
+   "Y",
+   "X and Z readings (PH)",
+   "https://www.storehub.com/ph/blog/specialty-store-pos-system-philippines"
+  ],
+  "tax_report": [
+   "Y",
+   "LHDN e-invoice auto submission; BIR in PH",
+   "https://www.storehub.com/my/blog/pos-system-for-grocery-store-malaysia"
+  ],
+  "invoice": [
+   "Y",
+   "E-invoice MyInvois",
+   "https://www.storehub.com/my/blog/pos-system-for-restaurant-malaysia"
+  ],
+  "balance_sheet_accounting": [
+   "Y",
+   "QuickBooks, Xero, Financio integration",
+   "https://www.storehub.com/blog/storehub-vs-loyverse"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "Manager App live sales by outlet",
+   "https://www.storehub.com/my/blog/pos-system-for-restaurant-malaysia"
+  ],
+  "sales_report": [
+   "Y",
+   "Real time",
+   "https://www.storehub.com/ph/blog/specialty-store-pos-system-philippines"
+  ],
+  "product_report": [
+   "Y",
+   "Per SKU, sell-through",
+   "https://www.storehub.com/ph/blog/specialty-store-pos-system-philippines"
+  ],
+  "multi_outlet": [
+   "A",
+   "Advanced and up",
+   "https://www.storehub.com/my/blog/best-pos-system-for-fnb-malaysia"
+  ],
+  "central_product": [
+   "A",
+   "Push menu/price to all outlets",
+   "https://www.storehub.com/my/blog/best-pos-system-for-fnb-malaysia"
+  ],
+  "online_store": [
+   "Y",
+   "Webstore and Beep",
+   "https://www.storehub.com/blog/storehub-vs-loyverse"
+  ],
+  "marketplace_sync": [
+   "A",
+   "Shopee, Lazada, TikTok Shop, Zalora, Shopify; Advanced up",
+   "https://www.storehub.com/ph/blog/specialty-store-pos-system-philippines"
+  ],
+  "delivery_courier": [
+   "Y",
+   "Beep Delivery 9% per order",
+   "https://www.storehub.com/my/blog/best-pos-system-for-fnb-malaysia"
+  ],
+  "multi_currency": [
+   "Y",
+   "Multi-currency loyalty across countries",
+   "https://www.storehub.com/ph/blog/multi-outlet-cafe-pos-philippines"
+  ],
+  "multi_language": [
+   "Y",
+   "EN, BM, Chinese incl. QR menu and KDS",
+   "https://www.storehub.com/my/blog/pos-system-for-cafe-malaysia"
+  ],
+  "multi_device_sync": [
+   "Y",
+   "Real time",
+   "https://www.storehub.com/ph/blog/multi-outlet-cafe-pos-philippines"
+  ],
+  "onboarding_import": [
+   "Y",
+   "SKU, recipe, customer migration",
+   "https://www.storehub.com/ph/blog/bakery-pos-system-philippines"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Automatic tax e-invoice filing",
+   "note": "Files e-invoice to tax authority in background, all plans",
+   "url": "https://www.storehub.com/my/blog/pos-system-for-grocery-store-malaysia"
+  },
+  {
+   "name": "Cashback engine",
+   "note": "Automatic cashback spendable at any branch",
+   "url": "https://www.storehub.com/ph/blog/multi-outlet-cafe-pos-philippines"
+  },
+  {
+   "name": "Five ways to join membership",
+   "note": "Receipt QR, counter QR, QR order, link, cashier",
+   "url": "https://www.storehub.com/my/blog/pos-system-for-cafe-malaysia"
+  },
+  {
+   "name": "Own delivery network at 9%",
+   "note": "Against 25-35% for aggregators (vendor figure)",
+   "url": "https://www.storehub.com/ph/blog/bakery-pos-system-philippines"
+  },
+  {
+   "name": "Pickup-day reminders",
+   "note": "Pre-order reminders to staff",
+   "url": "https://www.storehub.com/ph/blog/bakery-pos-system-philippines"
+  },
+  {
+   "name": "Integrated card settlement",
+   "note": "Free settlement, no per-transaction fee",
+   "url": "https://www.storehub.com/my/blog/pos-system-for-cafe-malaysia"
+  },
+  {
+   "name": "Warranty note and gift-wrap line on receipt",
+   "note": "Specialty retail receipts",
+   "url": "https://www.storehub.com/ph/blog/specialty-store-pos-system-philippines"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "App update dropped an existing printer; told to buy new model",
+   "url": "https://www.capterra.com/p/146620/StoreHub"
+  },
+  {
+   "theme": "Base and mid plans cap number of products too low",
+   "url": "https://www.capterra.com/p/146620/StoreHub"
+  },
+  {
+   "theme": "Live support could not fix faults on the spot",
+   "url": "https://www.capterra.com/p/146620/StoreHub"
+  },
+  {
+   "theme": "Tax reports did not match back-office reports",
+   "url": "https://www.capterra.com/p/146620/StoreHub"
+  },
+  {
+   "theme": "Billing starts before system is in use",
+   "url": "https://www.capterra.com/p/146620/StoreHub"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.storehub.com/my/blog/pos-system-for-grocery-store-malaysia",
+   "read": "2026-12-24",
+   "what": "grocery page"
+  },
+  {
+   "url": "https://www.storehub.com/my/blog/best-pos-system-for-fnb-malaysia",
+   "read": "2026-12-24",
+   "what": "F&B guide"
+  },
+  {
+   "url": "https://www.storehub.com/my/blog/pos-system-for-restaurant-malaysia",
+   "read": "2026-12-24",
+   "what": "restaurant page"
+  },
+  {
+   "url": "https://www.storehub.com/my/blog/pos-system-for-cafe-malaysia",
+   "read": "2026-12-24",
+   "what": "cafe page"
+  },
+  {
+   "url": "https://www.storehub.com/ph/blog/specialty-store-pos-system-philippines",
+   "read": "2026-12-24",
+   "what": "specialty store PH"
+  },
+  {
+   "url": "https://www.storehub.com/ph/blog/multi-outlet-cafe-pos-philippines",
+   "read": "2026-12-24",
+   "what": "multi-outlet cafe PH"
+  },
+  {
+   "url": "https://www.storehub.com/ph/blog/bakery-pos-system-philippines",
+   "read": "2026-12-24",
+   "what": "bakery PH"
+  },
+  {
+   "url": "https://www.storehub.com/blog/storehub-vs-loyverse",
+   "read": "2026-12-24",
+   "what": "vs Loyverse"
+  },
+  {
+   "url": "https://www.capterra.com/p/146620/StoreHub",
+   "read": "2026-12-24",
+   "what": "Capterra"
+  }
+ ],
+ "unconfirmed": [
+  "Official pricing page not opened (prices from StoreHub's own articles)",
+  "Features largely not mapped to plans",
+  "Country/HQ field is general knowledge, not read on a page"
+ ]
+}

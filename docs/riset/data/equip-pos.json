@@ -1,0 +1,190 @@
+{
+ "name": "EQUIP POS (EQUIP ERP)",
+ "slug": "equip-pos",
+ "country": "Indonesia",
+ "segment": "retail & F&B multi-outlet, distributor, apotek/klinik",
+ "platforms": [
+  "Web/cloud (devices not specified)"
+ ],
+ "price": "Not published; depends on outlets, modules and scale. Free demo/trial and 30-minute consultation.",
+ "price_source": "https://www.equiperp.com/sistem-pos/",
+ "free_plan": "free trial offered, limits not stated",
+ "store_rating": "no store listing found; SourceForge has no reviews",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "stable offline mode, no detail",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "barcode_scan": [
+   "Y",
+   "described generally in the FAQ",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "split_payment": [
+   "Y",
+   "split and partial payment",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "deposit_dp": [
+   "Y",
+   "partial payments",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "promo_auto": [
+   "Y",
+   "promotions targeted from transaction history",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "multi_price_tier": [
+   "S",
+   "multiprice support",
+   "https://sourceforge.net/software/product/EQUIP-ERP/"
+  ],
+  "qris_static": [
+   "Y",
+   "QRIS (type not stated)",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "card_edc": [
+   "Y",
+   "cards",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "ewallet": [
+   "Y",
+   "10+ payment methods",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "cash": [
+   "Y",
+   "incl. COD",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "table_qr_order": [
+   "S",
+   "integrated e-menu for F&B",
+   "https://sourceforge.net/software/product/EQUIP-ERP/"
+  ],
+  "stock_tracking": [
+   "Y",
+   "central real-time stock",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "low_stock_alert": [
+   "Y",
+   "alerts",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "purchase_order": [
+   "Y",
+   "procurement linked to stock",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "supplier": [
+   "Y",
+   "linked suppliers",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "crm_customer": [
+   "Y",
+   "CRM module",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "roles_permissions": [
+   "Y",
+   "access rights",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "shift_cash": [
+   "Y",
+   "shift management",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "profit_loss": [
+   "Y",
+   "sales flow into accounting reports",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "balance_sheet_accounting": [
+   "Y",
+   "Accounting module",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "all branches",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "sales_report": [
+   "Y",
+   "filter by cashier, outlet, hour",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "product_report": [
+   "Y",
+   "best sellers",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "hourly_report": [
+   "Y",
+   "by operating hour",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "ai_insight": [
+   "Y",
+   "trends and restock needs",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "forecast": [
+   "Y",
+   "demand trend by AI",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "multi_outlet": [
+   "Y",
+   "aimed at 10-500+ outlets",
+   "https://www.equiperp.com/sistem-pos/"
+  ],
+  "onboarding_import": [
+   "Y",
+   "training, data migration, go-live support",
+   "https://www.equiperp.com/sistem-pos/"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Cashier performance",
+   "note": "track performance per cashier",
+   "url": "https://www.equiperp.com/sistem-pos/"
+  },
+  {
+   "name": "COD as payment method",
+   "note": "cash on delivery at POS",
+   "url": "https://www.equiperp.com/sistem-pos/"
+  }
+ ],
+ "complaints": [],
+ "sources": [
+  {
+   "url": "https://www.equiperp.com/sistem-pos/",
+   "read": "2026-12-24",
+   "what": "pos"
+  },
+  {
+   "url": "https://sourceforge.net/software/product/EQUIP-ERP/",
+   "read": "2026-12-24",
+   "what": "sf"
+  },
+  {
+   "url": "https://www.equiperp.com/",
+   "read": "2026-12-24",
+   "what": "home"
+  }
+ ],
+ "unconfirmed": [
+  "Prices, devices and offline details not published",
+  "No user reviews found",
+  "SourceForge checklist contradicts its own description, treat S items as weak"
+ ]
+}

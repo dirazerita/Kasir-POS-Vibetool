@@ -1,0 +1,449 @@
+{
+ "name": "Petpooja",
+ "country": "India",
+ "segment": "F&B",
+ "platforms": [
+  "Windows/desktop (Electron)",
+  "Android",
+  "On-premise local server",
+  "iOS/Android admin app",
+  "Web"
+ ],
+ "price": "Core / Growth / Scale tiers; amounts not shown on the page (varies by region, contact sales)",
+ "price_source": "https://www.petpooja.com/poss/pricing",
+ "free_plan": "not confirmed",
+ "store_rating": "Merchant app 4.8; ~25-26K reviews; 500K+ downloads. Capterra 4.6/37",
+ "slug": "petpooja",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "Up to 5 days offline, not on Lite build",
+   "https://blog.petpooja.com/industry-business-guides/petpooja-pos-types-lite-android-local-electron-comparison/"
+  ],
+  "variants": [
+   "Y",
+   "Variations",
+   "https://blog.petpooja.com/industry-business-guides/petpooja-pos-types-lite-android-local-electron-comparison/"
+  ],
+  "modifiers": [
+   "Y",
+   "Add-ons per item",
+   "https://blog.petpooja.com/industry-business-guides/petpooja-pos-types-lite-android-local-electron-comparison/"
+  ],
+  "discount_order": [
+   "Y",
+   "By service type/region; discount report",
+   "https://www.petpooja.com/poss/restaurant-billing-software"
+  ],
+  "voucher_coupon": [
+   "S",
+   "Coupons exist per user review asking for upgrade",
+   "https://www.capterra.com/p/172163/Petpooja-Restaurant-Management-Platform/reviews/"
+  ],
+  "tax": [
+   "Y",
+   "Several tax types; per-area service tax",
+   "https://www.petpooja.com/poss/restaurant-billing-software"
+  ],
+  "qris_dynamic": [
+   "Y",
+   "Analogue: dynamic UPI payment QR on bill/counter",
+   "https://www.petpooja.com/poss/restaurant-billing-software"
+  ],
+  "card_edc": [
+   "Y",
+   "Integrated terminals; tap via Captain App under INR5,000",
+   "https://blog.petpooja.com/industry-business-guides/petpooja-pos-types-lite-android-local-electron-comparison/"
+  ],
+  "ewallet": [
+   "Y",
+   "UPI/Paytm",
+   "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  ],
+  "receipt_digital_wa": [
+   "Y",
+   "WhatsApp e-bill in Core (UAE)",
+   "https://www.petpooja.com/ae/poss/pricing"
+  ],
+  "receipt_custom": [
+   "Y",
+   "Logo, layout",
+   "https://www.petpooja.com/poss/restaurant-billing-software"
+  ],
+  "print_bluetooth": [
+   "Y",
+   "Lite uses Bluetooth printer",
+   "https://blog.petpooja.com/industry-business-guides/petpooja-pos-types-lite-android-local-electron-comparison/"
+  ],
+  "kitchen_printer": [
+   "Y",
+   "Printer per station",
+   "https://www.petpooja.com/poss/restaurant-billing-software"
+  ],
+  "table_map": [
+   "Y",
+   "Full on Electron, basic on Android",
+   "https://blog.petpooja.com/industry-business-guides/petpooja-pos-types-lite-android-local-electron-comparison/"
+  ],
+  "table_qr_order": [
+   "A",
+   "Scan and order",
+   "https://www.petpooja.com/poss/pricing"
+  ],
+  "kds": [
+   "A",
+   "Growth/add-on",
+   "https://www.petpooja.com/ae/poss/pricing"
+  ],
+  "waiter_app": [
+   "A",
+   "Captain App, Growth",
+   "https://www.petpooja.com/ae/poss/pricing"
+  ],
+  "queue_number": [
+   "A",
+   "Token management, Scale/add-on",
+   "https://www.petpooja.com/ae/poss/pricing"
+  ],
+  "reservation": [
+   "A",
+   "Table reservation manager, Scale",
+   "https://www.petpooja.com/ae/poss/pricing"
+  ],
+  "recipe_bom": [
+   "Y",
+   "Recipe costing",
+   "https://www.petpooja.com/poss/restaurant-billing-software"
+  ],
+  "online_food_integration": [
+   "Y",
+   "Swiggy, Zomato and others, auto-accept",
+   "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  ],
+  "self_order_kiosk": [
+   "A",
+   "Scale/add-on",
+   "https://www.petpooja.com/ae/poss/pricing"
+  ],
+  "menu_availability_schedule": [
+   "Y",
+   "On/off toggle across counter, apps, kiosk",
+   "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  ],
+  "stock_tracking": [
+   "Y",
+   "Core; full on Electron",
+   "https://www.petpooja.com/ae/poss/pricing"
+  ],
+  "low_stock_alert": [
+   "Y",
+   "Raw materials",
+   "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  ],
+  "stock_opname": [
+   "Y",
+   "Daily closing tracker with accuracy score",
+   "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  ],
+  "purchase_order": [
+   "Y",
+   "And bill payment tracking",
+   "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  ],
+  "supplier": [
+   "Y",
+   "Supplier master, live price comparison",
+   "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  ],
+  "batch_expiry": [
+   "Y",
+   "Expiry alerts",
+   "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  ],
+  "cogs_fifo_avg": [
+   "Y",
+   "COGS and food cost ratio",
+   "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  ],
+  "waste": [
+   "Y",
+   "Wastage on Electron",
+   "https://blog.petpooja.com/industry-business-guides/petpooja-pos-types-lite-android-local-electron-comparison/"
+  ],
+  "central_kitchen": [
+   "Y",
+   "Module",
+   "https://www.petpooja.com/poss/pricing"
+  ],
+  "crm_customer": [
+   "Y",
+   "Labels, notes, history",
+   "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  ],
+  "loyalty_points": [
+   "A",
+   "Wallet/WhatsApp loyalty from Growth",
+   "https://www.petpooja.com/ae/poss/pricing"
+  ],
+  "marketing_broadcast": [
+   "Y",
+   "Campaigns by segment and channel",
+   "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  ],
+  "birthday_promo": [
+   "Y",
+   "Birthday/anniversary SMS",
+   "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  ],
+  "feedback": [
+   "A",
+   "Growth/add-on",
+   "https://www.petpooja.com/ae/poss/pricing"
+  ],
+  "prepaid_package": [
+   "A",
+   "WhatsApp virtual wallet",
+   "https://www.petpooja.com/ae/poss/pricing"
+  ],
+  "roles_permissions": [
+   "Y",
+   "Per-login, bill-change lock",
+   "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  ],
+  "shift_cash": [
+   "Y",
+   "Cash denomination count, day-end summary",
+   "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  ],
+  "attendance": [
+   "A",
+   "Separate Attendo product",
+   "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  ],
+  "payroll": [
+   "A",
+   "Attendo",
+   "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  ],
+  "debt_payable": [
+   "Y",
+   "Purchase bill payment tracking",
+   "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  ],
+  "balance_sheet_accounting": [
+   "A",
+   "Tally/Zoho sync from Growth",
+   "https://www.petpooja.com/ae/poss/pricing"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "Multi-outlet",
+   "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  ],
+  "sales_report": [
+   "Y",
+   "80-94 reports",
+   "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  ],
+  "product_report": [
+   "Y",
+   "Item and category",
+   "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  ],
+  "email_report": [
+   "Y",
+   "Core",
+   "https://www.petpooja.com/ae/poss/pricing"
+  ],
+  "ai_insight": [
+   "Y",
+   "Ask-me-anything assistant, AI day report",
+   "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  ],
+  "settlement_report": [
+   "A",
+   "Online order reconciliation add-on",
+   "https://www.petpooja.com/poss/restaurant-billing-software"
+  ],
+  "multi_outlet": [
+   "Y",
+   "Electron/Local builds",
+   "https://blog.petpooja.com/industry-business-guides/petpooja-pos-types-lite-android-local-electron-comparison/"
+  ],
+  "central_product": [
+   "Y",
+   "Head office push with tracking",
+   "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  ],
+  "online_store": [
+   "A",
+   "My Website from Growth",
+   "https://www.petpooja.com/ae/poss/pricing"
+  ],
+  "open_api": [
+   "A",
+   "Scale",
+   "https://www.petpooja.com/ae/poss/pricing"
+  ],
+  "multi_language": [
+   "Y",
+   "15-18 Indian languages plus others",
+   "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  ],
+  "local_network_sync": [
+   "Y",
+   "Local build on on-site Bridge Server",
+   "https://blog.petpooja.com/industry-business-guides/petpooja-pos-types-lite-android-local-electron-comparison/"
+  ],
+  "data_backup": [
+   "Y",
+   "Scheduled backups on Local build",
+   "https://blog.petpooja.com/industry-business-guides/petpooja-pos-types-lite-android-local-electron-comparison/"
+  ],
+  "multi_device_sync": [
+   "Y",
+   "Multi-terminal",
+   "https://www.petpooja.com/poss/restaurant-billing-software"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "AI upsell prompts for waiters",
+   "note": "Suggested add-ons in Captain App",
+   "url": "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  },
+  {
+   "name": "AI inventory agent",
+   "note": "Adjusts stock levels automatically",
+   "url": "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  },
+  {
+   "name": "Stock closing accuracy score",
+   "note": "Calendar shows missed counts",
+   "url": "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  },
+  {
+   "name": "Supplier price comparison and one-tap reorder",
+   "note": "Purchase Manager",
+   "url": "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  },
+  {
+   "name": "Vendor invoice OCR",
+   "note": "Petpooja Purchase to accounting",
+   "url": "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  },
+  {
+   "name": "Aggregator payout reconciliation",
+   "note": "Checks commissions and payouts",
+   "url": "https://www.petpooja.com/poss/restaurant-billing-software"
+  },
+  {
+   "name": "Food-ready reminder",
+   "note": "Flags orders past set time",
+   "url": "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  },
+  {
+   "name": "Daily checklist with photo proof",
+   "note": "Stepwise app",
+   "url": "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  },
+  {
+   "name": "Manual business-day close",
+   "note": "For outlets open past midnight",
+   "url": "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  },
+  {
+   "name": "Wireless calling device",
+   "note": "Table pager",
+   "url": "https://www.petpooja.com/poss/restaurant-billing-software"
+  },
+  {
+   "name": "Per-area pricing and tax",
+   "note": "AC/non-AC area menus",
+   "url": "https://www.petpooja.com/poss/restaurant-billing-software"
+  },
+  {
+   "name": "Call centre module",
+   "note": "Scale",
+   "url": "https://www.petpooja.com/ae/poss/pricing"
+  },
+  {
+   "name": "Change tracking for menu push",
+   "note": "Shows which outlet received it",
+   "url": "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  },
+  {
+   "name": "Bill edit lock",
+   "note": "Prevents altering bills",
+   "url": "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Sales vanish and support hard to reach after payment",
+   "url": "https://play.google.com/store/apps/details?id=com.petpooja.billing&hl=en_IN"
+  },
+  {
+   "theme": "Slow at peak hours",
+   "url": "https://www.capterra.com/p/172163/Petpooja-Restaurant-Management-Platform/reviews/"
+  },
+  {
+   "theme": "Too many clicks for ready/KOT/bill",
+   "url": "https://www.capterra.com/p/172163/Petpooja-Restaurant-Management-Platform/reviews/"
+  },
+  {
+   "theme": "Aggregator item on/off toggle sometimes fails",
+   "url": "https://www.capterra.com/p/172163/Petpooja-Restaurant-Management-Platform/reviews/"
+  },
+  {
+   "theme": "Inventory hard to learn",
+   "url": "https://www.capterra.com/p/172163/Petpooja-Restaurant-Management-Platform/reviews/"
+  },
+  {
+   "theme": "Update removed previous-day totals from home",
+   "url": "https://play.google.com/store/apps/details?id=com.petpooja.billing&hl=en_IN"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.petpooja.com/poss/pricing",
+   "read": "2026-12-24",
+   "what": "pricing (no amounts shown)"
+  },
+  {
+   "url": "https://www.petpooja.com/ae/poss/pricing",
+   "read": "2026-12-24",
+   "what": "UAE plan matrix"
+  },
+  {
+   "url": "https://www.petpooja.com/poss/restaurant-billing-software",
+   "read": "2026-12-24",
+   "what": "billing page"
+  },
+  {
+   "url": "https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/",
+   "read": "2026-12-24",
+   "what": "features by module"
+  },
+  {
+   "url": "https://blog.petpooja.com/industry-business-guides/petpooja-pos-types-lite-android-local-electron-comparison/",
+   "read": "2026-12-24",
+   "what": "build comparison"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=com.petpooja.billing&hl=en_IN",
+   "read": "2026-12-24",
+   "what": "Play: merchant app"
+  },
+  {
+   "url": "https://www.capterra.com/p/172163/Petpooja-Restaurant-Management-Platform/reviews/",
+   "read": "2026-12-24",
+   "what": "Capterra"
+  }
+ ],
+ "unconfirmed": [
+  "Plan prices not shown anywhere read",
+  "On India page the tier ticks are images; tier data taken from UAE page",
+  "Country/HQ field is general knowledge, not read on a page"
+ ]
+}

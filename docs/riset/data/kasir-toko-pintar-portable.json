@@ -1,0 +1,129 @@
+{
+ "name": "Kasir Toko Pintar Portable",
+ "slug": "kasir-toko-pintar-portable",
+ "country": "Indonesia",
+ "segment": "warung/toko, F&B, jasa (offline)",
+ "platforms": [
+  "Android"
+ ],
+ "price": "Free, no ads; upsell to iREAP PRO.",
+ "price_source": "https://play.google.com/store/apps/details?hl=id&id=kasir.toko.pintar",
+ "free_plan": "yes: unlimited data and transactions, single store/user",
+ "store_rating": "4.8 (~1.42K reviews), 100K+ downloads, updated Jan 5 2026",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "internet only for backup",
+   "https://play.google.com/store/apps/details?hl=id&id=kasir.toko.pintar"
+  ],
+  "barcode_scan": [
+   "Y",
+   "scanner",
+   "https://play.google.com/store/apps/details?hl=id&id=kasir.toko.pintar"
+  ],
+  "camera_scan": [
+   "Y",
+   "camera",
+   "https://play.google.com/store/apps/details?hl=id&id=kasir.toko.pintar"
+  ],
+  "print_bluetooth": [
+   "Y",
+   "40+ WiFi and Bluetooth models",
+   "https://play.google.com/store/apps/details?hl=id&id=kasir.toko.pintar"
+  ],
+  "print_lan": [
+   "Y",
+   "WiFi printers",
+   "https://play.google.com/store/apps/details?hl=id&id=kasir.toko.pintar"
+  ],
+  "receipt_custom": [
+   "Y",
+   "logo",
+   "https://play.google.com/store/apps/details?hl=id&id=kasir.toko.pintar"
+  ],
+  "stock_tracking": [
+   "Y",
+   "add, reduce, adjust",
+   "https://play.google.com/store/apps/details?hl=id&id=kasir.toko.pintar"
+  ],
+  "stock_opname": [
+   "Y",
+   "adjustment and stock audit report",
+   "https://play.google.com/store/apps/details?hl=id&id=kasir.toko.pintar"
+  ],
+  "cogs_fifo_avg": [
+   "Y",
+   "average or standard",
+   "https://play.google.com/store/apps/details?hl=id&id=kasir.toko.pintar"
+  ],
+  "crm_customer": [
+   "Y",
+   "customer records and analysis",
+   "https://play.google.com/store/apps/details?hl=id&id=kasir.toko.pintar"
+  ],
+  "profit_loss": [
+   "Y",
+   "profit per item in real time",
+   "https://play.google.com/store/apps/details?hl=id&id=kasir.toko.pintar"
+  ],
+  "sales_report": [
+   "Y",
+   "sales, charts",
+   "https://play.google.com/store/apps/details?hl=id&id=kasir.toko.pintar"
+  ],
+  "product_report": [
+   "Y",
+   "best sellers",
+   "https://play.google.com/store/apps/details?hl=id&id=kasir.toko.pintar"
+  ],
+  "export_report": [
+   "Y",
+   "CSV shared by chat",
+   "https://play.google.com/store/apps/details?hl=id&id=kasir.toko.pintar"
+  ],
+  "data_backup": [
+   "Y",
+   "Google Drive or local",
+   "https://play.google.com/store/apps/details?hl=id&id=kasir.toko.pintar"
+  ],
+  "multi_outlet": [
+   "N",
+   "only in iREAP PRO",
+   "https://play.google.com/store/apps/details?hl=id&id=kasir.toko.pintar"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Tablet layout",
+   "note": "optimised tablet cashier screen",
+   "url": "https://play.google.com/store/apps/details?hl=id&id=kasir.toko.pintar"
+  },
+  {
+   "name": "Sister app of iREAP Lite",
+   "note": "same legal entity, near-identical feature set",
+   "url": "https://play.google.com/store/apps/details?hl=id&id=kasir.toko.pintar"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Wants cart-level coupon/discount without editing item data",
+   "url": "https://play.google.com/store/apps/details?hl=id&id=kasir.toko.pintar"
+  },
+  {
+   "theme": "Misses cash and bank account tracking",
+   "url": "https://play.google.com/store/apps/details?hl=id&id=kasir.toko.pintar"
+  },
+  {
+   "theme": "Cannot tell how to move data to a new phone; item creation and stock receipt are separate menus",
+   "url": "https://play.google.com/store/apps/details?hl=id&id=kasir.toko.pintar"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://play.google.com/store/apps/details?hl=id&id=kasir.toko.pintar",
+   "read": "2026-12-24",
+   "what": "play"
+  }
+ ],
+ "unconfirmed": []
+}

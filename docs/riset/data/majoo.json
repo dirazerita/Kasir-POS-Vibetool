@@ -1,0 +1,699 @@
+{
+ "name": "majoo",
+ "country": "Indonesia",
+ "segment": "semua: F&B, retail, jasa, beauty, franchise/tenant",
+ "platforms": [
+  "Android",
+  "iOS",
+  "Windows",
+  "Web dashboard",
+  "Smart EDC"
+ ],
+ "price": "Starter Rp249.000, Advance Rp499.000, Prime Rp999.000 per outlet per month (FAQ: 12-month commitment), Prime+ by quote; training Rp250.000. Page advertises up to 50% discount",
+ "price_source": "https://majoo.id/harga/detail",
+ "free_plan": "no (free trial; FAQ says 30 days, button says 14). majoolite: free up to 10 transactions",
+ "store_rating": "App Store ID 4.2 (732 ratings); majoolite App Store 3.6 (80). Play Store listing not read",
+ "slug": "majoo",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "Sales continue offline and sync on reconnect; multi-device offline needs Local Server (Prime)",
+   "https://majoo.id/aplikasi-kasir-online"
+  ],
+  "barcode_scan": [
+   "Y",
+   "Scan to add SKU; any scanner brand",
+   "https://majoo.id/aplikasi-kasir-online"
+  ],
+  "open_price_item": [
+   "Y",
+   "Custom amount sale without product, all plans; negotiated price with floor limit",
+   "https://majoo.id/harga/detail"
+  ],
+  "variants": [
+   "A",
+   "Prime and up",
+   "https://majoo.id/harga/detail"
+  ],
+  "modifiers": [
+   "Y",
+   "Extras with multi quantity, all plans",
+   "https://majoo.id/harga/detail"
+  ],
+  "bundles": [
+   "Y",
+   "Package products (v3.1)",
+   "https://apps.apple.com/app/id1642259472"
+  ],
+  "hold_order": [
+   "Y",
+   "Save order, all plans",
+   "https://majoo.id/harga/detail"
+  ],
+  "split_bill": [
+   "Y",
+   "Split by product or by amount, all plans",
+   "https://majoo.id/harga/detail"
+  ],
+  "merge_bill": [
+   "A",
+   "Merge/split/move tables from Advance",
+   "https://majoo.id/harga/detail"
+  ],
+  "split_payment": [
+   "Y",
+   "Several methods in one transaction, each mapped to accounting",
+   "https://majoo.id/aplikasi-kasir-online"
+  ],
+  "discount_item": [
+   "Y",
+   "Promo per product (%/nominal/free item)",
+   "https://majoo.id/harga/detail"
+  ],
+  "discount_order": [
+   "Y",
+   "Promo per sale",
+   "https://majoo.id/harga/detail"
+  ],
+  "promo_auto": [
+   "Y",
+   "Promos combining day, hour, amount and multiples, all plans",
+   "https://majoo.id/harga/detail"
+  ],
+  "voucher_coupon": [
+   "A",
+   "Coupons from Advance",
+   "https://majoo.id/harga/detail"
+  ],
+  "happy_hour": [
+   "Y",
+   "Promo by day and hour",
+   "https://majoo.id/harga/detail"
+  ],
+  "multi_price_tier": [
+   "Y",
+   "Customer-group price, separate online/offline price and ojol price with estimated commission",
+   "https://majoo.id/harga/detail"
+  ],
+  "wholesale_qty_price": [
+   "A",
+   "Prime and up",
+   "https://majoo.id/harga/detail"
+  ],
+  "tax": [
+   "Y",
+   "Per transaction or per product",
+   "https://majoo.id/harga/detail"
+  ],
+  "service_charge": [
+   "Y",
+   "All plans",
+   "https://majoo.id/harga/detail"
+  ],
+  "rounding": [
+   "Y",
+   "Rounds bill to usable denominations",
+   "https://majoo.id/aplikasi-kasir-online"
+  ],
+  "refund": [
+   "Y",
+   "Full or partial; rules for stock return and shipping",
+   "https://majoo.id/harga/detail"
+  ],
+  "void_with_approval": [
+   "Y",
+   "Manager approval by PIN or emailed token",
+   "https://majoo.id/aplikasi-kasir-online"
+  ],
+  "customer_display": [
+   "Y",
+   "Dual-screen cashier on all plans; order/customer queue display is Prime",
+   "https://majoo.id/harga/detail"
+  ],
+  "deposit_dp": [
+   "A",
+   "Customer deposit from Advance",
+   "https://majoo.id/harga/detail"
+  ],
+  "tempo_credit_sale": [
+   "Y",
+   "Cashier page says payment can become an invoice with due date and terms, but the plan table marks invoice-as-payment as COMING SOON",
+   "https://majoo.id/aplikasi-kasir-online"
+  ],
+  "delivery_order": [
+   "Y",
+   "Order types takeaway, delivery, table, ojol",
+   "https://majoo.id/harga/detail"
+  ],
+  "cash": [
+   "Y",
+   "All cash and non-cash types",
+   "https://majoo.id/harga/detail"
+  ],
+  "qris_static": [
+   "Y",
+   "Online order via static and dynamic QR",
+   "https://majoo.id/harga/detail"
+  ],
+  "qris_dynamic": [
+   "Y",
+   "QRIS amount generated automatically",
+   "https://majoo.id/aplikasi-kasir-online"
+  ],
+  "card_edc": [
+   "Y",
+   "BCA and BRI EDC integration; Smart EDC mobile cashier",
+   "https://majoo.id/harga/detail"
+  ],
+  "ewallet": [
+   "Y",
+   "Dana, GoPay, OVO, LinkAja, ShopeePay; H+1 settlement",
+   "https://majoo.id/aplikasi-kasir-online"
+  ],
+  "bank_transfer": [
+   "Y",
+   "Recorded as payment type",
+   "https://majoo.id/aplikasi-kasir-online"
+  ],
+  "print_bluetooth": [
+   "Y",
+   "USB, Bluetooth, WiFi printers",
+   "https://majoo.id/aplikasi-kasir-online"
+  ],
+  "print_usb": [
+   "Y",
+   "USB printers",
+   "https://majoo.id/aplikasi-kasir-online"
+  ],
+  "print_lan": [
+   "Y",
+   "LAN printers, no limit on number",
+   "https://majoo.id/faq"
+  ],
+  "receipt_digital_wa": [
+   "A",
+   "WhatsApp/SMS/email digital receipt from Advance",
+   "https://majoo.id/harga/detail"
+  ],
+  "receipt_email": [
+   "A",
+   "From Advance",
+   "https://majoo.id/harga/detail"
+  ],
+  "receipt_custom": [
+   "Y",
+   "Receipt setting, copies, promo footnotes",
+   "https://majoo.id/aplikasi-kasir-online"
+  ],
+  "kitchen_printer": [
+   "Y",
+   "Cashier, checker, kitchen, label, delivery slips",
+   "https://majoo.id/harga/detail"
+  ],
+  "cash_drawer": [
+   "Y",
+   "Opens on payment",
+   "https://majoo.id/aplikasi-kasir-online"
+  ],
+  "label_barcode_print": [
+   "A",
+   "Barcode printing Prime+; shipping/food label stickers on all plans",
+   "https://majoo.id/harga/detail"
+  ],
+  "table_map": [
+   "Y",
+   "Order by table layout on all plans; custom layout Prime+; room map 'coming soon'",
+   "https://majoo.id/harga/detail"
+  ],
+  "table_qr_order": [
+   "A",
+   "E-menu QR from Advance",
+   "https://majoo.id/harga/detail"
+  ],
+  "kds": [
+   "A",
+   "Prime",
+   "https://majoo.id/harga/detail"
+  ],
+  "waiter_app": [
+   "Y",
+   "Waitress/table order app on all plans",
+   "https://majoo.id/harga/detail"
+  ],
+  "queue_number": [
+   "A",
+   "Order display shows processing/finished numbers, Prime",
+   "https://majoo.id/aplikasi-kasir-online"
+  ],
+  "reservation": [
+   "Y",
+   "Simple reservation on all plans; utilisation report Prime",
+   "https://majoo.id/harga/detail"
+  ],
+  "recipe_bom": [
+   "Y",
+   "Recipes and raw materials on all plans",
+   "https://majoo.id/harga/detail"
+  ],
+  "online_food_integration": [
+   "A",
+   "GoFood and GrabFood, Prime; article says add-on fee",
+   "https://majoo.id/harga/detail"
+  ],
+  "self_order_kiosk": [
+   "A",
+   "Self order with payment, Prime",
+   "https://majoo.id/harga/detail"
+  ],
+  "stock_tracking": [
+   "Y",
+   "All plans",
+   "https://majoo.id/harga/detail"
+  ],
+  "low_stock_alert": [
+   "Y",
+   "Minimum stock notification",
+   "https://majoo.id/harga/detail"
+  ],
+  "stock_opname": [
+   "Y",
+   "All plans",
+   "https://majoo.id/harga/detail"
+  ],
+  "purchase_order": [
+   "A",
+   "From Advance",
+   "https://majoo.id/harga/detail"
+  ],
+  "supplier": [
+   "A",
+   "From Advance",
+   "https://majoo.id/harga/detail"
+  ],
+  "stock_transfer": [
+   "A",
+   "From Advance",
+   "https://majoo.id/harga/detail"
+  ],
+  "multi_warehouse": [
+   "A",
+   "Warehouse management/display, higher tier",
+   "https://majoo.id/solusi-bisnis/commercial-business"
+  ],
+  "batch_expiry": [
+   "A",
+   "Prime",
+   "https://majoo.id/harga/detail"
+  ],
+  "serial_imei": [
+   "A",
+   "Prime",
+   "https://majoo.id/harga/detail"
+  ],
+  "multi_unit": [
+   "A",
+   "From Advance",
+   "https://majoo.id/harga/detail"
+  ],
+  "cogs_fifo_avg": [
+   "A",
+   "Average COGS from Advance",
+   "https://majoo.id/harga/detail"
+  ],
+  "production": [
+   "Y",
+   "Stock production on all plans",
+   "https://majoo.id/harga/detail"
+  ],
+  "waste": [
+   "A",
+   "From Advance",
+   "https://majoo.id/harga/detail"
+  ],
+  "import_export_excel": [
+   "Y",
+   "Customer and employee import from Excel; report download",
+   "https://majoo.id/faq"
+  ],
+  "stock_card": [
+   "Y",
+   "Stock in/out records",
+   "https://majoo.id/faq"
+  ],
+  "crm_customer": [
+   "Y",
+   "All plans",
+   "https://majoo.id/harga/detail"
+  ],
+  "loyalty_points": [
+   "Y",
+   "Earn and redeem, all plans",
+   "https://majoo.id/harga/detail"
+  ],
+  "membership_tier": [
+   "N",
+   "Paid membership scheme listed as Coming Soon (Prime+)",
+   "https://majoo.id/harga/detail"
+  ],
+  "marketing_broadcast": [
+   "Y",
+   "SMS broadcast, Telkomsel LBA, email blast; WhatsApp per FAQ",
+   "https://majoo.id/harga/detail"
+  ],
+  "customer_debt": [
+   "A",
+   "Receivables in accounting from Advance",
+   "https://majoo.id/harga/detail"
+  ],
+  "feedback": [
+   "A",
+   "Customer satisfaction analysis from Advance",
+   "https://majoo.id/harga/detail"
+  ],
+  "roles_permissions": [
+   "A",
+   "Access authorisation from Advance",
+   "https://majoo.id/harga/detail"
+  ],
+  "pin_login": [
+   "Y",
+   "PIN or QR on employee ID card",
+   "https://majoo.id/aplikasi-kasir-online"
+  ],
+  "shift_cash": [
+   "Y",
+   "Open/close cashier, petty cash, reconciliation",
+   "https://majoo.id/harga/detail"
+  ],
+  "attendance": [
+   "Y",
+   "Digital attendance all plans; geolocation in Prime",
+   "https://majoo.id/harga/detail"
+  ],
+  "commission": [
+   "Y",
+   "Automatic commission, all plans",
+   "https://majoo.id/harga/detail"
+  ],
+  "payroll": [
+   "A",
+   "Salary structure, payslip, auto pay via partner bank, Prime",
+   "https://majoo.id/harga/detail"
+  ],
+  "fingerprint_face": [
+   "A",
+   "Selfie face plus geolocation attendance, Prime",
+   "https://majoo.id/harga/detail"
+  ],
+  "schedule": [
+   "A",
+   "Prime",
+   "https://majoo.id/harga/detail"
+  ],
+  "expense_tracking": [
+   "Y",
+   "Petty cash all plans; expense accounting from Advance",
+   "https://majoo.id/harga/detail"
+  ],
+  "profit_loss": [
+   "A",
+   "From Advance",
+   "https://majoo.id/harga/detail"
+  ],
+  "balance_sheet_accounting": [
+   "A",
+   "Auto journal, ledger, balance sheet, cash flow from Advance",
+   "https://majoo.id/harga/detail"
+  ],
+  "debt_payable": [
+   "A",
+   "Payables report from Advance",
+   "https://majoo.id/harga/detail"
+  ],
+  "tax_report": [
+   "Y",
+   "All plans",
+   "https://majoo.id/harga/detail"
+  ],
+  "invoice": [
+   "Y",
+   "Sales invoice flow (order, delivery, invoice, receipt); A4 PDF listed as coming soon in table",
+   "https://majoo.id/harga/detail"
+  ],
+  "settlement_report": [
+   "Y",
+   "Cashier closing reconciliation, payment type report",
+   "https://majoo.id/harga/detail"
+  ],
+  "dashboard_realtime": [
+   "A",
+   "Owner app from Advance",
+   "https://majoo.id/harga/detail"
+  ],
+  "sales_report": [
+   "Y",
+   "Many reports incl. outlet, category, department, cashier, terminal",
+   "https://majoo.id/harga/detail"
+  ],
+  "product_report": [
+   "Y",
+   "Product, variant, sub-variant",
+   "https://majoo.id/harga/detail"
+  ],
+  "shift_report": [
+   "Y",
+   "Cashier closing report",
+   "https://majoo.id/harga/detail"
+  ],
+  "hourly_report": [
+   "A",
+   "Peak time for sales and products, Advance",
+   "https://majoo.id/harga/detail"
+  ],
+  "export_report": [
+   "Y",
+   "Download report",
+   "https://majoo.id/harga/detail"
+  ],
+  "email_report": [
+   "A",
+   "Automatic daily email, Advance",
+   "https://majoo.id/harga/detail"
+  ],
+  "multi_outlet": [
+   "Y",
+   "Starter max 3 outlets, Advance/Prime unlimited; per outlet price",
+   "https://majoo.id/faq"
+  ],
+  "franchise": [
+   "Y",
+   "Franchise/partnership and multi-tenant solution",
+   "https://majoo.id/solusi-bisnis/commercial-business"
+  ],
+  "online_store": [
+   "Y",
+   "Included; own domain and theme from Advance",
+   "https://majoo.id/harga/detail"
+  ],
+  "marketplace_sync": [
+   "A",
+   "Shopee, GrabMart, Prime; stock sync with per-channel price and name",
+   "https://majoo.id/harga/detail"
+  ],
+  "product_catalog_link": [
+   "A",
+   "Webtree link page from Advance",
+   "https://majoo.id/harga/detail"
+  ],
+  "open_api": [
+   "A",
+   "majoo API for ERP integration",
+   "https://majoo.id/produk"
+  ],
+  "delivery_courier": [
+   "Y",
+   "Courier options and own courier/pickup in online store",
+   "https://majoo.id/harga/detail"
+  ],
+  "appointment_booking": [
+   "A",
+   "Prime Beauty/Jasa reservations with customer data",
+   "https://majoo.id/produk"
+  ],
+  "service_order_tracking": [
+   "Y",
+   "Job workflow for laundry/rental/spa, overdue alerts, ready e-mail",
+   "https://majoo.id/aplikasi-kasir-online"
+  ],
+  "rental": [
+   "Y",
+   "Mentioned in service workflow",
+   "https://majoo.id/aplikasi-kasir-online"
+  ],
+  "multi_device_sync": [
+   "Y",
+   "Desktop, tablet, phone",
+   "https://majoo.id/harga/detail"
+  ],
+  "local_network_sync": [
+   "A",
+   "Local server lets several devices work without internet, Prime",
+   "https://majoo.id/harga/detail"
+  ],
+  "onboarding_import": [
+   "Y",
+   "Excel import plus paid training",
+   "https://majoo.id/faq"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Six cashier navigation modes",
+   "note": "Quick service, dine-in, retail, service, reservation, omnichannel",
+   "url": "https://majoo.id/harga/detail"
+  },
+  {
+   "name": "All-you-can-eat timer",
+   "note": "Table time limit with warnings",
+   "url": "https://majoo.id/harga/detail"
+  },
+  {
+   "name": "Satu Sehat integration",
+   "note": "National health record integration add-on",
+   "url": "https://majoo.id/produk"
+  },
+  {
+   "name": "Automatic payroll disbursement",
+   "note": "Automatic salary payment with partner bank, posted to accounting",
+   "url": "https://majoo.id/harga/detail"
+  },
+  {
+   "name": "Complimentary payment type",
+   "note": "Record complimentary bills with report",
+   "url": "https://majoo.id/harga/detail"
+  },
+  {
+   "name": "Consumer app / white label",
+   "note": "Branded customer app add-on",
+   "url": "https://majoo.id/produk"
+  },
+  {
+   "name": "Order-display screen with ads",
+   "note": "Customer queue screen can show video",
+   "url": "https://majoo.id/aplikasi-kasir-online"
+  },
+  {
+   "name": "WhatsApp Business solution with AI",
+   "note": "AI-assisted customer service and sales over WhatsApp (custom solution)",
+   "url": "https://majoo.id/produk"
+  },
+  {
+   "name": "Warehouse display",
+   "note": "Prime+ screen for picking",
+   "url": "https://majoo.id/harga/detail"
+  },
+  {
+   "name": "Compare financial reports across periods/outlets",
+   "note": "Prime+",
+   "url": "https://majoo.id/harga/detail"
+  },
+  {
+   "name": "Working capital up to Rp2 bn",
+   "note": "Loan access",
+   "url": "https://majoo.id/harga/detail"
+  },
+  {
+   "name": "majoolite",
+   "note": "Cheap mobile edition: free up to 10 transactions, Rp50.000/month to Rp480.000/year",
+   "url": "https://apps.apple.com/id/app/majoolite-aplikasi-kasir/id1669605872"
+  },
+  {
+   "name": "Support access",
+   "note": "Staff can assist without merchant's password",
+   "url": "https://majoo.id/faq"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Constant errors and expensive for what it does",
+   "url": "https://apps.apple.com/id/app/id1642259472"
+  },
+  {
+   "theme": "Frequent bugs in peak hours causing losses; unresponsive support (third-party summary of Play reviews)",
+   "url": "https://kimola.com/reports/unlock-insights-majoo-app-user-feedback-report-google-play-en-158143"
+  },
+  {
+   "theme": "majoolite: QRIS payments return server errors for long periods without fix",
+   "url": "https://apps.apple.com/id/app/majoolite-aplikasi-kasir/id1669605872"
+  },
+  {
+   "theme": "majoolite: subscription paid but still free version; report problems",
+   "url": "https://apps.apple.com/id/app/majoolite-aplikasi-kasir/id1669605872"
+  },
+  {
+   "theme": "majoolite: iPad shows phone-size UI",
+   "url": "https://apps.apple.com/id/app/majoolite-aplikasi-kasir/id1669605872"
+  },
+  {
+   "theme": "Add-on fee per integration, multi-outlet/accounting/payroll locked in higher plans (competitor's article)",
+   "url": "https://www.hashmicro.com/id/blog/aplikasi-majoo/"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://majoo.id/harga/detail",
+   "read": "2026-12-24",
+   "what": "plan comparison table"
+  },
+  {
+   "url": "https://majoo.id/produk",
+   "read": "2026-12-24",
+   "what": "products"
+  },
+  {
+   "url": "https://majoo.id/faq",
+   "read": "2026-12-24",
+   "what": "FAQ"
+  },
+  {
+   "url": "https://majoo.id/aplikasi-kasir-online",
+   "read": "2026-12-24",
+   "what": "online cashier page"
+  },
+  {
+   "url": "https://majoo.id/solusi-bisnis/commercial-business",
+   "read": "2026-12-24",
+   "what": "commercial/franchise page"
+  },
+  {
+   "url": "https://apps.apple.com/app/id1642259472",
+   "read": "2026-12-24",
+   "what": "App Store US"
+  },
+  {
+   "url": "https://apps.apple.com/id/app/id1642259472",
+   "read": "2026-12-24",
+   "what": "App Store ID + reviews"
+  },
+  {
+   "url": "https://apps.apple.com/id/app/majoolite-aplikasi-kasir/id1669605872",
+   "read": "2026-12-24",
+   "what": "majoolite listing + reviews"
+  },
+  {
+   "url": "https://kimola.com/reports/unlock-insights-majoo-app-user-feedback-report-google-play-en-158143",
+   "read": "2026-12-24",
+   "what": "review analysis"
+  },
+  {
+   "url": "https://www.hashmicro.com/id/blog/aplikasi-majoo/",
+   "read": "2026-12-24",
+   "what": "competitor's review"
+  }
+ ],
+ "unconfirmed": [
+  "majoo Play Store listing not read",
+  "Whether listed price is before or after the 50% banner discount",
+  "Several rows marked COMING SOON: room map, A4 PDF invoice, paid membership, leave request, kasbon"
+ ]
+}

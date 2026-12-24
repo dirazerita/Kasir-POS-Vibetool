@@ -1,0 +1,222 @@
+{
+ "name": "PayPal POS (Zettle)",
+ "country": "Sweden/US",
+ "segment": "usaha kecil: retail, kafe, jasa",
+ "platforms": [
+  "Android",
+  "iOS",
+  "Own terminal"
+ ],
+ "price": "App free, no monthly fee. UK: card/QR 1.75%, invoice 2.5%; reader from GBP29, terminal from GBP149",
+ "price_source": "https://www.zettle.com/gb/pricing",
+ "free_plan": "yes - pay per transaction",
+ "store_rating": "3.5-3.6; ~40-43K reviews; 1M+ downloads",
+ "slug": "zettle-paypal",
+ "features": {
+  "offline_mode": [
+   "N",
+   "Offline card payments only in selected integrated apps, not the standard PayPal POS app; 24 h, GBP1,000/tx",
+   "https://www.zettle.com/gb/help/articles/7102116-offline-payments"
+  ],
+  "barcode_scan": [
+   "Y",
+   "Scanner accessory for terminal",
+   "https://www.zettle.com/gb/pricing"
+  ],
+  "variants": [
+   "Y",
+   "Stock per variant",
+   "https://www.zettle.com/gb/help/articles/2771896-inventory"
+  ],
+  "open_price_item": [
+   "Y",
+   "Custom amount",
+   "https://www.zettle.com/gb/help/articles/1084768-my-staff"
+  ],
+  "hold_order": [
+   "Y",
+   "Saved cart with name/table no., one device at a time",
+   "https://www.zettle.com/gb/help/articles/undefined/gb/help/articles/4430703-saved-cart"
+  ],
+  "split_bill": [
+   "Y",
+   "By item, each split a separate sale",
+   "https://www.zettle.com/gb/help/articles/undefined/gb/help/articles/4430703-saved-cart"
+  ],
+  "discount_order": [
+   "Y",
+   "Percent or fixed",
+   "https://www.zettle.com/gb/help/articles/undefined/gb/help/articles/4430703-saved-cart"
+  ],
+  "refund": [
+   "Y",
+   "Staff only refund own sales",
+   "https://www.zettle.com/gb/help/articles/1084768-my-staff"
+  ],
+  "card_edc": [
+   "Y",
+   "Reader, terminal, Tap to Pay",
+   "https://www.zettle.com/gb/pricing"
+  ],
+  "ewallet": [
+   "Y",
+   "Wallets, PayPal/Venmo QR",
+   "https://www.paypal.com/us/business/pos-system"
+  ],
+  "payment_link": [
+   "N",
+   "Unavailable to new sellers for now",
+   "https://www.zettle.com/gb/pricing"
+  ],
+  "gift_card": [
+   "Y",
+   "Create and redeem",
+   "https://www.zettle.com/gb/pricing"
+  ],
+  "receipt_email": [
+   "Y",
+   "Print, text or email",
+   "https://play.google.com/store/apps/details/Zettle_Go_easy_afrekenen?id=com.izettle.android&amp%3Bhl=en_US"
+  ],
+  "receipt_custom": [
+   "Y",
+   "Customisable",
+   "https://play.google.com/store/apps/details/Zettle_Go_easy_afrekenen?id=com.izettle.android&amp%3Bhl=en_US"
+  ],
+  "stock_tracking": [
+   "Y",
+   "Per product, can go negative",
+   "https://www.zettle.com/gb/help/articles/2771896-inventory"
+  ],
+  "low_stock_alert": [
+   "Y",
+   "Per variant, default 3",
+   "https://www.zettle.com/gb/help/articles/2771896-inventory"
+  ],
+  "import_export_excel": [
+   "Y",
+   "Spreadsheet export",
+   "https://www.zettle.com/gb/help/articles/2771896-inventory"
+  ],
+  "roles_permissions": [
+   "Y",
+   "Fixed owner/staff split only",
+   "https://www.zettle.com/gb/help/articles/1084768-my-staff"
+  ],
+  "sales_report": [
+   "Y",
+   "Real time, best sellers",
+   "https://www.paypal.com/us/business/pos-system"
+  ],
+  "product_report": [
+   "Y",
+   "Product reports",
+   "https://www.zettle.com/gb/help/articles/1084768-my-staff"
+  ],
+  "invoice": [
+   "Y",
+   "2.5% fee",
+   "https://www.zettle.com/gb/pricing"
+  ],
+  "balance_sheet_accounting": [
+   "Y",
+   "QuickBooks, Xero links",
+   "https://www.paypal.com/us/business/pos-system"
+  ],
+  "marketplace_sync": [
+   "S",
+   "Shopify and e-commerce integrations",
+   "https://www.paypal.com/us/business/pos-system"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Print unpaid bill",
+   "note": "Pre-bill from saved cart",
+   "url": "https://www.zettle.com/gb/help/articles/undefined/gb/help/articles/4430703-saved-cart"
+  },
+  {
+   "name": "Allocate fixed discount across splits",
+   "note": "Cashier chooses share per split",
+   "url": "https://www.zettle.com/gb/help/articles/undefined/gb/help/articles/4430703-saved-cart"
+  },
+  {
+   "name": "Fast settlement",
+   "note": "Funds in PayPal account within minutes",
+   "url": "https://www.zettle.com/gb/pricing"
+  },
+  {
+   "name": "Working capital",
+   "note": "Loan repaid from share of sales",
+   "url": "https://www.paypal.com/us/business/pos-system"
+  },
+  {
+   "name": "Staff see only own sales",
+   "note": "Default privacy",
+   "url": "https://www.zettle.com/gb/help/articles/1084768-my-staff"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Activation confusing, slow verification",
+   "url": "https://play.google.com/store/apps/details/Zettle_Go_easy_afrekenen?id=com.izettle.android&amp%3Bhl=en_US"
+  },
+  {
+   "theme": "Readers fail within months",
+   "url": "https://play.google.com/store/apps/details/Zettle_Go_easy_afrekenen?id=com.izettle.android&amp%3Bhl=en_US"
+  },
+  {
+   "theme": "App slow/freezes after update, payments rejected",
+   "url": "https://play.google.com/store/apps/details/Zettle_Go_easy_afrekenen?id=com.izettle.android&amp%3Bhl=en_US"
+  },
+  {
+   "theme": "Must reinstall app to take payment",
+   "url": "https://play.google.com/store/apps/details/Zettle_Go_easy_afrekenen?id=com.izettle.android&amp%3Bhl=en_US"
+  },
+  {
+   "theme": "Payout slower than rivals",
+   "url": "https://play.google.com/store/apps/details/Zettle_Go_easy_afrekenen?id=com.izettle.android&amp%3Bhl=en_US"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.zettle.com/gb/pricing",
+   "read": "2026-12-24",
+   "what": "UK pricing"
+  },
+  {
+   "url": "https://www.paypal.com/us/business/pos-system",
+   "read": "2026-12-24",
+   "what": "US product page"
+  },
+  {
+   "url": "https://www.zettle.com/gb/help/articles/2771896-inventory",
+   "read": "2026-12-24",
+   "what": "inventory help"
+  },
+  {
+   "url": "https://www.zettle.com/gb/help/articles/1084768-my-staff",
+   "read": "2026-12-24",
+   "what": "staff help"
+  },
+  {
+   "url": "https://www.zettle.com/gb/help/articles/undefined/gb/help/articles/4430703-saved-cart",
+   "read": "2026-12-24",
+   "what": "saved cart help"
+  },
+  {
+   "url": "https://www.zettle.com/gb/help/articles/7102116-offline-payments",
+   "read": "2026-12-24",
+   "what": "offline payments help"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details/Zettle_Go_easy_afrekenen?id=com.izettle.android&amp%3Bhl=en_US",
+   "read": "2026-12-24",
+   "what": "Play Store"
+  }
+ ],
+ "unconfirmed": [
+  "Split payment across tenders not confirmed",
+  "Country/HQ field is general knowledge, not read on a page"
+ ]
+}

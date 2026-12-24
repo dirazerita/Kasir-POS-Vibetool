@@ -1,0 +1,336 @@
+{
+ "name": "iREAP POS (Lite & Pro)",
+ "slug": "ireap-pos",
+ "country": "Indonesia",
+ "segment": "retail (juga F&B, jasa, distribusi)",
+ "platforms": [
+  "Android",
+  "Web dashboard (Pro)"
+ ],
+ "price": "Lite: free. Pro per device: Rp99.000/month, Rp199.000/3 months, Rp299.000/6 months, Rp500.000/12 months. Helper device, salesman device and iREAP Invoice device each need their own voucher.",
+ "price_source": "https://www.ireappos.com/",
+ "free_plan": "yes: Lite, 1 store/1 user/1 device, no limits on products or transactions, no ads. Pro: 14-day trial",
+ "store_rating": "Pro 4.5 (1.26K reviews), 100K+ downloads, updated Dec 18 2026. Lite 4.8 (4.91K reviews), 100K+ downloads.",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "Lite fully offline; Pro hybrid with local database",
+   "https://www.ireappos.com/"
+  ],
+  "barcode_scan": [
+   "Y",
+   "Bluetooth/cable scanners",
+   "https://www.ireappos.com/id/how-to-ireappos-pro/faq.php"
+  ],
+  "camera_scan": [
+   "Y",
+   "device camera",
+   "https://play.google.com/store/apps/details?id=com.sterling.ireap"
+  ],
+  "open_price_item": [
+   "Y",
+   "open selling price during a sale",
+   "https://www.ireappos.com/id/how-to-ireappos-pro/faq.php"
+  ],
+  "bundles": [
+   "A",
+   "product set / recipe (Pro)",
+   "https://www.ireappos.com/"
+  ],
+  "split_payment": [
+   "A",
+   "multiple payment methods (Pro)",
+   "https://www.ireappos.com/"
+  ],
+  "discount_item": [
+   "Y",
+   "promo price per item",
+   "https://play.google.com/store/apps/details?id=com.sterling.ireap"
+  ],
+  "multi_price_tier": [
+   "A",
+   "price list by customer/customer type and per store (Pro)",
+   "https://www.ireappos.com/id/how-to-ireappos-pro/faq.php"
+  ],
+  "wholesale_qty_price": [
+   "A",
+   "quantity discount (Pro)",
+   "https://www.ireappos.com/"
+  ],
+  "tempo_credit_sale": [
+   "A",
+   "via separate iREAP Invoice app",
+   "https://www.ireappos.com/id/how-to-ireappos-pro/faq.php"
+  ],
+  "sales_by_weight_scale": [
+   "Y",
+   "decimal quantities for gram/kg/litre; no scale link stated",
+   "https://www.ireappos.com/id/how-to-ireappos-pro/faq.php"
+  ],
+  "cash": [
+   "Y",
+   "cashier checkout",
+   "https://www.ireappos.com/"
+  ],
+  "qris_dynamic": [
+   "A",
+   "QRIS integration with automatic e-money reconciliation (Pro)",
+   "https://www.ireappos.com/"
+  ],
+  "ewallet": [
+   "A",
+   "OVO, GoPay, ShopeePay (Pro)",
+   "https://www.ireappos.com/id/how-to-ireappos-pro/faq.php"
+  ],
+  "print_bluetooth": [
+   "Y",
+   "30+ models; generic 58/80 mm options",
+   "https://play.google.com/store/apps/details?id=com.sterling.ireap"
+  ],
+  "print_lan": [
+   "Y",
+   "Wi-Fi printers",
+   "https://play.google.com/store/apps/details?id=com.sterling.ireap"
+  ],
+  "receipt_custom": [
+   "Y",
+   "logo, depending on printer",
+   "https://www.ireappos.com/id/how-to-ireappos-pro/faq.php"
+  ],
+  "recipe_bom": [
+   "A",
+   "recipe with automatic ingredient deduction (Pro)",
+   "https://www.ireappos.com/id/how-to-ireappos-pro/faq.php"
+  ],
+  "stock_tracking": [
+   "Y",
+   "goods receipt, issue, balance",
+   "https://play.google.com/store/apps/details?id=com.sterling.ireap"
+  ],
+  "stock_opname": [
+   "Y",
+   "stock adjustment (Pro per comparison); inventory audit report",
+   "https://www.ireappos.com/news/?p=14578"
+  ],
+  "supplier": [
+   "A",
+   "supplier master sync (Pro)",
+   "https://www.ireappos.com/"
+  ],
+  "stock_transfer": [
+   "A",
+   "between stores (Pro)",
+   "https://www.ireappos.com/"
+  ],
+  "multi_warehouse": [
+   "A",
+   "sales orders for stores or warehouses (Pro)",
+   "https://www.ireappos.com/"
+  ],
+  "cogs_fifo_avg": [
+   "Y",
+   "moving average or standard cost, no FIFO stated",
+   "https://play.google.com/store/apps/details?id=com.sterling.ireap"
+  ],
+  "import_export_excel": [
+   "A",
+   "goods receipt documents uploaded via web (Pro)",
+   "https://www.ireappos.com/id/how-to-ireappos-pro/faq.php"
+  ],
+  "crm_customer": [
+   "Y",
+   "customer records and reports",
+   "https://play.google.com/store/apps/details?id=com.sterling.ireap"
+  ],
+  "loyalty_points": [
+   "A",
+   "points redeemed as discount (Pro)",
+   "https://www.ireappos.com/"
+  ],
+  "customer_debt": [
+   "A",
+   "receivables via iREAP Invoice app",
+   "https://www.ireappos.com/id/how-to-ireappos-pro/faq.php"
+  ],
+  "roles_permissions": [
+   "A",
+   "Admin, Manager, Supervisor, Cashier; unlimited users (Pro)",
+   "https://www.ireappos.com/"
+  ],
+  "attendance": [
+   "A",
+   "staff attendance (Pro)",
+   "https://www.ireappos.com/"
+  ],
+  "expense_tracking": [
+   "A",
+   "store and salesman expenses (Pro)",
+   "https://www.ireappos.com/"
+  ],
+  "profit_loss": [
+   "Y",
+   "profit by item and transaction",
+   "https://play.google.com/store/apps/details?id=com.sterling.ireap"
+  ],
+  "invoice": [
+   "A",
+   "iREAP Invoice app",
+   "https://www.ireappos.com/"
+  ],
+  "bank_reconciliation": [
+   "A",
+   "automatic e-money reconciliation (Pro)",
+   "https://www.ireappos.com/"
+  ],
+  "dashboard_realtime": [
+   "A",
+   "web dashboard pro.ireappos.com",
+   "https://www.ireappos.com/"
+  ],
+  "sales_report": [
+   "Y",
+   "sales reports and graphs",
+   "https://play.google.com/store/apps/details?id=com.sterling.ireap"
+  ],
+  "product_report": [
+   "Y",
+   "top sellers, profit by product",
+   "https://play.google.com/store/apps/details?id=com.sterling.ireap"
+  ],
+  "hourly_report": [
+   "A",
+   "busiest hours, basket size (Pro)",
+   "https://play.google.com/store/apps/details?id=com.sterling.ireappro"
+  ],
+  "export_report": [
+   "Y",
+   "CSV in Lite; CSV, Excel, PDF in Pro",
+   "https://www.ireappos.com/"
+  ],
+  "multi_outlet": [
+   "A",
+   "unlimited stores (Pro)",
+   "https://www.ireappos.com/news/?p=14578"
+  ],
+  "central_product": [
+   "A",
+   "master data auto-sync across stores (Pro)",
+   "https://www.ireappos.com/"
+  ],
+  "staff_assign": [
+   "A",
+   "records staff per transaction for salon/barber/clinic (Pro)",
+   "https://play.google.com/store/apps/details?id=com.sterling.ireappro"
+  ],
+  "multi_device_sync": [
+   "A",
+   "cloud sync; helper device for shared printer (Pro)",
+   "https://www.ireappos.com/"
+  ],
+  "multi_language": [
+   "Y",
+   "Pro: English, Indonesian, Russian; Lite also French, Japanese",
+   "https://www.ireappos.com/"
+  ],
+  "data_backup": [
+   "Y",
+   "Google Drive or local backup/restore",
+   "https://play.google.com/store/apps/details?id=com.sterling.ireap"
+  ],
+  "product_catalog_link": [
+   "N",
+   "FAQ says product images are not supported",
+   "https://www.ireappos.com/id/how-to-ireappos-pro/faq.php"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Sales orders",
+   "note": "sales orders for stores or warehouses (Pro)",
+   "url": "https://www.ireappos.com/"
+  },
+  {
+   "name": "Field salesman module",
+   "note": "order taking at customer site, visit schedule, GPS map tracking",
+   "url": "https://play.google.com/store/apps/details?id=com.sterling.ireappro"
+  },
+  {
+   "name": "Lite to Pro migration",
+   "note": "existing data moves over automatically",
+   "url": "https://www.ireappos.com/news/?p=14578"
+  },
+  {
+   "name": "Shared device users",
+   "note": "staff take turns on one device under own login",
+   "url": "https://www.ireappos.com/"
+  },
+  {
+   "name": "Shopper analytics",
+   "note": "basket size, frequent shoppers",
+   "url": "https://play.google.com/store/apps/details?id=com.sterling.ireappro"
+  },
+  {
+   "name": "SAP Business One desktop POS",
+   "note": "project-based PC edition for larger firms",
+   "url": "https://www.ireappos.com/id/how-to-ireappos-pro/faq.php"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Google Drive backup stopped working (Nov 2025)",
+   "url": "https://play.google.com/store/apps/details?id=com.sterling.ireap"
+  },
+  {
+   "theme": "Unexpected automatic discount on each sale confused a user (2019)",
+   "url": "https://play.google.com/store/apps/details?id=com.sterling.ireap"
+  },
+  {
+   "theme": "Admins want more control on web: invoices for any store, role editing (developer says it exists)",
+   "url": "https://play.google.com/store/apps/details?id=com.sterling.ireappro"
+  },
+  {
+   "theme": "Advanced features and customisation limited, not for large scale (editorial by a rival vendor)",
+   "url": "https://www.hashmicro.com/id/blog/5-pos-retail-terbaik-di-indonesia-blog"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.ireappos.com/",
+   "read": "2026-12-24",
+   "what": "home"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=com.sterling.ireappro",
+   "read": "2026-12-24",
+   "what": "pro"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=com.sterling.ireap",
+   "read": "2026-12-24",
+   "what": "lite"
+  },
+  {
+   "url": "https://www.ireappos.com/id/how-to-ireappos-pro/faq.php",
+   "read": "2026-12-24",
+   "what": "faq"
+  },
+  {
+   "url": "https://www.ireappos.com/news/?p=14578",
+   "read": "2026-12-24",
+   "what": "cmp"
+  },
+  {
+   "url": "https://www.capterra.com/p/171548/IREAP-POS/",
+   "read": "2026-12-24",
+   "what": "cap"
+  },
+  {
+   "url": "https://www.hashmicro.com/id/blog/5-pos-retail-terbaik-di-indonesia-blog",
+   "read": "2026-12-24",
+   "what": "hm"
+  }
+ ],
+ "unconfirmed": [
+  "How-to index loads dynamically, article list not readable"
+ ]
+}

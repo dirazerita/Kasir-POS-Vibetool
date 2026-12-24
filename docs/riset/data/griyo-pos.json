@@ -1,0 +1,137 @@
+{
+ "name": "Griyo Pos - POS and Cashflow",
+ "slug": "griyo-pos",
+ "country": "Indonesia",
+ "segment": "semua (retail, laundry, barber, tailor, F&B)",
+ "platforms": [
+  "Android"
+ ],
+ "price": "Free with ads; premium by in-app purchase (price not shown); no monthly fee per description.",
+ "price_source": "https://play.google.com/store/apps/details?id=com.griyosolusi.griyopos",
+ "free_plan": "yes: with ads/videos, premium removes them and adds features",
+ "store_rating": "4.4 (4.24K reviews), 500K+ downloads, updated Nov 2 2026",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "standalone, no internet or e-mail registration",
+   "https://play.google.com/store/apps/details?id=com.griyosolusi.griyopos"
+  ],
+  "deposit_dp": [
+   "Y",
+   "partial payment recorded",
+   "https://play.google.com/store/apps/details?id=com.griyosolusi.griyopos"
+  ],
+  "tempo_credit_sale": [
+   "Y",
+   "unpaid/pay later sales",
+   "https://play.google.com/store/apps/details?id=com.griyosolusi.griyopos"
+  ],
+  "cash": [
+   "Y",
+   "cash and non-cash recording",
+   "https://play.google.com/store/apps/details?id=com.griyosolusi.griyopos"
+  ],
+  "receipt_digital_wa": [
+   "Y",
+   "WhatsApp receipt",
+   "https://play.google.com/store/apps/details?id=com.griyosolusi.griyopos"
+  ],
+  "stock_tracking": [
+   "Y",
+   "products or materials",
+   "https://play.google.com/store/apps/details?id=com.griyosolusi.griyopos"
+  ],
+  "purchase_order": [
+   "Y",
+   "purchasing",
+   "https://play.google.com/store/apps/details?id=com.griyosolusi.griyopos"
+  ],
+  "supplier": [
+   "Y",
+   "supplier debts",
+   "https://play.google.com/store/apps/details?id=com.griyosolusi.griyopos"
+  ],
+  "customer_debt": [
+   "Y",
+   "pay-later balances; settled one transaction at a time in the free version per a review",
+   "https://play.google.com/store/apps/details?id=com.griyosolusi.griyopos"
+  ],
+  "roles_permissions": [
+   "Y",
+   "multi-user with roles",
+   "https://play.google.com/store/apps/details?id=com.griyosolusi.griyopos"
+  ],
+  "expense_tracking": [
+   "Y",
+   "expenses",
+   "https://play.google.com/store/apps/details?id=com.griyosolusi.griyopos"
+  ],
+  "debt_payable": [
+   "Y",
+   "debts to suppliers",
+   "https://play.google.com/store/apps/details?id=com.griyosolusi.griyopos"
+  ],
+  "profit_loss": [
+   "Y",
+   "profit reports",
+   "https://play.google.com/store/apps/details?id=com.griyosolusi.griyopos"
+  ],
+  "sales_report": [
+   "Y",
+   "statistics",
+   "https://play.google.com/store/apps/details?id=com.griyosolusi.griyopos"
+  ],
+  "product_report": [
+   "Y",
+   "top products and customers",
+   "https://play.google.com/store/apps/details?id=com.griyosolusi.griyopos"
+  ],
+  "service_order_tracking": [
+   "Y",
+   "status waiting, process, done, delivered, printed on receipt",
+   "https://play.google.com/store/apps/details?id=com.griyosolusi.griyopos"
+  ],
+  "data_backup": [
+   "Y",
+   "backup e.g. Google Drive",
+   "https://play.google.com/store/apps/details?id=com.griyosolusi.griyopos"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Cashflow system",
+   "note": "cash in/out in the same app",
+   "url": "https://play.google.com/store/apps/details?id=com.griyosolusi.griyopos"
+  },
+  {
+   "name": "Work status on receipt",
+   "note": "order status shown on the printed/WhatsApp receipt",
+   "url": "https://play.google.com/store/apps/details?id=com.griyosolusi.griyopos"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Cannot log personal expenses separately, so profit looks too low (Oct 2026)",
+   "url": "https://play.google.com/store/apps/details?id=com.griyosolusi.griyopos"
+  },
+  {
+   "theme": "Needs one-tap settlement of all a customer's debts; 100+ one by one is painful",
+   "url": "https://play.google.com/store/apps/details?id=com.griyosolusi.griyopos"
+  },
+  {
+   "theme": "Cannot delete selected or duplicate customers; cleanup tool also deletes transactions",
+   "url": "https://play.google.com/store/apps/details?id=com.griyosolusi.griyopos"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://play.google.com/store/apps/details?id=com.griyosolusi.griyopos",
+   "read": "2026-12-24",
+   "what": "play"
+  }
+ ],
+ "unconfirmed": [
+  "Premium price not shown",
+  "Only three reviews visible"
+ ]
+}

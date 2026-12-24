@@ -1,0 +1,598 @@
+{
+ "name": "Kasir Pintar",
+ "country": "Indonesia",
+ "segment": "UMKM semua: retail, F&B, laundry, bengkel, rental, counter HP, barbershop",
+ "platforms": [
+  "Android",
+  "iOS (Business plugin users)",
+  "Windows",
+  "macOS",
+  "Web back office"
+ ],
+ "price": "Pro Rp666.000/year (about Rp55.500/month); Pro+Business Rp1.133.000/year; Pro+Desktop Rp1.133.000/year; Heboh (all three) Rp1.499.000/year; VAT included; other plugin prices not shown",
+ "price_source": "https://kasirpintar.co.id/harga",
+ "free_plan": "yes: 1 user, 1,000 items, 3 reports, watermark on receipt, last 1,000 transactions shown, 10 MB images",
+ "store_rating": "Play Store (Pro) 4.5, 12.4K reviews, 1M+ downloads; iOS 3.5 from 2 ratings",
+ "slug": "kasir-pintar",
+ "features": {
+  "offline_mode": [
+   "A",
+   "POS Offline plugin: Windows server app plus clients, internet needed at least once a day; Play listing also says the app works offline",
+   "https://kasirpintar.co.id/pos_offline"
+  ],
+  "barcode_scan": [
+   "Y",
+   "Scan items",
+   "https://kasirpintar.co.id/kasir-digital"
+  ],
+  "camera_scan": [
+   "Y",
+   "Listing requires an autofocus camera",
+   "https://play.google.com/store/apps/details?id=org.owline.kasirpintarpro"
+  ],
+  "variants": [
+   "A",
+   "Business plugin, stock per variant",
+   "https://kasirpintar.co.id/aplikasi-bisnis"
+  ],
+  "modifiers": [
+   "Y",
+   "Add-ons and toppings, Pro",
+   "https://play.google.com/store/apps/details?id=org.owline.kasirpintarpro"
+  ],
+  "bundles": [
+   "A",
+   "Business plugin",
+   "https://play.google.com/store/apps/details?id=org.owline.kasirpintarpro"
+  ],
+  "split_bill": [
+   "A",
+   "Split and join bill in Business plugin",
+   "https://kasirpintar.co.id/aplikasi-bisnis"
+  ],
+  "merge_bill": [
+   "A",
+   "Join bill in Business plugin",
+   "https://kasirpintar.co.id/aplikasi-bisnis"
+  ],
+  "split_payment": [
+   "Y",
+   "Multipayment (v2.7)",
+   "https://apps.apple.com/app/id1594336570"
+  ],
+  "discount_item": [
+   "Y",
+   "Discount management",
+   "https://play.google.com/store/apps/details?id=org.owline.kasirpintarpro"
+  ],
+  "discount_order": [
+   "Y",
+   "On-the-spot discount per customer",
+   "https://kasirpintar.co.id/kasir-digital"
+  ],
+  "promo_auto": [
+   "A",
+   "Promotions with report, Desktop plugin",
+   "https://kasirpintar.co.id/aplikasi-desktop"
+  ],
+  "multi_price_tier": [
+   "Y",
+   "Separate dine-in and online price; customer type feature",
+   "https://kasirpintar.co.id/kuliner"
+  ],
+  "wholesale_qty_price": [
+   "A",
+   "Wholesale promo, Business plugin",
+   "https://kasirpintar.co.id/aplikasi-bisnis"
+  ],
+  "tax": [
+   "Y",
+   "Automatic PPN",
+   "https://kasirpintar.co.id/kuliner"
+  ],
+  "service_charge": [
+   "Y",
+   "Service fee (v3.0)",
+   "https://apps.apple.com/app/id1594336570"
+  ],
+  "rounding": [
+   "Y",
+   "Rounding (v3.0)",
+   "https://apps.apple.com/app/id1594336570"
+  ],
+  "refund": [
+   "Y",
+   "Returns feature (v2.6)",
+   "https://apps.apple.com/app/id1594336570"
+  ],
+  "customer_display": [
+   "Y",
+   "v3.0",
+   "https://apps.apple.com/app/id1594336570"
+  ],
+  "deposit_dp": [
+   "Y",
+   "DP and receivable tracking",
+   "https://kasirpintar.co.id/laundry"
+  ],
+  "tempo_credit_sale": [
+   "Y",
+   "Partial payment and debt management",
+   "https://play.google.com/store/apps/details?id=org.owline.kasirpintarpro"
+  ],
+  "delivery_order": [
+   "Y",
+   "Surat jalan printing (v2.7)",
+   "https://apps.apple.com/app/id1594336570"
+  ],
+  "sales_by_weight_scale": [
+   "Y",
+   "Price per kilo recorded; scale connection not stated",
+   "https://kasirpintar.co.id/laundry"
+  ],
+  "cash": [
+   "Y",
+   "Cash and non-cash",
+   "https://kasirpintar.co.id/kasir-digital"
+  ],
+  "qris_static": [
+   "Y",
+   "QRIS on table QR, voice notice; static/dynamic not specified",
+   "https://apps.apple.com/app/id1594336570"
+  ],
+  "card_edc": [
+   "A",
+   "BCA EDC in desktop plugin",
+   "https://kasirpintar.co.id/aplikasi-desktop"
+  ],
+  "ewallet": [
+   "A",
+   "OVO, GoPay etc. as custom payment with MDR calculation, Business plugin",
+   "https://kasirpintar.co.id/aplikasi-bisnis"
+  ],
+  "bank_transfer": [
+   "A",
+   "Custom payment method",
+   "https://kasirpintar.co.id/aplikasi-bisnis"
+  ],
+  "print_bluetooth": [
+   "Y",
+   "USB, Epson, Bluetooth, Wi-Fi thermal; desktop also dot matrix",
+   "https://play.google.com/store/apps/details?id=org.owline.kasirpintarpro"
+  ],
+  "print_usb": [
+   "Y",
+   "USB thermal",
+   "https://play.google.com/store/apps/details?id=org.owline.kasirpintarpro"
+  ],
+  "print_lan": [
+   "Y",
+   "Wi-Fi thermal",
+   "https://play.google.com/store/apps/details?id=org.owline.kasirpintarpro"
+  ],
+  "receipt_digital_wa": [
+   "Y",
+   "WhatsApp",
+   "https://play.google.com/store/apps/details?id=org.owline.kasirpintarpro"
+  ],
+  "receipt_email": [
+   "A",
+   "Business plugin",
+   "https://play.google.com/store/apps/details?id=org.owline.kasirpintarpro"
+  ],
+  "receipt_custom": [
+   "Y",
+   "Own logo; free plan has watermark",
+   "https://kasirpintar.co.id"
+  ],
+  "kitchen_printer": [
+   "A",
+   "Multi-printer, Business plugin",
+   "https://kasirpintar.co.id/kuliner"
+  ],
+  "cash_drawer": [
+   "Y",
+   "Supported",
+   "https://play.google.com/store/apps/details?id=org.owline.kasirpintarpro"
+  ],
+  "soundbox": [
+   "Y",
+   "Voice alert for QRIS payment in app (not a device)",
+   "https://apps.apple.com/app/id1594336570"
+  ],
+  "table_map": [
+   "Y",
+   "Table setting mentioned in FAQ only",
+   "https://kasirpintar.co.id/kuliner"
+  ],
+  "table_qr_order": [
+   "A",
+   "Food Menu plugin",
+   "https://kasirpintar.co.id/kuliner"
+  ],
+  "recipe_bom": [
+   "A",
+   "Ingredient plugin with COGS per menu",
+   "https://kasirpintar.co.id/kuliner"
+  ],
+  "stock_tracking": [
+   "Y",
+   "Up to 1,000 items free, 10,000 Pro",
+   "https://play.google.com/store/apps/details?id=org.owline.kasirpintarpro"
+  ],
+  "low_stock_alert": [
+   "Y",
+   "Low-stock warning",
+   "https://play.google.com/store/apps/details?id=org.owline.kasirpintarpro"
+  ],
+  "stock_opname": [
+   "Y",
+   "Reconcile stock",
+   "https://kasirpintar.co.id/stok-barang"
+  ],
+  "purchase_order": [
+   "Y",
+   "Supplier purchases, draft purchases",
+   "https://play.google.com/store/apps/details?id=org.owline.kasirpintarpro"
+  ],
+  "supplier": [
+   "Y",
+   "Supplier management",
+   "https://play.google.com/store/apps/details?id=org.owline.kasirpintarpro"
+  ],
+  "stock_transfer": [
+   "Y",
+   "Between branches; bigger quota in Business plugin",
+   "https://play.google.com/store/apps/details?id=org.owline.kasirpintarpro"
+  ],
+  "serial_imei": [
+   "A",
+   "IMEI tracking, Business plugin",
+   "https://kasirpintar.co.id/aplikasi-bisnis"
+  ],
+  "multi_unit": [
+   "A",
+   "Pcs, dozen, kodi, Business plugin",
+   "https://kasirpintar.co.id/aplikasi-bisnis"
+  ],
+  "cogs_fifo_avg": [
+   "Y",
+   "FIFO, LIFO, average or default",
+   "https://kasirpintar.co.id/stok-barang"
+  ],
+  "import_export_excel": [
+   "Y",
+   "Bulk upload; 3,000 rows with Business bundle",
+   "https://kasirpintar.co.id/stok-barang"
+  ],
+  "stock_card": [
+   "Y",
+   "Inventory log",
+   "https://play.google.com/store/apps/details?id=org.owline.kasirpintarpro"
+  ],
+  "crm_customer": [
+   "Y",
+   "Name, code, phone, address, points",
+   "https://kasirpintar.co.id/pelanggan"
+  ],
+  "loyalty_points": [
+   "A",
+   "Business plugin; import old points",
+   "https://play.google.com/store/apps/details?id=org.owline.kasirpintarpro"
+  ],
+  "customer_debt": [
+   "Y",
+   "Debt and receivable report",
+   "https://kasirpintar.co.id/laporan"
+  ],
+  "prepaid_package": [
+   "Y",
+   "Laundry package subscription",
+   "https://kasirpintar.co.id/laundry"
+  ],
+  "roles_permissions": [
+   "Y",
+   "5 staff accounts included, extra paid",
+   "https://kasirpintar.co.id/karyawan"
+  ],
+  "shift_cash": [
+   "Y",
+   "Opening/closing drawer amount",
+   "https://kasirpintar.co.id/karyawan"
+  ],
+  "attendance": [
+   "A",
+   "StaffPlus plugin with selfie",
+   "https://kasirpintar.co.id"
+  ],
+  "schedule": [
+   "A",
+   "Shift scheduling in StaffPlus",
+   "https://kasirpintar.co.id"
+  ],
+  "commission": [
+   "Y",
+   "Staff commission (v2.9)",
+   "https://apps.apple.com/app/id1594336570"
+  ],
+  "activity_log": [
+   "Y",
+   "Log of staff activity",
+   "https://kasirpintar.co.id/karyawan"
+  ],
+  "expense_tracking": [
+   "Y",
+   "Expense and extra income",
+   "https://kasirpintar.co.id/finansial"
+  ],
+  "profit_loss": [
+   "A",
+   "Dashboard Desktop report",
+   "https://kasirpintar.co.id/aplikasi-desktop"
+  ],
+  "debt_payable": [
+   "Y",
+   "Business debts",
+   "https://kasirpintar.co.id/laporan"
+  ],
+  "tax_report": [
+   "Y",
+   "Automatic tax report",
+   "https://kasirpintar.co.id/laporan"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "Back office plus app",
+   "https://kasirpintar.co.id/kuliner"
+  ],
+  "sales_report": [
+   "Y",
+   "3 standard reports free, 10+ Pro",
+   "https://kasirpintar.co.id/laporan"
+  ],
+  "product_report": [
+   "Y",
+   "Best-seller report",
+   "https://kasirpintar.co.id/minimarket"
+  ],
+  "shift_report": [
+   "Y",
+   "Shift recap",
+   "https://kasirpintar.co.id/finansial"
+  ],
+  "hourly_report": [
+   "Y",
+   "Visitor report: best days and hours",
+   "https://kasirpintar.co.id/laporan"
+  ],
+  "export_report": [
+   "A",
+   "Per branch export, Business plugin",
+   "https://kasirpintar.co.id/kuliner"
+  ],
+  "multi_outlet": [
+   "A",
+   "Branches under one account; Business plugin for central management",
+   "https://kasirpintar.co.id"
+  ],
+  "central_product": [
+   "A",
+   "Central product management and clone branch data",
+   "https://kasirpintar.co.id/aplikasi-bisnis"
+  ],
+  "online_store": [
+   "Y",
+   "Olshopin free online store with COD/transfer",
+   "https://kasirpintar.co.id"
+  ],
+  "product_catalog_link": [
+   "Y",
+   "Linkpintar link page",
+   "https://kasirpintar.co.id"
+  ],
+  "delivery_courier": [
+   "Y",
+   "Receipt tracking and shipping cost check tool",
+   "https://kasirpintar.co.id"
+  ],
+  "service_order_tracking": [
+   "Y",
+   "Laundry status and weight; workshop vehicle and plate history",
+   "https://kasirpintar.co.id/laundry"
+  ],
+  "rental": [
+   "Y",
+   "Rental status, late penalty, deposit, renter ID data",
+   "https://kasirpintar.co.id/rental"
+  ],
+  "ppob": [
+   "Y",
+   "PPOB service (v1.7)",
+   "https://apps.apple.com/app/id1594336570"
+  ],
+  "multi_device_sync": [
+   "Y",
+   "Cloud sync and backup",
+   "https://play.google.com/store/apps/details?id=org.owline.kasirpintarpro"
+  ],
+  "local_network_sync": [
+   "A",
+   "Offline server with several clients",
+   "https://kasirpintar.co.id/pos_offline"
+  ],
+  "data_backup": [
+   "Y",
+   "Cloud backup",
+   "https://play.google.com/store/apps/details?id=org.owline.kasirpintarpro"
+  ],
+  "onboarding_import": [
+   "Y",
+   "Excel import",
+   "https://kasirpintar.co.id/stok-barang"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "AI invoicing",
+   "note": "Photo or PDF of supplier invoice becomes draft purchase",
+   "url": "https://kasirpintar.co.id"
+  },
+  {
+   "name": "Automatic MDR calculation per payment method",
+   "note": "Net revenue per method",
+   "url": "https://kasirpintar.co.id/aplikasi-bisnis"
+  },
+  {
+   "name": "Gamification",
+   "note": "Added in v2.8",
+   "url": "https://apps.apple.com/app/id1594336570"
+  },
+  {
+   "name": "Clone branch",
+   "note": "Copy menu and settings to new branch",
+   "url": "https://kasirpintar.co.id/kuliner"
+  },
+  {
+   "name": "Vehicle service history with next-service recommendation",
+   "note": "Workshop",
+   "url": "https://kasirpintar.co.id/bengkel"
+  },
+  {
+   "name": "Plugin pricing",
+   "note": "Pick add-ons one by one",
+   "url": "https://kasirpintar.co.id/harga"
+  },
+  {
+   "name": "Pay-first or pay-later mode",
+   "note": "F&B setting",
+   "url": "https://kasirpintar.co.id/kuliner"
+  },
+  {
+   "name": "Nearby-store e-catalogue",
+   "note": "Olshopin discovery",
+   "url": "https://kasirpintar.co.id"
+  },
+  {
+   "name": "Business loans",
+   "note": "Loan partner",
+   "url": "https://kasirpintar.co.id"
+  },
+  {
+   "name": "Dot matrix printing on desktop",
+   "note": "",
+   "url": "https://kasirpintar.co.id/aplikasi-desktop"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Plugin bought did not fit and could not be cancelled until paid; poor after-sales (47 people found helpful, 2022)",
+   "url": "https://play.google.com/store/apps/details?id=org.owline.kasirpintarpro"
+  },
+  {
+   "theme": "Sign-up is hard: pinned map address not filled in",
+   "url": "https://play.google.com/store/apps/details?id=org.owline.kasirpintarpro"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://kasirpintar.co.id",
+   "read": "2026-12-24",
+   "what": "home"
+  },
+  {
+   "url": "https://kasirpintar.co.id/harga",
+   "read": "2026-12-24",
+   "what": "pricing"
+  },
+  {
+   "url": "https://kasirpintar.co.id/aplikasi-bisnis",
+   "read": "2026-12-24",
+   "what": "Business plugin"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=org.owline.kasirpintarpro",
+   "read": "2026-12-24",
+   "what": "Play Store + reviews"
+  },
+  {
+   "url": "https://apps.apple.com/app/id1594336570",
+   "read": "2026-12-24",
+   "what": "App Store + version history"
+  },
+  {
+   "url": "https://kasirpintar.co.id/stok-barang",
+   "read": "2026-12-24",
+   "what": "stock"
+  },
+  {
+   "url": "https://kasirpintar.co.id/finansial",
+   "read": "2026-12-24",
+   "what": "finance"
+  },
+  {
+   "url": "https://kasirpintar.co.id/karyawan",
+   "read": "2026-12-24",
+   "what": "staff"
+  },
+  {
+   "url": "https://kasirpintar.co.id/laporan",
+   "read": "2026-12-24",
+   "what": "reports"
+  },
+  {
+   "url": "https://kasirpintar.co.id/kasir-digital",
+   "read": "2026-12-24",
+   "what": "digital cashier"
+  },
+  {
+   "url": "https://kasirpintar.co.id/laundry",
+   "read": "2026-12-24",
+   "what": "laundry"
+  },
+  {
+   "url": "https://kasirpintar.co.id/aplikasi-desktop",
+   "read": "2026-12-24",
+   "what": "desktop"
+  },
+  {
+   "url": "https://kasirpintar.co.id/pelanggan",
+   "read": "2026-12-24",
+   "what": "customers"
+  },
+  {
+   "url": "https://kasirpintar.co.id/pos_offline",
+   "read": "2026-12-24",
+   "what": "POS Offline"
+  },
+  {
+   "url": "https://kasirpintar.co.id/rental",
+   "read": "2026-12-24",
+   "what": "rental"
+  },
+  {
+   "url": "https://kasirpintar.co.id/bengkel",
+   "read": "2026-12-24",
+   "what": "workshop"
+  },
+  {
+   "url": "https://kasirpintar.co.id/kuliner",
+   "read": "2026-12-24",
+   "what": "F&B"
+  },
+  {
+   "url": "https://kasirpintar.co.id/minimarket",
+   "read": "2026-12-24",
+   "what": "minimarket"
+  },
+  {
+   "url": "https://www.hashmicro.com/id/blog/5-pos-retail-terbaik-di-indonesia-blog",
+   "read": "2026-12-24",
+   "what": "competitor comparison"
+  }
+ ],
+ "unconfirmed": [
+  "Monthly prices of Food Menu, Bahan Baku, POS Offline, StaffPlus did not render (third party says POS Offline Rp55.500/month)",
+  "kasirpintar.co.id/aplikasi-kasir failed; help centre unreachable",
+  "GoFood/GrabFood only as payment/price labels, no order integration stated"
+ ]
+}

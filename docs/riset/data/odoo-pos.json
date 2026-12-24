@@ -1,0 +1,370 @@
+{
+ "name": "Odoo Point of Sale",
+ "country": "Belgium",
+ "segment": "semua (ERP)",
+ "platforms": [
+  "Web browser on Windows/macOS/Linux/Android/iOS"
+ ],
+ "price": "Official pricing page could not be read. G2 shows USD20 per app per user per month (third party)",
+ "price_source": "https://g2.com/products/odoo-point-of-sale/reviews",
+ "free_plan": "not confirmed (pricing page unreadable)",
+ "store_rating": "G2 4.2/14; Capterra (all Odoo) 4.2/1,338",
+ "slug": "odoo-pos",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "Keep selling and close session offline; auto sync",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "barcode_scan": [
+   "Y",
+   "Several barcodes per product",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "variants": [
+   "Y",
+   "Size, colour, configuration",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "bundles": [
+   "Y",
+   "Combos with choice groups, extra price per option",
+   "https://www.odoo.com/documentation/19.0/applications/sales/point_of_sale/products.html"
+  ],
+  "hold_order": [
+   "Y",
+   "Parallel orders",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "split_bill": [
+   "Y",
+   "Each party with own payment method",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "split_payment": [
+   "Y",
+   "Several methods per order",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "discount_item": [
+   "Y",
+   "Line percent",
+   "https://www.odoo.com/documentation/19.0/applications/sales/point_of_sale/extra/pricing.html"
+  ],
+  "discount_order": [
+   "Y",
+   "Global percent",
+   "https://www.odoo.com/documentation/19.0/applications/sales/point_of_sale/extra/pricing.html"
+  ],
+  "promo_auto": [
+   "Y",
+   "Applied when conditions met; buy X get Y",
+   "https://www.odoo.com/documentation/19.0/applications/sales/point_of_sale/extra/pricing.html"
+  ],
+  "voucher_coupon": [
+   "Y",
+   "Codes and coupons printed on receipts",
+   "https://www.odoo.com/documentation/19.0/applications/sales/point_of_sale/extra/pricing.html"
+  ],
+  "multi_price_tier": [
+   "Y",
+   "Pricelists per POS, customer, eat-in/takeaway",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "wholesale_qty_price": [
+   "Y",
+   "Quantity-based discounts",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "tax": [
+   "Y",
+   "Fiscal positions switch tax by customer/order",
+   "https://www.odoo.com/documentation/19.0/applications/sales/point_of_sale/extra/pricing.html"
+  ],
+  "rounding": [
+   "Y",
+   "Configurable step and direction",
+   "https://www.odoo.com/documentation/19.0/applications/sales/point_of_sale/extra/pricing.html"
+  ],
+  "tips": [
+   "Y",
+   "Or convert change to tip",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "refund": [
+   "Y",
+   "Refund can go to eWallet",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "tempo_credit_sale": [
+   "Y",
+   "Customer credit limits with warning",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "delivery_order": [
+   "Y",
+   "Ship later with chosen date",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "sales_by_weight_scale": [
+   "Y",
+   "Integrated electronic scale",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "cash": [
+   "Y",
+   "Yes",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "card_edc": [
+   "Y",
+   "External terminals",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "gift_card": [
+   "Y",
+   "Any amount, optional expiry",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "store_credit": [
+   "Y",
+   "eWallet top-up or refund",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "receipt_custom": [
+   "Y",
+   "Promo, hours, events",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "cash_drawer": [
+   "Y",
+   "Direct or IoT",
+   "https://www.odoo.com/documentation/19.0/applications/sales/point_of_sale.html"
+  ],
+  "table_qr_order": [
+   "Y",
+   "QR per table; view-only or order and pay; register must be open",
+   "https://www.odoo.com/documentation/19.0/applications/sales/point_of_sale/extra/self_order.html"
+  ],
+  "kds": [
+   "Y",
+   "Preparation display",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "self_order_kiosk": [
+   "Y",
+   "Kiosk mode",
+   "https://www.odoo.com/documentation/19.0/applications/sales/point_of_sale/extra/self_order.html"
+  ],
+  "online_food_integration": [
+   "S",
+   "UrbanPiper integration page exists; not readable",
+   "https://www.odoo.com/documentation/19.0/applications/sales/point_of_sale/restaurant/urban_piper.html"
+  ],
+  "stock_tracking": [
+   "Y",
+   "Across locations",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "batch_expiry": [
+   "Y",
+   "Lots tracked in POS (expiry not stated)",
+   "https://www.odoo.com/documentation/19.0/applications/sales/point_of_sale/products.html"
+  ],
+  "serial_imei": [
+   "Y",
+   "Warning when missing, sale not blocked",
+   "https://www.odoo.com/documentation/19.0/applications/sales/point_of_sale/products.html"
+  ],
+  "multi_unit": [
+   "Y",
+   "Custom units of measure",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "multi_warehouse": [
+   "Y",
+   "Real-time across locations",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "crm_customer": [
+   "Y",
+   "Registration at front",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "loyalty_points": [
+   "Y",
+   "By product, order or amount",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "membership_tier": [
+   "Y",
+   "Customer-specific pricelists (not named tiers)",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "pin_login": [
+   "Y",
+   "Badge or PIN",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "shift_cash": [
+   "Y",
+   "Cash verification at close",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "balance_sheet_accounting": [
+   "Y",
+   "Posts into Odoo Accounting",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "invoice": [
+   "Y",
+   "With VAT number",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "sales_report": [
+   "Y",
+   "Daily by payment type",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "multi_outlet": [
+   "Y",
+   "Shared stock/accounting",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "franchise": [
+   "Y",
+   "Preconfigured franchise stores",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "central_product": [
+   "Y",
+   "Central management",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ],
+  "multi_language": [
+   "Y",
+   "Self-order menu languages",
+   "https://www.odoo.com/documentation/19.0/applications/sales/point_of_sale/extra/self_order.html"
+  ],
+  "customer_debt": [
+   "Y",
+   "Credit limit per partner",
+   "https://www.odoo.com/app/point-of-sale-features"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Order at one POS, pay at another",
+   "note": "Multi-step checkout for big stores",
+   "url": "https://www.odoo.com/app/point-of-sale-features"
+  },
+  {
+   "name": "Smart barcodes",
+   "note": "Price, weight, discount and loyalty ID embedded in barcode",
+   "url": "https://www.odoo.com/app/point-of-sale-features"
+  },
+  {
+   "name": "Turn change into tip",
+   "note": "One-tap",
+   "url": "https://www.odoo.com/app/point-of-sale-features"
+  },
+  {
+   "name": "Industrial touch screens and any browser",
+   "note": "No app store dependency",
+   "url": "https://www.odoo.com/app/point-of-sale-features"
+  },
+  {
+   "name": "Badge scan login",
+   "note": "Cashier switches by badge",
+   "url": "https://www.odoo.com/app/point-of-sale-features"
+  },
+  {
+   "name": "Different categories per register",
+   "note": "Each counter sees its own menu",
+   "url": "https://www.odoo.com/app/point-of-sale-features"
+  },
+  {
+   "name": "Fiscal position by service mode",
+   "note": "Dine-in vs to-go tax switches automatically",
+   "url": "https://www.odoo.com/documentation/19.0/applications/sales/point_of_sale/extra/self_order.html"
+  },
+  {
+   "name": "eWallet top-up",
+   "note": "Prepaid balance per customer",
+   "url": "https://www.odoo.com/app/point-of-sale-features"
+  },
+  {
+   "name": "Full ERP behind the POS",
+   "note": "Stock, accounting, invoices in one database",
+   "url": "https://www.odoo.com/app/point-of-sale-features"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Steep learning curve, long set-up",
+   "url": "https://www.capterra.com/p/135618/Odoo/reviews/?rating=2"
+  },
+  {
+   "theme": "Per-user cost adds up",
+   "url": "https://www.capterra.com/p/135618/Odoo/reviews/?rating=2"
+  },
+  {
+   "theme": "Customising needs a developer",
+   "url": "https://www.capterra.com/p/135618/Odoo/reviews/?rating=2"
+  },
+  {
+   "theme": "No native direct printing; needs IoT box or third-party tool",
+   "url": "https://www.capterra.com/p/135618/Odoo/reviews/?rating=2"
+  },
+  {
+   "theme": "Support slow in integration problems",
+   "url": "https://www.capterra.com/p/135618/Odoo/reviews/?rating=2"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.odoo.com/app/point-of-sale-features",
+   "read": "2026-12-24",
+   "what": "POS features"
+  },
+  {
+   "url": "https://www.odoo.com/documentation/19.0/applications/sales/point_of_sale.html",
+   "read": "2026-12-24",
+   "what": "docs overview v19"
+  },
+  {
+   "url": "https://www.odoo.com/documentation/19.0/applications/sales/point_of_sale/extra/self_order.html",
+   "read": "2026-12-24",
+   "what": "docs self-ordering"
+  },
+  {
+   "url": "https://www.odoo.com/documentation/19.0/applications/sales/point_of_sale/products.html",
+   "read": "2026-12-24",
+   "what": "docs products"
+  },
+  {
+   "url": "https://www.odoo.com/documentation/19.0/applications/sales/point_of_sale/extra/pricing.html",
+   "read": "2026-12-24",
+   "what": "docs pricing features"
+  },
+  {
+   "url": "https://www.capterra.com/p/135618/Odoo/reviews/?rating=2",
+   "read": "2026-12-24",
+   "what": "Capterra reviews"
+  },
+  {
+   "url": "https://g2.com/products/odoo-point-of-sale/reviews",
+   "read": "2026-12-24",
+   "what": "G2 page"
+  },
+  {
+   "url": "https://www.odoo.com/documentation/19.0/applications/sales/point_of_sale/restaurant/urban_piper.html",
+   "read": null,
+   "what": "search result only, page not opened"
+  }
+ ],
+ "unconfirmed": [
+  "Odoo pricing, restaurant docs, workflow docs, loyalty docs, UrbanPiper page: site refused/robots unreachable",
+  "Country/HQ field is general knowledge, not read on a page"
+ ]
+}

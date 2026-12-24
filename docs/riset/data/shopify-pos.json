@@ -1,0 +1,463 @@
+{
+ "name": "Shopify POS",
+ "country": "Canada",
+ "segment": "retail (omnichannel)",
+ "platforms": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "price": "Needs a Shopify plan: Basic USD39/mo, Grow USD105/mo, Advanced USD399/mo, Plus USD2,300/mo (3-yr). POS Pro add-on USD89/mo per location (billed yearly). In-person card 2.6%+10c / 2.5%+10c / 2.4%+10c",
+ "price_source": "https://www.shopify.com/pos/pricing",
+ "free_plan": "no - 3-day trial then USD1/mo for 3 months",
+ "store_rating": "Play 4.3; ~3.7K reviews; 1M+ downloads. Shopify App Store 3.2/5 from 398, 27% one-star",
+ "slug": "shopify-pos",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "Cash/custom payments and manual discounts only; no exchanges, gift cards, saved carts, customers, discount codes or tips offline",
+   "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/selling-offline/offline-features"
+  ],
+  "barcode_scan": [
+   "Y",
+   "Scanner or camera",
+   "https://www.shopify.com/pos/features"
+  ],
+  "camera_scan": [
+   "Y",
+   "Camera scan adds to cart",
+   "https://www.shopify.com/pos/features"
+  ],
+  "open_price_item": [
+   "Y",
+   "Custom sale line",
+   "https://www.shopify.com/pos/features"
+  ],
+  "variants": [
+   "Y",
+   "Own price, SKU, weight and stock",
+   "https://www.shopify.com/pos/features"
+  ],
+  "bundles": [
+   "Y",
+   "Bundling on the spot by custom sale",
+   "https://www.shopify.com/pos/features"
+  ],
+  "item_note": [
+   "Y",
+   "Order notes",
+   "https://www.shopify.com/pos/features"
+  ],
+  "hold_order": [
+   "A",
+   "Draft orders / saved carts are Pro",
+   "https://www.shopify.com/pos/features"
+  ],
+  "split_payment": [
+   "Y",
+   "Two or more tenders",
+   "https://www.shopify.com/pos/features"
+  ],
+  "discount_item": [
+   "Y",
+   "Amount or percent",
+   "https://www.shopify.com/pos/features"
+  ],
+  "discount_order": [
+   "Y",
+   "Manual or automatic",
+   "https://www.shopify.com/pos/features"
+  ],
+  "promo_auto": [
+   "Y",
+   "Automatic promotions, not offline",
+   "https://www.shopify.com/pos/features"
+  ],
+  "voucher_coupon": [
+   "Y",
+   "Discount codes, not offline",
+   "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/selling-offline/offline-features"
+  ],
+  "tax": [
+   "Y",
+   "Auto by location, override per product/order",
+   "https://www.shopify.com/pos/features"
+  ],
+  "rounding": [
+   "Y",
+   "Cash rounding help topic",
+   "https://help.shopify.com/en/manual/sell-in-person/shopify-pos"
+  ],
+  "tips": [
+   "Y",
+   "Preset amount or percent, not offline",
+   "https://www.shopify.com/pos/features"
+  ],
+  "refund": [
+   "Y",
+   "At original location on base plan; any location on Pro",
+   "https://www.shopify.com/pos/pricing"
+  ],
+  "void_with_approval": [
+   "A",
+   "Manager approval for discounts/tax edits; void on Pro",
+   "https://www.shopify.com/pos/features"
+  ],
+  "exchange": [
+   "A",
+   "Any-location returns and exchanges on Pro",
+   "https://www.shopify.com/pos/features"
+  ],
+  "customer_display": [
+   "Y",
+   "Countertop kit has customer-facing display",
+   "https://www.shopify.com/pos/features"
+  ],
+  "deposit_dp": [
+   "Y",
+   "Partial payments and layaway",
+   "https://www.shopify.com/pos/features"
+  ],
+  "delivery_order": [
+   "A",
+   "Local delivery and ship-from-store managed in POS on Pro",
+   "https://www.shopify.com/pos/features"
+  ],
+  "cash": [
+   "Y",
+   "Works offline",
+   "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/selling-offline/offline-features"
+  ],
+  "card_edc": [
+   "Y",
+   "Own reader or Tap to Pay",
+   "https://www.shopify.com/pos/features"
+  ],
+  "ewallet": [
+   "Y",
+   "Digital wallets",
+   "https://www.shopify.com/pos/features"
+  ],
+  "gift_card": [
+   "Y",
+   "Physical and digital, Apple Wallet",
+   "https://www.shopify.com/pos/features"
+  ],
+  "store_credit": [
+   "S",
+   "Help article on redeeming store credit exists, not opened",
+   "https://help.shopify.com/en/manual/sell-in-person/shopify-pos"
+  ],
+  "print_bluetooth": [
+   "Y",
+   "Bluetooth receipt printers",
+   "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/selling-offline/offline-features"
+  ],
+  "print_usb": [
+   "Y",
+   "Through POS Hub",
+   "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/selling-offline/offline-features"
+  ],
+  "print_lan": [
+   "Y",
+   "LAN/Wi-Fi printers",
+   "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/selling-offline/offline-features"
+  ],
+  "receipt_email": [
+   "Y",
+   "Email or SMS, customer picks on screen",
+   "https://www.shopify.com/pos/features"
+  ],
+  "receipt_custom": [
+   "Y",
+   "Branded printed receipts, POS editor",
+   "https://www.shopify.com/pos/features"
+  ],
+  "cash_drawer": [
+   "Y",
+   "Opens via printer or key",
+   "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/selling-offline/offline-features"
+  ],
+  "label_barcode_print": [
+   "Y",
+   "Create barcodes and labels",
+   "https://www.shopify.com/pos/features"
+  ],
+  "stock_tracking": [
+   "Y",
+   "Per location, real time",
+   "https://www.shopify.com/pos/features"
+  ],
+  "low_stock_alert": [
+   "Y",
+   "Based on sales rate via Shopify Flow",
+   "https://www.shopify.com/pos/features"
+  ],
+  "stock_opname": [
+   "A",
+   "Quick counts by scanner on Pro",
+   "https://www.shopify.com/pos/features"
+  ],
+  "purchase_order": [
+   "Y",
+   "In admin",
+   "https://www.shopify.com/pos/features"
+  ],
+  "supplier": [
+   "Y",
+   "Supplier POs",
+   "https://www.shopify.com/pos/features"
+  ],
+  "stock_transfer": [
+   "Y",
+   "Created in admin; send/receive in POS is Pro",
+   "https://www.shopify.com/pos/features"
+  ],
+  "multi_warehouse": [
+   "Y",
+   "Allocate stock to warehouses and stores",
+   "https://www.shopify.com/pos/features"
+  ],
+  "crm_customer": [
+   "Y",
+   "Profiles; rich profiles on Pro",
+   "https://www.shopify.com/pos/features"
+  ],
+  "loyalty_points": [
+   "A",
+   "Loyalty insights on Pro",
+   "https://www.shopify.com/pos/pricing"
+  ],
+  "marketing_broadcast": [
+   "Y",
+   "Email marketing and segments",
+   "https://www.shopify.com/pos/features"
+  ],
+  "roles_permissions": [
+   "A",
+   "POS roles on Pro",
+   "https://www.shopify.com/pos/features"
+  ],
+  "pin_login": [
+   "Y",
+   "Unique staff PIN",
+   "https://www.shopify.com/pos/features"
+  ],
+  "shift_cash": [
+   "Y",
+   "Cash drawer balance tracking",
+   "https://www.shopify.com/pos/features"
+  ],
+  "commission": [
+   "A",
+   "Sales attribution on Pro",
+   "https://www.shopify.com/pos/features"
+  ],
+  "tax_report": [
+   "Y",
+   "Finance reports incl. tax",
+   "https://www.shopify.com/pos/features"
+  ],
+  "settlement_report": [
+   "Y",
+   "Payout and cash-flow reports (Grow+)",
+   "https://www.shopify.com/pos/features"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "Online and store overview",
+   "https://www.shopify.com/pos/features"
+  ],
+  "sales_report": [
+   "Y",
+   "By staff, location, period; Grow+",
+   "https://www.shopify.com/pos/features"
+  ],
+  "product_report": [
+   "Y",
+   "Incl. slow sellers; Grow+",
+   "https://www.shopify.com/pos/features"
+  ],
+  "export_report": [
+   "Y",
+   "Exportable retail reports",
+   "https://www.shopify.com/pos/features"
+  ],
+  "ai_insight": [
+   "Y",
+   "Sidekick AI",
+   "https://www.shopify.com/pos/features"
+  ],
+  "forecast": [
+   "Y",
+   "Demand forecast suggests reorders",
+   "https://www.shopify.com/pos/features"
+  ],
+  "multi_outlet": [
+   "Y",
+   "1,000+ locations claimed",
+   "https://www.shopify.com/pos/pricing"
+  ],
+  "central_product": [
+   "Y",
+   "One catalogue for all channels",
+   "https://www.shopify.com/pos/features"
+  ],
+  "online_store": [
+   "Y",
+   "Core product",
+   "https://www.shopify.com/pos/pricing"
+  ],
+  "product_catalog_link": [
+   "Y",
+   "Product QR codes to online page",
+   "https://www.shopify.com/pos/features"
+  ],
+  "open_api": [
+   "Y",
+   "POS apps/extensibility",
+   "https://www.shopify.com/pos/pricing"
+  ],
+  "delivery_courier": [
+   "A",
+   "Ship from store with label printing on Pro",
+   "https://www.shopify.com/pos/features"
+  ],
+  "social_commerce": [
+   "Y",
+   "Social integration and Google Merchant Center",
+   "https://www.shopify.com/pos/features"
+  ],
+  "multi_device_sync": [
+   "Y",
+   "Synced across channels",
+   "https://www.shopify.com/pos/features"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Email/send cart",
+   "note": "Staff send items viewed in store so the shopper can buy later online (Pro)",
+   "url": "https://www.shopify.com/pos/features"
+  },
+  {
+   "name": "Buy online, return/exchange in store",
+   "note": "Works across channels and stores (Pro)",
+   "url": "https://www.shopify.com/pos/features"
+  },
+  {
+   "name": "Endless aisle / buy in store and ship",
+   "note": "Sell stock held at another location (Pro)",
+   "url": "https://www.shopify.com/pos/features"
+  },
+  {
+   "name": "Checkout validation rules",
+   "note": "Force staff to add customer or attribute seller before payment",
+   "url": "https://www.shopify.com/pos/features"
+  },
+  {
+   "name": "Adaptive smart grid",
+   "note": "Home tiles change by cart content",
+   "url": "https://www.shopify.com/pos/features"
+  },
+  {
+   "name": "Stock rebalancing suggestions",
+   "note": "AI proposes inter-store transfers",
+   "url": "https://www.shopify.com/pos/features"
+  },
+  {
+   "name": "Clienteling",
+   "note": "Customer preferences, lifetime value, custom fields",
+   "url": "https://www.shopify.com/pos/features"
+  },
+  {
+   "name": "Instalments at the counter",
+   "note": "Shop Pay 4 payments or up to 12 months",
+   "url": "https://www.shopify.com/pos/features"
+  },
+  {
+   "name": "Buyer-side receipt choice",
+   "note": "Customer chooses print or digital on their screen",
+   "url": "https://www.shopify.com/pos/features"
+  },
+  {
+   "name": "Marketing consent capture",
+   "note": "Opt-in taken at checkout",
+   "url": "https://www.shopify.com/pos/features"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "No proper modifiers for food businesses",
+   "url": "https://apps.shopify.com/shopify-pos/reviews?ratings%5B%5D=1"
+  },
+  {
+   "theme": "Reports too thin without paying more (payment breakdown, staff attribution)",
+   "url": "https://apps.shopify.com/shopify-pos/reviews?ratings%5B%5D=1"
+  },
+  {
+   "theme": "Slow navigation and cart, worse at peak time",
+   "url": "https://apps.shopify.com/shopify-pos/reviews?ratings%5B%5D=1"
+  },
+  {
+   "theme": "Scanner and card reader disconnect often",
+   "url": "https://apps.shopify.com/shopify-pos/reviews?ratings%5B%5D=1"
+  },
+  {
+   "theme": "No desktop/laptop support; older iPads lag",
+   "url": "https://apps.shopify.com/shopify-pos/reviews?ratings%5B%5D=1"
+  },
+  {
+   "theme": "No fast user switching or biometric login",
+   "url": "https://apps.shopify.com/shopify-pos/reviews?ratings%5B%5D=1"
+  },
+  {
+   "theme": "Stock adjustment from POS takes too many steps",
+   "url": "https://apps.shopify.com/shopify-pos/reviews?ratings%5B%5D=1"
+  },
+  {
+   "theme": "Pro tier expensive for what it gives",
+   "url": "https://apps.shopify.com/shopify-pos/reviews?ratings%5B%5D=1"
+  },
+  {
+   "theme": "Update made payment buttons so large users must scroll; exchange with discounted item crashes",
+   "url": "https://play.google.com/store/apps/details?id=com.shopify.pos"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.shopify.com/pos/pricing",
+   "read": "2026-12-24",
+   "what": "POS pricing"
+  },
+  {
+   "url": "https://www.shopify.com/pos/features",
+   "read": "2026-12-24",
+   "what": "POS features with Pro markers"
+  },
+  {
+   "url": "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/selling-offline/offline-features",
+   "read": "2026-12-24",
+   "what": "offline limits"
+  },
+  {
+   "url": "https://help.shopify.com/en/manual/sell-in-person/shopify-pos",
+   "read": "2026-12-24",
+   "what": "help index"
+  },
+  {
+   "url": "https://apps.shopify.com/shopify-pos/reviews?ratings%5B%5D=1",
+   "read": "2026-12-24",
+   "what": "1-star app reviews"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=com.shopify.pos",
+   "read": "2026-12-24",
+   "what": "Play Store"
+  }
+ ],
+ "unconfirmed": [
+  "split bill/table features not mentioned on feature page",
+  "Country/HQ field is general knowledge, not read on a page"
+ ]
+}

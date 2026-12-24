@@ -1,0 +1,461 @@
+{
+ "name": "Toast",
+ "country": "US",
+ "segment": "F&B (plus food retail)",
+ "platforms": [
+  "Toast proprietary Android terminals/handhelds",
+  "Web",
+  "Toast Now on Android/iOS"
+ ],
+ "price": "Restaurant: Starter Kit USD0/mo (higher card rate), Point of Sale USD69/mo, Build Your Own quote, POS+Payroll USD69/mo + USD9/employee. Retail POS USD90/mo. Typical 24-month contract",
+ "price_source": "https://pos.toasttab.com/pricing",
+ "free_plan": "yes - Starter Kit USD0/mo, new single locations, first terminal only, higher processing rate",
+ "store_rating": "Toast Now manager app 4.8; ~1.9K reviews; 100K+ downloads. G2 4.2/392",
+ "slug": "toast",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "Automatic; card payments, kitchen tickets and KDS continue; online ordering pauses",
+   "https://pos.toasttab.com/restaurant-pos/quick-service-pos-system"
+  ],
+  "barcode_scan": [
+   "Y",
+   "Retail",
+   "https://pos.toasttab.com/products/retail-inventory-management"
+  ],
+  "camera_scan": [
+   "Y",
+   "SmartScan: phone camera fills product details",
+   "https://pos.toasttab.com/products/retail-inventory-management"
+  ],
+  "modifiers": [
+   "Y",
+   "Incl. allergens and preferences",
+   "https://pos.toasttab.com/restaurant-pos"
+  ],
+  "split_bill": [
+   "Y",
+   "Even or by seat",
+   "https://pos.toasttab.com/restaurant-pos"
+  ],
+  "hold_order": [
+   "Y",
+   "Open tabs with pre-authorisation",
+   "https://pos.toasttab.com/compare/toast-vs-square"
+  ],
+  "voucher_coupon": [
+   "Y",
+   "Promo codes",
+   "https://pos.toasttab.com/restaurant-pos"
+  ],
+  "service_charge": [
+   "Y",
+   "Order option",
+   "https://pos.toasttab.com/restaurant-pos"
+  ],
+  "void_with_approval": [
+   "Y",
+   "Central void and discount rules (approval flow not detailed)",
+   "https://pos.toasttab.com/compare/toast-vs-square"
+  ],
+  "tips": [
+   "A",
+   "Tips Manager in Team Pro",
+   "https://pos.toasttab.com/pricing"
+  ],
+  "customer_display": [
+   "Y",
+   "Guest-facing display",
+   "https://pos.toasttab.com/restaurant-pos/quick-service-pos-system"
+  ],
+  "sales_by_weight_scale": [
+   "Y",
+   "Scale support for retail",
+   "https://pos.toasttab.com/products/retail-inventory-management"
+  ],
+  "card_edc": [
+   "Y",
+   "Own processing only",
+   "https://pos.toasttab.com/pricing"
+  ],
+  "ewallet": [
+   "Y",
+   "Tap/mobile payments",
+   "https://pos.toasttab.com/restaurant-pos"
+  ],
+  "gift_card": [
+   "A",
+   "Marketing add-on",
+   "https://pos.toasttab.com/pricing"
+  ],
+  "kitchen_printer": [
+   "Y",
+   "Ticket routing to stations",
+   "https://pos.toasttab.com/restaurant-pos/quick-service-pos-system"
+  ],
+  "label_barcode_print": [
+   "Y",
+   "Retail barcodes",
+   "https://pos.toasttab.com/products/retail-inventory-management"
+  ],
+  "table_map": [
+   "Y",
+   "Live floor plan",
+   "https://pos.toasttab.com/products/toast-tables"
+  ],
+  "table_qr_order": [
+   "A",
+   "Mobile Order & Pay",
+   "https://pos.toasttab.com/pricing"
+  ],
+  "kds": [
+   "Y",
+   "Own hardware",
+   "https://pos.toasttab.com/restaurant-pos/quick-service-pos-system"
+  ],
+  "waiter_app": [
+   "Y",
+   "Toast Go handheld",
+   "https://pos.toasttab.com/compare/toast-vs-square"
+  ],
+  "reservation": [
+   "A",
+   "Toast Tables, flat monthly fee",
+   "https://pos.toasttab.com/products/toast-tables"
+  ],
+  "course_menu": [
+   "Y",
+   "Timed firing by course",
+   "https://pos.toasttab.com/compare/toast-vs-square"
+  ],
+  "menu_availability_schedule": [
+   "A",
+   "Scheduled menu/price publishing in Management Suite",
+   "https://pos.toasttab.com/pricing"
+  ],
+  "recipe_bom": [
+   "A",
+   "Recipe costing in xtraCHEF Pro",
+   "https://pos.toasttab.com/pricing"
+  ],
+  "online_food_integration": [
+   "Y",
+   "DoorDash, Uber Eats, Grubhub (US)",
+   "https://pos.toasttab.com/compare/toast-vs-square"
+  ],
+  "self_order_kiosk": [
+   "Y",
+   "Own kiosk hardware",
+   "https://pos.toasttab.com/restaurant-pos/quick-service-pos-system"
+  ],
+  "stock_tracking": [
+   "Y",
+   "Real time; retail basic plan",
+   "https://pos.toasttab.com/products/retail-inventory-management"
+  ],
+  "low_stock_alert": [
+   "A",
+   "PAR levels in retail Pro",
+   "https://pos.toasttab.com/pricing"
+  ],
+  "stock_opname": [
+   "A",
+   "Cycle counts in retail Pro",
+   "https://pos.toasttab.com/pricing"
+  ],
+  "purchase_order": [
+   "A",
+   "Purchasing in retail Pro",
+   "https://pos.toasttab.com/pricing"
+  ],
+  "supplier": [
+   "A",
+   "Retail Pro",
+   "https://pos.toasttab.com/pricing"
+  ],
+  "stock_transfer": [
+   "Y",
+   "Between locations",
+   "https://pos.toasttab.com/products/retail-inventory-management"
+  ],
+  "cogs_fifo_avg": [
+   "A",
+   "COGS in retail Pro / xtraCHEF",
+   "https://pos.toasttab.com/pricing"
+  ],
+  "stock_card": [
+   "Y",
+   "Roll-forward report with reasons",
+   "https://pos.toasttab.com/products/retail-inventory-management"
+  ],
+  "crm_customer": [
+   "Y",
+   "Guest CRM",
+   "https://pos.toasttab.com/pricing"
+  ],
+  "loyalty_points": [
+   "A",
+   "Marketing Essentials",
+   "https://pos.toasttab.com/pricing"
+  ],
+  "marketing_broadcast": [
+   "A",
+   "Email and SMS",
+   "https://pos.toasttab.com/pricing"
+  ],
+  "feedback": [
+   "Y",
+   "Guest feedback in CRM",
+   "https://pos.toasttab.com/pricing"
+  ],
+  "attendance": [
+   "Y",
+   "Timekeeping",
+   "https://pos.toasttab.com/pricing"
+  ],
+  "payroll": [
+   "A",
+   "Payroll Essentials/Pro",
+   "https://pos.toasttab.com/pricing"
+  ],
+  "schedule": [
+   "A",
+   "Basic scheduling included; Pro paid",
+   "https://pos.toasttab.com/pricing"
+  ],
+  "activity_log": [
+   "Y",
+   "Manager log synced with web",
+   "https://play.google.com/store/apps/details?id=com.toasttab.toastoperator&hl=en_US"
+  ],
+  "debt_payable": [
+   "A",
+   "Supplier invoice automation in xtraCHEF",
+   "https://pos.toasttab.com/pricing"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "Toast Now live hourly sales vs last week/year",
+   "https://play.google.com/store/apps/details?id=com.toasttab.toastoperator&hl=en_US"
+  ],
+  "sales_report": [
+   "Y",
+   "Item and group mix",
+   "https://pos.toasttab.com/compare/toast-vs-square"
+  ],
+  "hourly_report": [
+   "Y",
+   "In Toast Now",
+   "https://play.google.com/store/apps/details?id=com.toasttab.toastoperator&hl=en_US"
+  ],
+  "ai_insight": [
+   "Y",
+   "Toast IQ chat, included free",
+   "https://pos.toasttab.com/products/toast-iq"
+  ],
+  "forecast": [
+   "Y",
+   "Sales forecast and prep list by AI",
+   "https://pos.toasttab.com/products/toast-iq"
+  ],
+  "multi_outlet": [
+   "Y",
+   "Basic view; central management in Pro suite",
+   "https://pos.toasttab.com/pricing"
+  ],
+  "central_product": [
+   "A",
+   "Central menus/prices, scheduled changes",
+   "https://pos.toasttab.com/compare/toast-vs-square"
+  ],
+  "online_store": [
+   "A",
+   "Digital Storefront",
+   "https://pos.toasttab.com/pricing"
+  ],
+  "delivery_courier": [
+   "A",
+   "Toast Delivery Services flat fee",
+   "https://pos.toasttab.com/compare/toast-vs-square"
+  ],
+  "open_api": [
+   "A",
+   "Analytics API in Pro; 200+ integrations",
+   "https://pos.toasttab.com/pricing"
+  ],
+  "multi_language": [
+   "Y",
+   "AI assistant multilingual",
+   "https://pos.toasttab.com/products/toast-iq"
+  ],
+  "expense_tracking": [
+   "A",
+   "Food-cost analytics from invoices",
+   "https://pos.toasttab.com/pricing"
+  ],
+  "onboarding_import": [
+   "Y",
+   "Menu migration support",
+   "https://pos.toasttab.com/restaurant-pos"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "AI that acts, not just reports",
+   "note": "Chat can 86 items, change prices, edit shifts, set upsells after explicit confirmation",
+   "url": "https://pos.toasttab.com/products/toast-iq"
+  },
+  {
+   "name": "AI prep list and staff briefing",
+   "note": "Generated from last week's sales",
+   "url": "https://pos.toasttab.com/products/toast-iq"
+  },
+  {
+   "name": "AI menu error checker",
+   "note": "Finds and fixes menu mistakes",
+   "url": "https://pos.toasttab.com/products/toast-iq"
+  },
+  {
+   "name": "Benchmarking",
+   "note": "Compare to similar restaurants",
+   "url": "https://pos.toasttab.com/restaurant-pos"
+  },
+  {
+   "name": "AI supplier invoice scan",
+   "note": "Creates items and updates cost and stock",
+   "url": "https://pos.toasttab.com/products/retail-inventory-management"
+  },
+  {
+   "name": "Reservation deposits and prepaid events",
+   "note": "Ticketed experiences, no-show policies",
+   "url": "https://pos.toasttab.com/products/toast-tables"
+  },
+  {
+   "name": "Waitlist with two-way text",
+   "note": "Self-service stand, automated updates",
+   "url": "https://pos.toasttab.com/products/toast-tables"
+  },
+  {
+   "name": "Digital chits",
+   "note": "Guest notes and visit history pushed to waiter handheld",
+   "url": "https://pos.toasttab.com/products/toast-tables"
+  },
+  {
+   "name": "Table status intelligence",
+   "note": "Shows ordered/fired/served and time per table",
+   "url": "https://pos.toasttab.com/products/toast-tables"
+  },
+  {
+   "name": "Pay-out card for staff wages",
+   "note": "Toast Pay Card and PayOut",
+   "url": "https://pos.toasttab.com/pricing"
+  },
+  {
+   "name": "Hiring and applicant tracking",
+   "note": "Payroll Pro",
+   "url": "https://pos.toasttab.com/pricing"
+  },
+  {
+   "name": "Merchant loans",
+   "note": "Repaid from sales",
+   "url": "https://pos.toasttab.com/restaurant-pos/quick-service-pos-system"
+  },
+  {
+   "name": "Branded guest app",
+   "note": "Own-brand ordering app",
+   "url": "https://pos.toasttab.com/restaurant-pos"
+  },
+  {
+   "name": "Cellular backup router",
+   "note": "Automatic failover",
+   "url": "https://pos.toasttab.com/restaurant-pos"
+  },
+  {
+   "name": "Percentage-of-sales hardware financing",
+   "note": "Repay hardware from daily sales",
+   "url": "https://pos.toasttab.com/compare/toast-vs-square"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Total cost climbs through add-on modules and fees; locked to Toast payments",
+   "url": "https://www.g2.com/products/toasttab-com/reviews"
+  },
+  {
+   "theme": "Slow support on complex issues",
+   "url": "https://www.g2.com/products/toasttab-com/reviews"
+  },
+  {
+   "theme": "Outages and glitches at busy times",
+   "url": "https://www.g2.com/products/toasttab-com/reviews"
+  },
+  {
+   "theme": "Voided items return to stock wrongly",
+   "url": "https://www.g2.com/products/toasttab-com/reviews"
+  },
+  {
+   "theme": "Limited menu/modifier customisation",
+   "url": "https://www.g2.com/products/toasttab-com/reviews"
+  },
+  {
+   "theme": "Payroll tax errors",
+   "url": "https://www.g2.com/products/toasttab-com/reviews"
+  },
+  {
+   "theme": "Remote login clumsy, session expires in about 10 minutes",
+   "url": "https://play.google.com/store/apps/details?id=com.toasttab.toastoperator&hl=en_US"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://pos.toasttab.com/pricing",
+   "read": "2026-12-24",
+   "what": "pricing"
+  },
+  {
+   "url": "https://pos.toasttab.com/restaurant-pos",
+   "read": "2026-12-24",
+   "what": "restaurant POS"
+  },
+  {
+   "url": "https://pos.toasttab.com/restaurant-pos/quick-service-pos-system",
+   "read": "2026-12-24",
+   "what": "quick service"
+  },
+  {
+   "url": "https://pos.toasttab.com/products/toast-tables",
+   "read": "2026-12-24",
+   "what": "Toast Tables"
+  },
+  {
+   "url": "https://pos.toasttab.com/products/toast-iq",
+   "read": "2026-12-24",
+   "what": "Toast IQ AI"
+  },
+  {
+   "url": "https://pos.toasttab.com/products/retail-inventory-management",
+   "read": "2026-12-24",
+   "what": "retail inventory"
+  },
+  {
+   "url": "https://pos.toasttab.com/compare/toast-vs-square",
+   "read": "2026-12-24",
+   "what": "Toast vs Square (self-reported)"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=com.toasttab.toastoperator&hl=en_US",
+   "read": "2026-12-24",
+   "what": "Toast Now Play listing"
+  },
+  {
+   "url": "https://www.g2.com/products/toasttab-com/reviews",
+   "read": "2026-12-24",
+   "what": "G2 reviews"
+  }
+ ],
+ "unconfirmed": [
+  "Add-on prices are not published",
+  "basic retail items such as bundles/variants not described on pages read",
+  "Country/HQ field is general knowledge, not read on a page"
+ ]
+}

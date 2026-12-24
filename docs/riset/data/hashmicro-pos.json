@@ -1,0 +1,243 @@
+{
+ "name": "HashMicro POS (bonus)",
+ "slug": "hashmicro-pos",
+ "country": "Indonesia",
+ "segment": "retail & F&B menengah-enterprise",
+ "platforms": [
+  "Cloud (devices not specified)"
+ ],
+ "price": "By quote. ERP from Rp1 million/month (SME), Rp5 million+/month (mid/enterprise); no separate POS price.",
+ "price_source": "https://www.hashmicro.com/id/blog/harga-aplikasi-kasir-pos/",
+ "free_plan": "free demo/trial only",
+ "store_rating": "G2 4.4 (513), Capterra 5.0 (59) as claimed on own page",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "hybrid",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "barcode_scan": [
+   "Y",
+   "barcode and RFID",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "variants": [
+   "Y",
+   "variants",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "bundles": [
+   "Y",
+   "bundles",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "hold_order": [
+   "Y",
+   "hold",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "split_payment": [
+   "Y",
+   "several methods per sale",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "promo_auto": [
+   "Y",
+   "branch-specific, tiered promos",
+   "https://www.hashmicro.com/id/blog/5-pos-retail-terbaik-di-indonesia-blog"
+  ],
+  "voucher_coupon": [
+   "Y",
+   "vouchers",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "wholesale_qty_price": [
+   "Y",
+   "wholesale and retail",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "multi_price_tier": [
+   "Y",
+   "customer-specific B2B price",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "tax": [
+   "Y",
+   "inclusive option",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "refund": [
+   "Y",
+   "return traced by receipt",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "customer_display": [
+   "Y",
+   "second screen",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "deposit_dp": [
+   "Y",
+   "customer deposits",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "delivery_order": [
+   "Y",
+   "delivery management",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "sales_by_weight_scale": [
+   "Y",
+   "digital scale",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "multi_currency": [
+   "Y",
+   "multi-currency",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "card_edc": [
+   "Y",
+   "amount pushed to EDC, admin fee handling",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "qris_static": [
+   "Y",
+   "QRIS reconciled daily (type not stated)",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "gift_card": [
+   "Y",
+   "gift cards",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "cash_drawer": [
+   "Y",
+   "drawer flow monitoring",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "stock_tracking": [
+   "Y",
+   "all branches",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "stock_opname": [
+   "Y",
+   "mobile",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "batch_expiry": [
+   "Y",
+   "expiry and batch",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "serial_imei": [
+   "Y",
+   "serial numbers",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "consignment": [
+   "Y",
+   "automatic profit share",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "loyalty_points": [
+   "Y",
+   "points",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "membership_tier": [
+   "Y",
+   "membership",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "pin_login": [
+   "Y",
+   "PIN per cashier shift",
+   "https://www.hashmicro.com/id/blog/5-pos-retail-terbaik-di-indonesia-blog"
+  ],
+  "shift_cash": [
+   "Y",
+   "shift notes",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "tax_report": [
+   "Y",
+   "e-Faktur/Coretax, depends on configuration",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "bank_reconciliation": [
+   "Y",
+   "QRIS and card vs bank statement daily",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "ai_insight": [
+   "Y",
+   "chat with data, anomaly alerts on voids",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "forecast": [
+   "Y",
+   "sales forecast",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "multi_outlet": [
+   "Y",
+   "central",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ],
+  "marketplace_sync": [
+   "Y",
+   "eCommerce integration (names not listed)",
+   "https://www.hashmicro.com/id/pos?medium=cta-link"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Self-service price check screen",
+   "note": "for customers",
+   "url": "https://www.hashmicro.com/id/pos?medium=cta-link"
+  },
+  {
+   "name": "Cross-sell suggestions at checkout",
+   "note": "AI",
+   "url": "https://www.hashmicro.com/id/pos?medium=cta-link"
+  },
+  {
+   "name": "CCTV traffic and demographics",
+   "note": "IoT",
+   "url": "https://www.hashmicro.com/id/pos?medium=cta-link"
+  },
+  {
+   "name": "B2B ordering",
+   "note": "multi-level approval, quick reorder",
+   "url": "https://www.hashmicro.com/id/pos?medium=cta-link"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Not suited to small simple businesses, long demo queue (own article)",
+   "url": "https://www.hashmicro.com/id/blog/5-pos-retail-terbaik-di-indonesia-blog"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.hashmicro.com/id/pos?medium=cta-link",
+   "read": "2026-12-24",
+   "what": "pos"
+  },
+  {
+   "url": "https://www.hashmicro.com/id/blog/harga-aplikasi-kasir-pos/",
+   "read": "2026-12-24",
+   "what": "price"
+  },
+  {
+   "url": "https://www.hashmicro.com/id/blog/5-pos-retail-terbaik-di-indonesia-blog",
+   "read": "2026-12-24",
+   "what": "cmp"
+  }
+ ],
+ "unconfirmed": [
+  "Added because results for 'Equip POS HashMicro' lead here; relation to EQUIP not confirmed on pages read"
+ ]
+}

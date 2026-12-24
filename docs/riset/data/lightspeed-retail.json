@@ -1,0 +1,441 @@
+{
+ "name": "Lightspeed Retail (X-Series)",
+ "country": "Canada",
+ "segment": "retail",
+ "platforms": [
+  "iOS (iPad)",
+  "Web browser"
+ ],
+ "price": "Basic USD89/mo, Core USD149/mo, Plus USD289/mo, 1 register each; annual discount up to 18%; extra registers/locations priced separately (not shown)",
+ "price_source": "https://www.lightspeedhq.com/pos/retail/pricing/",
+ "free_plan": "no - 14-day free trial",
+ "store_rating": "Capterra 4.0/973 reviews",
+ "slug": "lightspeed-retail",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "Cash, new products/customers, parked sales offline; iPad also quotes, layaway, on-account; no gift card/loyalty or stock view; clearing browser cache loses data",
+   "https://x-series-support.lightspeedhq.com/hc/en-us/articles/25534272395163-Selling-in-offline-mode-in-Retail-POS-X-Series"
+  ],
+  "barcode_scan": [
+   "Y",
+   "Scanner or typed SKU",
+   "https://x-series-support.lightspeedhq.com/hc/en-us/articles/25534025069723-Making-sales"
+  ],
+  "camera_scan": [
+   "Y",
+   "Mobile Scanner app included",
+   "https://www.lightspeedhq.com/pos/retail/pricing/"
+  ],
+  "open_price_item": [
+   "Y",
+   "Price editable on the line; create a product mid-sale",
+   "https://x-series-support.lightspeedhq.com/hc/en-us/articles/25534025069723-Making-sales"
+  ],
+  "variants": [
+   "Y",
+   "E.g. metal, carat, size",
+   "https://www.lightspeedhq.com/pos/retail/jewellery-store-pos/"
+  ],
+  "item_note": [
+   "Y",
+   "Line and sale notes",
+   "https://x-series-support.lightspeedhq.com/hc/en-us/articles/25534025069723-Making-sales"
+  ],
+  "hold_order": [
+   "Y",
+   "Park with note, retrieve",
+   "https://x-series-support.lightspeedhq.com/hc/en-us/articles/25534025069723-Making-sales"
+  ],
+  "split_payment": [
+   "Y",
+   "Multiple payments",
+   "https://x-series-support.lightspeedhq.com/hc/en-us/articles/25534025069723-Making-sales"
+  ],
+  "discount_item": [
+   "Y",
+   "Per line",
+   "https://x-series-support.lightspeedhq.com/hc/en-us/articles/25534025069723-Making-sales"
+  ],
+  "discount_order": [
+   "Y",
+   "Amount or percent",
+   "https://x-series-support.lightspeedhq.com/hc/en-us/articles/25534025069723-Making-sales"
+  ],
+  "voucher_coupon": [
+   "Y",
+   "Promo code",
+   "https://x-series-support.lightspeedhq.com/hc/en-us/articles/25534025069723-Making-sales"
+  ],
+  "promo_auto": [
+   "Y",
+   "Promotions segmented in-store/online",
+   "https://www.lightspeedhq.com/pos/retail/jewellery-store-pos/"
+  ],
+  "tax": [
+   "Y",
+   "Remove individual taxes; customer-specific rate",
+   "https://x-series-support.lightspeedhq.com/hc/en-us/articles/25534025069723-Making-sales"
+  ],
+  "refund": [
+   "Y",
+   "Returns and refunds",
+   "https://x-series-support.lightspeedhq.com/hc/en-us/articles/25534025069723-Making-sales"
+  ],
+  "exchange": [
+   "Y",
+   "Exchanges listed in help",
+   "https://x-series-support.lightspeedhq.com/hc/en-us/articles/25534025069723-Making-sales"
+  ],
+  "pre_order": [
+   "Y",
+   "Custom/special orders",
+   "https://www.lightspeedhq.com/pos/retail/jewellery-store-pos/"
+  ],
+  "deposit_dp": [
+   "Y",
+   "Partial deposits, layaway, emailed payment link",
+   "https://www.lightspeedhq.com/pos/retail/jewellery-store-pos/"
+  ],
+  "tempo_credit_sale": [
+   "Y",
+   "On-account with customer limit",
+   "https://x-series-support.lightspeedhq.com/hc/en-us/articles/25534025069723-Making-sales"
+  ],
+  "quotation": [
+   "Y",
+   "Quotes on iPad",
+   "https://x-series-support.lightspeedhq.com/hc/en-us/articles/25534272395163-Selling-in-offline-mode-in-Retail-POS-X-Series"
+  ],
+  "delivery_order": [
+   "Y",
+   "Line can be set to delivery or pickup",
+   "https://x-series-support.lightspeedhq.com/hc/en-us/articles/25534025069723-Making-sales"
+  ],
+  "cash": [
+   "Y",
+   "Automatic change",
+   "https://x-series-support.lightspeedhq.com/hc/en-us/articles/25534025069723-Making-sales"
+  ],
+  "card_edc": [
+   "Y",
+   "Lightspeed Payments 1.5% card present",
+   "https://www.lightspeedhq.com/pos/retail/pricing/"
+  ],
+  "ewallet": [
+   "Y",
+   "Apple/Google Pay",
+   "https://www.lightspeedhq.com/pos/retail/jewellery-store-pos/"
+  ],
+  "payment_link": [
+   "Y",
+   "Emailed links for deposits",
+   "https://www.lightspeedhq.com/pos/retail/jewellery-store-pos/"
+  ],
+  "gift_card": [
+   "Y",
+   "Not offline",
+   "https://x-series-support.lightspeedhq.com/hc/en-us/articles/25534025069723-Making-sales"
+  ],
+  "store_credit": [
+   "Y",
+   "As payment type",
+   "https://x-series-support.lightspeedhq.com/hc/en-us/articles/25534025069723-Making-sales"
+  ],
+  "receipt_email": [
+   "Y",
+   "Needs customer attached; QR receipt also listed",
+   "https://x-series-support.lightspeedhq.com/hc/en-us/articles/25534025069723-Making-sales"
+  ],
+  "label_barcode_print": [
+   "Y",
+   "Tags with SKU and price",
+   "https://www.lightspeedhq.com/pos/retail/jewellery-store-pos/"
+  ],
+  "stock_tracking": [
+   "Y",
+   "Multi-location",
+   "https://www.lightspeedhq.com/au/pos/retail/"
+  ],
+  "stock_opname": [
+   "Y",
+   "Shrink/discrepancy tracking",
+   "https://www.lightspeedhq.com/au/pos/retail/"
+  ],
+  "purchase_order": [
+   "Y",
+   "All plans; PO Sync",
+   "https://www.lightspeedhq.com/pos/retail/pricing/"
+  ],
+  "supplier": [
+   "Y",
+   "Supplier management",
+   "https://www.lightspeedhq.com/au/pos/retail/"
+  ],
+  "stock_transfer": [
+   "Y",
+   "Between stores",
+   "https://www.lightspeedhq.com/au/pos/retail/"
+  ],
+  "serial_imei": [
+   "Y",
+   "Serial per piece",
+   "https://www.lightspeedhq.com/pos/retail/jewellery-store-pos/"
+  ],
+  "cogs_fifo_avg": [
+   "Y",
+   "Landed cost included",
+   "https://www.lightspeedhq.com/pos/retail/pricing/"
+  ],
+  "import_export_excel": [
+   "Y",
+   "CSV up to 10,000 items per import",
+   "https://www.lightspeedhq.com/au/pos/retail/"
+  ],
+  "crm_customer": [
+   "Y",
+   "Birthdays, preferences, wishlist",
+   "https://www.lightspeedhq.com/pos/retail/jewellery-store-pos/"
+  ],
+  "loyalty_points": [
+   "Y",
+   "In-store and online, all plans",
+   "https://www.lightspeedhq.com/pos/retail/pricing/"
+  ],
+  "membership_tier": [
+   "Y",
+   "Tiered rewards",
+   "https://www.lightspeedhq.com/pos/retail/jewellery-store-pos/"
+  ],
+  "marketing_broadcast": [
+   "A",
+   "Email/SMS via Advanced Marketing",
+   "https://www.lightspeedhq.com/pos/retail/jewellery-store-pos/"
+  ],
+  "birthday_promo": [
+   "Y",
+   "One-off deals e.g. birthday",
+   "https://www.lightspeedhq.com/pos/retail/jewellery-store-pos/"
+  ],
+  "customer_debt": [
+   "Y",
+   "On-account balance and limit",
+   "https://x-series-support.lightspeedhq.com/hc/en-us/articles/25534025069723-Making-sales"
+  ],
+  "roles_permissions": [
+   "Y",
+   "Custom roles on all plans",
+   "https://www.lightspeedhq.com/pos/retail/pricing/"
+  ],
+  "commission": [
+   "S",
+   "Salesperson can be attributed per line; commission calc not read",
+   "https://x-series-support.lightspeedhq.com/hc/en-us/articles/25534025069723-Making-sales"
+  ],
+  "invoice": [
+   "Y",
+   "Deposit balance applied to final invoice",
+   "https://www.lightspeedhq.com/pos/retail/jewellery-store-pos/"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "Real-time data",
+   "https://www.lightspeedhq.com/au/pos/retail/"
+  ],
+  "sales_report": [
+   "Y",
+   "Advanced reports on all plans",
+   "https://www.lightspeedhq.com/pos/retail/pricing/"
+  ],
+  "product_report": [
+   "Y",
+   "Sell-through, ageing",
+   "https://www.lightspeedhq.com/pos/retail/jewellery-store-pos/"
+  ],
+  "forecast": [
+   "Y",
+   "Reorder quantity from past sales and stockouts",
+   "https://www.lightspeedhq.com/pos/retail/jewellery-store-pos/"
+  ],
+  "ai_insight": [
+   "A",
+   "AI document import is add-on, included in Plus",
+   "https://www.lightspeedhq.com/pos/retail/pricing/"
+  ],
+  "multi_outlet": [
+   "Y",
+   "Extra location paid",
+   "https://www.lightspeedhq.com/pos/retail/pricing/"
+  ],
+  "central_product": [
+   "Y",
+   "Copy store data to new store",
+   "https://www.lightspeedhq.com/au/pos/retail/"
+  ],
+  "online_store": [
+   "Y",
+   "Built-in, basic tier on Basic",
+   "https://www.lightspeedhq.com/pos/retail/pricing/"
+  ],
+  "marketplace_sync": [
+   "Y",
+   "Amazon, eBay, Walmart, Google Shopping",
+   "https://www.lightspeedhq.com/pos/retail/jewellery-store-pos/"
+  ],
+  "social_commerce": [
+   "Y",
+   "Facebook, Instagram, TikTok",
+   "https://www.lightspeedhq.com/pos/retail/jewellery-store-pos/"
+  ],
+  "open_api": [
+   "Y",
+   "All plans",
+   "https://www.lightspeedhq.com/pos/retail/pricing/"
+  ],
+  "delivery_courier": [
+   "Y",
+   "Local delivery zones, shipping, click and collect",
+   "https://www.lightspeedhq.com/pos/retail/jewellery-store-pos/"
+  ],
+  "service_order_tracking": [
+   "Y",
+   "Work orders: repair and custom jobs",
+   "https://www.lightspeedhq.com/pos/retail/jewellery-store-pos/"
+  ],
+  "staff_assign": [
+   "Y",
+   "Assign jobs to staff",
+   "https://www.lightspeedhq.com/pos/retail/jewellery-store-pos/"
+  ],
+  "onboarding_import": [
+   "Y",
+   "Data migration",
+   "https://www.lightspeedhq.com/au/pos/retail/"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Supplier catalogue network",
+   "note": "NuORDER catalogue 5M+ products to order and import from",
+   "url": "https://www.lightspeedhq.com/pos/retail/pricing/"
+  },
+  {
+   "name": "Landed costs",
+   "note": "Freight/duty spread into item cost",
+   "url": "https://www.lightspeedhq.com/pos/retail/pricing/"
+  },
+  {
+   "name": "AI document import",
+   "note": "Reads supplier documents into stock",
+   "url": "https://www.lightspeedhq.com/pos/retail/pricing/"
+  },
+  {
+   "name": "RFID batch counting",
+   "note": "Via partners",
+   "url": "https://www.lightspeedhq.com/pos/retail/jewellery-store-pos/"
+  },
+  {
+   "name": "Workflows engine",
+   "note": "Custom rules/prompts in the sale flow",
+   "url": "https://www.lightspeedhq.com/pos/retail/pricing/"
+  },
+  {
+   "name": "Per-line salesperson",
+   "note": "Attribute each line to a different seller",
+   "url": "https://x-series-support.lightspeedhq.com/hc/en-us/articles/25534025069723-Making-sales"
+  },
+  {
+   "name": "Certificates attached to item",
+   "note": "Digital documents, appraisal per product",
+   "url": "https://www.lightspeedhq.com/pos/retail/jewellery-store-pos/"
+  },
+  {
+   "name": "Wishlist and size profile",
+   "note": "Customer sizes and wants",
+   "url": "https://www.lightspeedhq.com/pos/retail/jewellery-store-pos/"
+  },
+  {
+   "name": "Shrinkage tracking",
+   "note": "Discrepancy reporting",
+   "url": "https://www.lightspeedhq.com/au/pos/retail/"
+  },
+  {
+   "name": "AI Showroom",
+   "note": "In-store catalogue shown online",
+   "url": "https://www.lightspeedhq.com/au/pos/retail/"
+  },
+  {
+   "name": "Gift card balance migration",
+   "note": "Move balances from old system",
+   "url": "https://www.lightspeedhq.com/au/pos/retail/"
+  },
+  {
+   "name": "Wholesale / B2B catalogue",
+   "note": "Wholesale module on all plans",
+   "url": "https://www.lightspeedhq.com/pos/retail/pricing/"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Surprise fees and price rises, especially if not using its payments",
+   "url": "https://www.capterra.com/p/120491/Lightspeed-Retail/reviews/?page=2"
+  },
+  {
+   "theme": "Support slow, account managers keep changing",
+   "url": "https://www.capterra.com/p/120491/Lightspeed-Retail/reviews/?page=2"
+  },
+  {
+   "theme": "Outages, lag, lost transactions",
+   "url": "https://www.capterra.com/p/120491/Lightspeed-Retail/reviews/?page=2"
+  },
+  {
+   "theme": "Useful reports behind paid add-ons",
+   "url": "https://www.capterra.com/p/120491/Lightspeed-Retail/reviews/?page=2"
+  },
+  {
+   "theme": "Billing continues after cancellation",
+   "url": "https://www.capterra.com/p/120491/Lightspeed-Retail/reviews/?page=2"
+  },
+  {
+   "theme": "Case-to-unit reorder fails; stock quirks",
+   "url": "https://www.capterra.com/p/120491/Lightspeed-Retail/reviews/?page=2"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.lightspeedhq.com/pos/retail/pricing/",
+   "read": "2026-12-24",
+   "what": "retail pricing"
+  },
+  {
+   "url": "https://www.lightspeedhq.com/au/pos/retail/",
+   "read": "2026-12-24",
+   "what": "retail features (AU)"
+  },
+  {
+   "url": "https://x-series-support.lightspeedhq.com/hc/en-us/articles/25534025069723-Making-sales",
+   "read": "2026-12-24",
+   "what": "help: making sales"
+  },
+  {
+   "url": "https://x-series-support.lightspeedhq.com/hc/en-us/articles/25534272395163-Selling-in-offline-mode-in-Retail-POS-X-Series",
+   "read": "2026-12-24",
+   "what": "help: offline mode"
+  },
+  {
+   "url": "https://www.lightspeedhq.com/pos/retail/jewellery-store-pos/",
+   "read": "2026-12-24",
+   "what": "jewellery POS"
+  },
+  {
+   "url": "https://www.capterra.com/p/120491/Lightspeed-Retail/reviews/?page=2",
+   "read": "2026-12-24",
+   "what": "Capterra reviews"
+  }
+ ],
+ "unconfirmed": [
+  "Extra register/location prices",
+  "Play Store listing not read",
+  "Country/HQ field is general knowledge, not read on a page"
+ ]
+}

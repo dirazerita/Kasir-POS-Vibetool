@@ -1,0 +1,469 @@
+{
+ "name": "ESB (ESB POS / POSLite / Core / Order / Loop / OLIN)",
+ "slug": "esb",
+ "country": "Indonesia",
+ "segment": "F&B",
+ "platforms": [
+  "Web",
+  "Windows",
+  "Linux",
+  "iOS",
+  "Android"
+ ],
+ "price": "ESB POS: Basic Rp0/month (terms apply), Advanced from Rp499.000/month, Enterprise custom. POSLite: Rp99.000/month (1 yr), Rp116.000 (6 mo), Rp125.000 (1 mo); POSLite + Inventory Rp149.000 / Rp181.000 / Rp200.000 per month.",
+ "price_source": "https://www.esb.id/en/pricing",
+ "free_plan": "yes: Basic Rp0/month with terms (<30 reports, simple ERP, only GrabFood & GoFood)",
+ "store_rating": "App Store ESB POSLite 3.8 (40 ratings). Play Store not read.",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "sync when connection returns",
+   "https://www.esb.id/en/solusi/produk/pos"
+  ],
+  "open_price_item": [
+   "Y",
+   "open price (POSLite)",
+   "https://apps.apple.com/id/app/esb-poslite/id1554259867"
+  ],
+  "bundles": [
+   "Y",
+   "menu packages",
+   "https://apps.apple.com/id/app/esb-poslite/id1554259867"
+  ],
+  "item_note": [
+   "Y",
+   "notes",
+   "https://apps.apple.com/id/app/esb-poslite/id1554259867"
+  ],
+  "split_bill": [
+   "Y",
+   "by items",
+   "https://www.esb.id/en/solusi/produk/pos"
+  ],
+  "merge_bill": [
+   "Y",
+   "merge/link tables",
+   "https://www.esb.id/en/pricing"
+  ],
+  "discount_order": [
+   "Y",
+   "percent or nominal, before/after tax",
+   "https://apps.apple.com/id/app/esb-poslite/id1554259867"
+  ],
+  "promo_auto": [
+   "Y",
+   "free item, centrally controlled bill promos; number of promos limited by plan",
+   "https://apps.apple.com/id/app/esb-poslite/id1554259867"
+  ],
+  "voucher_coupon": [
+   "Y",
+   "voucher system",
+   "https://www.esb.id/en/pricing"
+  ],
+  "multi_price_tier": [
+   "Y",
+   "special and multi-tier pricing, sales modes",
+   "https://apps.apple.com/id/app/esb-poslite/id1554259867"
+  ],
+  "tax": [
+   "Y",
+   "PB1, tax-inclusive toggle",
+   "https://apps.apple.com/id/app/esb-poslite/id1554259867"
+  ],
+  "service_charge": [
+   "Y",
+   "service charge",
+   "https://apps.apple.com/id/app/esb-poslite/id1554259867"
+  ],
+  "refund": [
+   "Y",
+   "void items or bills after payment",
+   "https://apps.apple.com/id/app/esb-poslite/id1554259867"
+  ],
+  "void_with_approval": [
+   "Y",
+   "role-limited functions with PIN; cancellation report",
+   "https://esb.id/en/inspirasi/ini-dia-fitur-fitur-terbaik-dari-software-kasir-milik-esb"
+  ],
+  "customer_display": [
+   "Y",
+   "customer-facing display",
+   "https://www.esb.id/en/solusi/produk/pos"
+  ],
+  "cash": [
+   "Y",
+   "cash",
+   "https://www.esb.id/en/solusi/produk/poslite"
+  ],
+  "qris_dynamic": [
+   "Y",
+   "QRIS via static or dynamic QR",
+   "https://www.esb.id/en/solusi/produk/order"
+  ],
+  "card_edc": [
+   "Y",
+   "EDC, Visa, Mastercard",
+   "https://www.esb.id/en/solusi/produk/pos"
+  ],
+  "ewallet": [
+   "Y",
+   "GoPay, OVO, DANA, ShopeePay, LinkAja, Alipay, WeChat Pay",
+   "https://www.esb.id/en/pricing"
+  ],
+  "bank_transfer": [
+   "Y",
+   "virtual accounts",
+   "https://www.esb.id/en/solusi/produk/pos"
+  ],
+  "print_bluetooth": [
+   "Y",
+   "Bluetooth",
+   "https://apps.apple.com/id/app/esb-poslite/id1554259867"
+  ],
+  "print_lan": [
+   "Y",
+   "LAN",
+   "https://apps.apple.com/id/app/esb-poslite/id1554259867"
+  ],
+  "receipt_digital_wa": [
+   "Y",
+   "WhatsApp receipt",
+   "https://www.esb.id/en/pricing"
+  ],
+  "receipt_email": [
+   "Y",
+   "email receipt",
+   "https://www.esb.id/en/pricing"
+  ],
+  "kitchen_printer": [
+   "Y",
+   "kitchen order and table check",
+   "https://apps.apple.com/id/app/esb-poslite/id1554259867"
+  ],
+  "table_map": [
+   "Y",
+   "position, type, move item/table, timed warnings",
+   "https://www.esb.id/en/solusi/produk/pos"
+  ],
+  "table_qr_order": [
+   "Y",
+   "scan, order and pay at table, no app",
+   "https://www.esb.id/en/solusi/produk/order"
+  ],
+  "kds": [
+   "Y",
+   "ESB Kitchen product",
+   "https://www.esb.id/en/our-product"
+  ],
+  "queue_number": [
+   "Y",
+   "queue management product",
+   "https://www.esb.id/en/our-product"
+  ],
+  "reservation": [
+   "Y",
+   "ESB Book product",
+   "https://www.esb.id/en/our-product"
+  ],
+  "recipe_bom": [
+   "Y",
+   "multi-level BOM (Core)",
+   "https://www.esb.id/en/solusi/produk/core"
+  ],
+  "online_food_integration": [
+   "Y",
+   "GoFood, GrabFood, ShopeeFood (Basic: Grab & GoFood only)",
+   "https://www.esb.id/en/pricing"
+  ],
+  "self_order_kiosk": [
+   "Y",
+   "kiosk product",
+   "https://www.esb.id/en/our-product"
+  ],
+  "stock_tracking": [
+   "Y",
+   "menu stock limit; full inventory in Core or POSLite+Inventory",
+   "https://www.esb.id/en/pricing"
+  ],
+  "stock_opname": [
+   "Y",
+   "inventory adjustment/journal (Core)",
+   "https://www.esb.id/en/solusi/produk/core"
+  ],
+  "purchase_order": [
+   "Y",
+   "request to payment (Core)",
+   "https://www.esb.id/en/solusi/produk/core"
+  ],
+  "production": [
+   "Y",
+   "production workflow (Core)",
+   "https://www.esb.id/en/solusi/produk/core"
+  ],
+  "cogs_fifo_avg": [
+   "Y",
+   "automatic COGS (method not stated)",
+   "https://www.esb.id/en/solusi/produk/core"
+  ],
+  "crm_customer": [
+   "Y",
+   "segments new, repeat, loyal (Loop)",
+   "https://www.esb.id/en/solusi/produk/loop"
+  ],
+  "loyalty_points": [
+   "Y",
+   "loyalty product Loop",
+   "https://www.esb.id/en/solusi/produk/loop"
+  ],
+  "membership_tier": [
+   "Y",
+   "tiers and rewards",
+   "https://www.esb.id/en/solusi/produk/loop"
+  ],
+  "marketing_broadcast": [
+   "Y",
+   "Smart Campaigns, targeted promos",
+   "https://www.esb.id/en/solusi/produk/loop"
+  ],
+  "roles_permissions": [
+   "Y",
+   "access limits per role",
+   "https://www.esb.id/en/solusi/produk/pos"
+  ],
+  "pin_login": [
+   "Y",
+   "PIN per feature",
+   "https://esb.id/en/inspirasi/ini-dia-fitur-fitur-terbaik-dari-software-kasir-milik-esb"
+  ],
+  "shift_cash": [
+   "Y",
+   "end shift and end day",
+   "https://apps.apple.com/id/app/esb-poslite/id1554259867"
+  ],
+  "attendance": [
+   "Y",
+   "Basic: attendance + photo",
+   "https://www.esb.id/en/pricing"
+  ],
+  "activity_log": [
+   "Y",
+   "user activity log",
+   "https://apps.apple.com/id/app/esb-poslite/id1554259867"
+  ],
+  "expense_tracking": [
+   "Y",
+   "income and expenses (POSLite)",
+   "https://www.esb.id/en/solusi/produk/poslite"
+  ],
+  "profit_loss": [
+   "Y",
+   "daily to annual",
+   "https://esb.id/en/inspirasi/ini-dia-fitur-fitur-terbaik-dari-software-kasir-milik-esb"
+  ],
+  "balance_sheet_accounting": [
+   "Y",
+   "balance sheet, cash flow, multi-entity, auto and recurring journals (Core)",
+   "https://www.esb.id/en/solusi/produk/core"
+  ],
+  "debt_payable": [
+   "Y",
+   "payment controlling (Core)",
+   "https://www.esb.id/en/solusi/produk/core"
+  ],
+  "tax_report": [
+   "Y",
+   "CORETAX DJP reporting (Core)",
+   "https://www.esb.id/en/solusi/produk/core"
+  ],
+  "bank_reconciliation": [
+   "Y",
+   "bank reconciliation (Core)",
+   "https://www.esb.id/en/solusi/produk/core"
+  ],
+  "settlement_report": [
+   "Y",
+   "POSLite funds settle H+1",
+   "https://www.esb.id/en/solusi/produk/poslite"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "dashboard",
+   "https://www.esb.id/en/solusi/produk/poslite"
+  ],
+  "sales_report": [
+   "Y",
+   "Basic <30, Advanced 100+ reports",
+   "https://www.esb.id/en/pricing"
+  ],
+  "shift_report": [
+   "Y",
+   "shift and detail report",
+   "https://apps.apple.com/id/app/esb-poslite/id1554259867"
+  ],
+  "ai_insight": [
+   "Y",
+   "OLIN: promo advice, fraud detection; needs 3+ months of data",
+   "https://www.esb.id/en/solusi/produk/olin"
+  ],
+  "forecast": [
+   "Y",
+   "sales forecast per outlet",
+   "https://www.esb.id/en/solusi/produk/olin"
+  ],
+  "multi_outlet": [
+   "Y",
+   "multi branch",
+   "https://www.esb.id/en/pricing"
+  ],
+  "online_store": [
+   "Y",
+   "ESB Order: delivery, pickup, reservation modes",
+   "https://www.esb.id/en/solusi/produk/order"
+  ],
+  "delivery_courier": [
+   "Y",
+   "GrabExpress, GoSend, Paxel, Lalamove or own courier",
+   "https://www.esb.id/en/solusi/produk/pos"
+  ],
+  "social_commerce": [
+   "Y",
+   "order links on social media, WhatsApp, Google Reviews",
+   "https://www.esb.id/en/solusi/produk/order"
+  ],
+  "open_api": [
+   "Y",
+   "Open API",
+   "https://www.esb.id/en/solusi/produk/core"
+  ],
+  "multi_device_sync": [
+   "Y",
+   "unlimited users, several cashiers",
+   "https://www.esb.id/en/solusi/produk/pos"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "AI upselling in self-order",
+   "note": "suggests items and combos to raise spend",
+   "url": "https://www.esb.id/en/solusi/produk/order"
+  },
+  {
+   "name": "AI fraud detection",
+   "note": "flags suspicious transactions",
+   "url": "https://www.esb.id/en/solusi/produk/olin"
+  },
+  {
+   "name": "Budgeting",
+   "note": "budget and realisation by department/outlet",
+   "url": "https://www.esb.id/en/solusi/produk/core"
+  },
+  {
+   "name": "Asset depreciation",
+   "note": "automatic depreciation journals",
+   "url": "https://www.esb.id/en/solusi/produk/core"
+  },
+  {
+   "name": "Duty meal card",
+   "note": "swipe card for staff meals",
+   "url": "https://www.esb.id/en/pricing"
+  },
+  {
+   "name": "AyoMakan",
+   "note": "consumer restaurant discovery platform",
+   "url": "https://www.esb.id/en/our-product"
+  },
+  {
+   "name": "Business capital",
+   "note": "unsecured funding",
+   "url": "https://www.esb.id/en/our-product"
+  },
+  {
+   "name": "White-label loyalty site",
+   "note": "branded member website, login by WhatsApp",
+   "url": "https://www.esb.id/en/solusi/produk/loop"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "App complicated; no modifier menu support",
+   "url": "https://apps.apple.com/id/app/esb-poslite/id1554259867"
+  },
+  {
+   "theme": "Support team unhelpful, not worth paying for",
+   "url": "https://apps.apple.com/id/app/esb-poslite/id1554259867"
+  },
+  {
+   "theme": "Annual and per-transaction plans do not share one dashboard, subscription effectively lost",
+   "url": "https://apps.apple.com/id/app/esb-poslite/id1554259867"
+  },
+  {
+   "theme": "Transaction charges cannot be hidden from staff/customers",
+   "url": "https://apps.apple.com/id/app/esb-poslite/id1554259867"
+  },
+  {
+   "theme": "Confusing first setup, refund requested",
+   "url": "https://apps.apple.com/id/app/esb-poslite/id1554259867"
+  },
+  {
+   "theme": "Could not find camera permission on iPhone",
+   "url": "https://apps.apple.com/id/app/esb-poslite/id1554259867"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.esb.id/en/solusi/produk/pos",
+   "read": "2026-12-24",
+   "what": "pos"
+  },
+  {
+   "url": "https://www.esb.id/en/pricing",
+   "read": "2026-12-24",
+   "what": "price"
+  },
+  {
+   "url": "https://www.esb.id/en/solusi/produk/core",
+   "read": "2026-12-24",
+   "what": "core"
+  },
+  {
+   "url": "https://www.esb.id/en/solusi/produk/order",
+   "read": "2026-12-24",
+   "what": "order"
+  },
+  {
+   "url": "https://www.esb.id/en/solusi/produk/poslite",
+   "read": "2026-12-24",
+   "what": "lite"
+  },
+  {
+   "url": "https://www.esb.id/en/solusi/produk/olin",
+   "read": "2026-12-24",
+   "what": "olin"
+  },
+  {
+   "url": "https://www.esb.id/en/solusi/produk/loop",
+   "read": "2026-12-24",
+   "what": "loop"
+  },
+  {
+   "url": "https://www.esb.id/en/our-product",
+   "read": "2026-12-24",
+   "what": "prod"
+  },
+  {
+   "url": "https://esb.id/en/inspirasi/ini-dia-fitur-fitur-terbaik-dari-software-kasir-milik-esb",
+   "read": "2026-12-24",
+   "what": "best"
+  },
+  {
+   "url": "https://apps.apple.com/id/app/esb-poslite/id1554259867",
+   "read": "2026-12-24",
+   "what": "ios"
+  }
+ ],
+ "unconfirmed": [
+  "Pricing table check marks did not survive extraction, so plan-by-plan limits are only partly known",
+  "Modifier support unclear: a POSLite reviewer says it is missing",
+  "POS page says 24/7 careline but lists 08:30-18:00 support hours"
+ ]
+}

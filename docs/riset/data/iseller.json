@@ -1,0 +1,547 @@
+{
+ "name": "iSeller",
+ "country": "Indonesia",
+ "segment": "semua: retail, F&B, quick service, omnichannel",
+ "platforms": [
+  "Android",
+  "iPad/iOS",
+  "Web"
+ ],
+ "price": "Plan amounts did not render. Stated: all plans have the same features, sized by business; 10% off yearly; add-ons Rp3,6 mil./year per 15in point-of-order, Rp1,2 mil./year per extra kitchen/printer/customer display. Third party: Rp300.000-1.110.000/month",
+ "price_source": "https://www.isellercommerce.com/pricing",
+ "free_plan": "no; 14-day trial",
+ "store_rating": "iSeller Admin Play Store 4.4 (90 reviews, 10K+ downloads); F&B iPad app 4.4 (7 ratings)",
+ "slug": "iseller",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "SmartSync: search, carts and orders work without internet and sync across registers",
+   "https://isellercommerce.com/pos"
+  ],
+  "barcode_scan": [
+   "Y",
+   "Bluetooth HID and SPP scanners",
+   "https://www.isellercommerce.com/pos/retail"
+  ],
+  "variants": [
+   "Y",
+   "Unlimited; matrix editor",
+   "https://isellercommerce.com/Features"
+  ],
+  "modifiers": [
+   "Y",
+   "Min/max choice and multi-select",
+   "https://www.isellercommerce.com/pos/fnb"
+  ],
+  "bundles": [
+   "Y",
+   "Composite products and combo sets",
+   "https://isellercommerce.com/Features"
+  ],
+  "item_note": [
+   "Y",
+   "Note on sale",
+   "https://isellercommerce.com/pos"
+  ],
+  "hold_order": [
+   "Y",
+   "Draft cart retrievable from any register",
+   "https://isellercommerce.com/pos"
+  ],
+  "split_bill": [
+   "Y",
+   "Split and merge bills",
+   "https://www.isellercommerce.com/pos/fnb"
+  ],
+  "merge_bill": [
+   "Y",
+   "Merge bills and tables, move items",
+   "https://www.isellercommerce.com/pos/fnb"
+  ],
+  "split_payment": [
+   "Y",
+   "Multiple methods incl. several cards",
+   "https://isellercommerce.com/pos"
+  ],
+  "discount_item": [
+   "Y",
+   "Preset, percent or amount per line",
+   "https://isellercommerce.com/pos"
+  ],
+  "discount_order": [
+   "Y",
+   "Item and order level",
+   "https://apps.apple.com/id/app/iseller-pos-f-b/id1561376309"
+  ],
+  "promo_auto": [
+   "Y",
+   "Combinable: BOGO, buy A get B, purchase-with-purchase",
+   "https://www.isellercommerce.com/pos/retail"
+  ],
+  "voucher_coupon": [
+   "Y",
+   "Coupon codes amount/percent/free shipping",
+   "https://isellercommerce.com/Features"
+  ],
+  "multi_price_tier": [
+   "Y",
+   "Pricebook by order type such as GoFood, GrabFood",
+   "https://apps.apple.com/id/app/iseller-pos-f-b/id1561376309"
+  ],
+  "tax": [
+   "Y",
+   "Multiple taxes per outlet",
+   "https://isellercommerce.com/Features"
+  ],
+  "service_charge": [
+   "Y",
+   "Custom charges",
+   "https://isellercommerce.com/Features"
+  ],
+  "rounding": [
+   "Y",
+   "Cash rounding",
+   "https://isellercommerce.com/pos"
+  ],
+  "refund": [
+   "Y",
+   "Full/partial, across registers",
+   "https://isellercommerce.com/pos"
+  ],
+  "customer_display": [
+   "Y",
+   "Media slideshow, promo, signature capture",
+   "https://www.isellercommerce.com/pos/retail"
+  ],
+  "deposit_dp": [
+   "Y",
+   "Lay-by and partial payment",
+   "https://isellercommerce.com/pos"
+  ],
+  "tempo_credit_sale": [
+   "Y",
+   "On-account with credit limit and balance",
+   "https://isellercommerce.com/Features"
+  ],
+  "quotation": [
+   "Y",
+   "Estimates in digital invoicing",
+   "https://www.isellercommerce.com/digital-invoicing"
+  ],
+  "delivery_order": [
+   "Y",
+   "Delivery instruction PDF; online order delivery",
+   "https://www.isellercommerce.com/digital-invoicing"
+  ],
+  "cash": [
+   "Y",
+   "Quick cash suggestions",
+   "https://isellercommerce.com/pos"
+  ],
+  "qris_static": [
+   "Y",
+   "QRIS payments; page does not specify static/dynamic",
+   "https://apps.apple.com/id/app/iseller-pos-f-b/id1561376309"
+  ],
+  "card_edc": [
+   "Y",
+   "EMV reader and external terminal; processing from 2.2%",
+   "https://isellercommerce.com/pos"
+  ],
+  "ewallet": [
+   "Y",
+   "GoPay, OVO, ShopeePay, DANA, LinkAja, Yukk, Atome",
+   "https://isellercommerce.com/pos"
+  ],
+  "bank_transfer": [
+   "Y",
+   "Transfer and virtual accounts, Alfamart",
+   "https://isellercommerce.com/pos"
+  ],
+  "gift_card": [
+   "Y",
+   "Brandable, usable online and in store",
+   "https://isellercommerce.com/pos"
+  ],
+  "store_credit": [
+   "Y",
+   "Given instead of cash refund",
+   "https://isellercommerce.com/pos"
+  ],
+  "print_bluetooth": [
+   "Y",
+   "Epson, Star, Zonerich",
+   "https://isellercommerce.com/pos"
+  ],
+  "print_lan": [
+   "Y",
+   "Wi-Fi/Ethernet printers",
+   "https://isellercommerce.com/pos"
+  ],
+  "receipt_email": [
+   "Y",
+   "Email receipt without mail server",
+   "https://isellercommerce.com/pos"
+  ],
+  "receipt_custom": [
+   "Y",
+   "Template per store and outlet",
+   "https://isellercommerce.com/pos"
+  ],
+  "kitchen_printer": [
+   "Y",
+   "Route by category to kitchen, bar etc.",
+   "https://www.isellercommerce.com/pos/fnb"
+  ],
+  "cash_drawer": [
+   "Y",
+   "Via all-in-one unit",
+   "https://isellercommerce.com/pos"
+  ],
+  "label_barcode_print": [
+   "Y",
+   "Label printer for orders; barcode label not stated",
+   "https://www.isellercommerce.com/digital-kiosk"
+  ],
+  "table_map": [
+   "Y",
+   "Drag-and-drop floors and zones, colour status",
+   "https://www.isellercommerce.com/pos/fnb"
+  ],
+  "table_qr_order": [
+   "Y",
+   "Online dine-in ordering linked to KDS",
+   "https://apps.apple.com/id/app/iseller-pos-f-b/id1561376309"
+  ],
+  "kds": [
+   "Y",
+   "Time threshold turns ticket red",
+   "https://www.isellercommerce.com/pos/fnb"
+  ],
+  "waiter_app": [
+   "Y",
+   "Point of Order devices, serverless pairing",
+   "https://www.isellercommerce.com/pos/fnb"
+  ],
+  "queue_number": [
+   "Y",
+   "Queue number per kiosk order",
+   "https://www.isellercommerce.com/digital-kiosk"
+  ],
+  "reservation": [
+   "Y",
+   "Reservations in table view",
+   "https://apps.apple.com/id/app/iseller-pos-f-b/id1561376309"
+  ],
+  "course_menu": [
+   "Y",
+   "Fire now or later per item",
+   "https://www.isellercommerce.com/pos/fnb"
+  ],
+  "recipe_bom": [
+   "Y",
+   "Ingredients",
+   "https://apps.apple.com/id/app/iseller-pos-f-b/id1561376309"
+  ],
+  "online_food_integration": [
+   "Y",
+   "GoFood and GrabFood incl. menu management",
+   "https://www.isellercommerce.com/food-delivery"
+  ],
+  "self_order_kiosk": [
+   "Y",
+   "Branded kiosk with payment",
+   "https://www.isellercommerce.com/digital-kiosk"
+  ],
+  "stock_tracking": [
+   "Y",
+   "Unified across channels",
+   "https://isellercommerce.com/Features"
+  ],
+  "low_stock_alert": [
+   "Y",
+   "Threshold per product",
+   "https://isellercommerce.com/Features"
+  ],
+  "stock_transfer": [
+   "Y",
+   "Between outlets, incoming shown in POS",
+   "https://isellercommerce.com/Features"
+  ],
+  "multi_warehouse": [
+   "Y",
+   "Channel can sell from one or all warehouses",
+   "https://www.isellercommerce.com/marketplaces"
+  ],
+  "import_export_excel": [
+   "Y",
+   "CSV for products and customers",
+   "https://isellercommerce.com/Features"
+  ],
+  "crm_customer": [
+   "Y",
+   "Profiles and history",
+   "https://isellercommerce.com/Features"
+  ],
+  "loyalty_points": [
+   "Y",
+   "Leveling and multiplication earning; redeem as payment",
+   "https://isellercommerce.com/Features"
+  ],
+  "membership_tier": [
+   "Y",
+   "Loyalty 'leveling' method; tier detail not given",
+   "https://isellercommerce.com/Features"
+  ],
+  "customer_debt": [
+   "Y",
+   "Account balance, credit limit",
+   "https://isellercommerce.com/Features"
+  ],
+  "roles_permissions": [
+   "Y",
+   "Full admin, limited admin, POS staff",
+   "https://isellercommerce.com/pos"
+  ],
+  "pin_login": [
+   "Y",
+   "4-digit PIN per user",
+   "https://apps.apple.com/id/app/iseller-pos-f-b/id1561376309"
+  ],
+  "shift_cash": [
+   "Y",
+   "Expected cash, cash adjustments",
+   "https://isellercommerce.com/pos"
+  ],
+  "attendance": [
+   "Y",
+   "Automatic clock in/out",
+   "https://isellercommerce.com/Features"
+  ],
+  "activity_log": [
+   "Y",
+   "Shift activity log and IP address logging",
+   "https://isellercommerce.com/pos"
+  ],
+  "invoice": [
+   "Y",
+   "Reminders, recurring billing, partial payments",
+   "https://www.isellercommerce.com/digital-invoicing"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "Dashboard and admin app",
+   "https://isellercommerce.com/Features"
+  ],
+  "sales_report": [
+   "Y",
+   "Custom dimensions and metrics",
+   "https://isellercommerce.com/Features"
+  ],
+  "product_report": [
+   "Y",
+   "Top products, sell-through",
+   "https://isellercommerce.com/Features"
+  ],
+  "export_report": [
+   "Y",
+   "Spreadsheet export",
+   "https://isellercommerce.com/Features"
+  ],
+  "profit_loss": [
+   "Y",
+   "Profit/loss analytics tools",
+   "https://www.isellercommerce.com/marketplaces"
+  ],
+  "ai_insight": [
+   "Y",
+   "Chat assistant that answers from business data and builds charts",
+   "https://www.isellercommerce.com/ai"
+  ],
+  "multi_outlet": [
+   "Y",
+   "Multi store/outlet/register",
+   "https://isellercommerce.com/Features"
+  ],
+  "central_product": [
+   "Y",
+   "Central catalogue across channels",
+   "https://isellercommerce.com/Features"
+  ],
+  "online_store": [
+   "Y",
+   "SEO, unlimited variants; included in plans",
+   "https://isellercommerce.com/Features"
+  ],
+  "marketplace_sync": [
+   "Y",
+   "Shopee, Lazada, Tokopedia, Blibli, TikTok Shop; unified chat",
+   "https://www.isellercommerce.com/marketplaces"
+  ],
+  "open_api": [
+   "Y",
+   "ERP, warehouse integration",
+   "https://www.isellercommerce.com/open-api"
+  ],
+  "delivery_courier": [
+   "Y",
+   "JNE, J&T, SiCepat pickup and labels",
+   "https://www.isellercommerce.com/marketplaces"
+  ],
+  "social_commerce": [
+   "Y",
+   "Selling through social media channel",
+   "https://isellercommerce.com/Features"
+  ],
+  "multi_device_sync": [
+   "Y",
+   "Across registers",
+   "https://isellercommerce.com/pos"
+  ],
+  "multi_language": [
+   "Y",
+   "Multiple languages and time zones",
+   "https://isellercommerce.com/Features"
+  ],
+  "local_network_sync": [
+   "Y",
+   "POS and order points sync locally without PC server or internet",
+   "https://www.isellercommerce.com/pos/fnb"
+  ],
+  "onboarding_import": [
+   "Y",
+   "Get-started checklist and CSV import",
+   "https://isellercommerce.com/Features"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Remote wipe of a lost register",
+   "note": "Deactivating a register wipes local data",
+   "url": "https://isellercommerce.com/pos"
+  },
+  {
+   "name": "Auto lock after inactivity",
+   "note": "Security",
+   "url": "https://isellercommerce.com/pos"
+  },
+  {
+   "name": "Signature capture on customer display",
+   "note": "Sent to POS",
+   "url": "https://isellercommerce.com/pos"
+  },
+  {
+   "name": "Unified marketplace chat",
+   "note": "Reply to chats from many marketplaces",
+   "url": "https://www.isellercommerce.com/marketplaces"
+  },
+  {
+   "name": "Food court edition",
+   "note": "Dedicated solution",
+   "url": "https://isellercommerce.com/pos"
+  },
+  {
+   "name": "Digital signature and mPOS card reader",
+   "note": "Card acceptance without merchant account",
+   "url": "https://isellercommerce.com/pos"
+  },
+  {
+   "name": "Kitchen delivery threshold colour",
+   "note": "Red when late",
+   "url": "https://www.isellercommerce.com/pos/fnb"
+  },
+  {
+   "name": "Working capital",
+   "note": "Loans",
+   "url": "https://isellercommerce.com/Features"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "App did not run on a Pocophone and support did not help (2018)",
+   "url": "https://play.google.com/store/apps/details?id=iSeller.Android.v2"
+  },
+  {
+   "theme": "Third-party article: relatively expensive, long initial implementation, limited customisation",
+   "url": "https://www.hashmicro.com/id/blog/5-pos-retail-terbaik-di-indonesia-blog"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://isellercommerce.com/Features",
+   "read": "2026-12-24",
+   "what": "features"
+  },
+  {
+   "url": "https://isellercommerce.com/pos",
+   "read": "2026-12-24",
+   "what": "POS"
+  },
+  {
+   "url": "https://www.isellercommerce.com/pos/fnb",
+   "read": "2026-12-24",
+   "what": "F&B"
+  },
+  {
+   "url": "https://www.isellercommerce.com/pos/retail",
+   "read": "2026-12-24",
+   "what": "retail"
+  },
+  {
+   "url": "https://www.isellercommerce.com/ai",
+   "read": "2026-12-24",
+   "what": "AI"
+  },
+  {
+   "url": "https://www.isellercommerce.com/pricing",
+   "read": "2026-12-24",
+   "what": "pricing (amounts did not render)"
+  },
+  {
+   "url": "https://apps.apple.com/id/app/iseller-pos-f-b/id1561376309",
+   "read": "2026-12-24",
+   "what": "F&B iPad listing"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=iSeller.Android.v2",
+   "read": "2026-12-24",
+   "what": "iSeller Admin Play listing"
+  },
+  {
+   "url": "https://www.isellercommerce.com/digital-kiosk",
+   "read": "2026-12-24",
+   "what": "kiosk"
+  },
+  {
+   "url": "https://www.isellercommerce.com/food-delivery",
+   "read": "2026-12-24",
+   "what": "food delivery"
+  },
+  {
+   "url": "https://www.isellercommerce.com/marketplaces",
+   "read": "2026-12-24",
+   "what": "marketplaces"
+  },
+  {
+   "url": "https://www.isellercommerce.com/digital-invoicing",
+   "read": "2026-12-24",
+   "what": "invoicing"
+  },
+  {
+   "url": "https://www.isellercommerce.com/open-api",
+   "read": "2026-12-24",
+   "what": "open API"
+  },
+  {
+   "url": "https://www.g2.com/products/iseller/reviews",
+   "read": "2026-12-24",
+   "what": "G2: 4.0 from 1 review, no text"
+  }
+ ],
+ "unconfirmed": [
+  "Exact plan prices (template placeholders on page)",
+  "POS app Play Store listing not read",
+  "Stock opname, supplier and purchase order not stated on pages read",
+  "Very few public reviews"
+ ]
+}

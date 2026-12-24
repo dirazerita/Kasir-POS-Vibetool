@@ -1,0 +1,394 @@
+{
+ "name": "Moka POS",
+ "country": "Indonesia",
+ "segment": "F&B, retail, jasa (barbershop/salon)",
+ "platforms": [
+  "Android",
+  "iOS",
+  "Web back office"
+ ],
+ "price": "Basic Rp299.000, Pro Rp499.000, Enterprise Rp799.000 - per outlet per month; extra employee slot Rp10.000; Moka Order 1.5% per transaction; e-wallet MDR 0.7-1.5%",
+ "price_source": "https://mokapos.com/en/pricing",
+ "free_plan": "no permanent free plan seen; free trial (14 days per third-party article)",
+ "store_rating": "Play Store 4.7 header / 4.0 in ratings section, 12.6K reviews, 1M+ downloads; App Store ID 4.7 (1.6k)",
+ "slug": "moka-pos",
+ "features": {
+  "offline_mode": [
+   "S",
+   "Third party (a competitor's blog) says sales continue offline and sync later; e-wallet, GoFood and live reports need internet. Moka's own App Store text only mentions offline sync of table management across devices",
+   "https://www.hashmicro.com/id/blog/review-aplikasi-moka-pos/"
+  ],
+  "barcode_scan": [
+   "Y",
+   "Connects to barcode scanners",
+   "https://play.google.com/store/apps/details?id=com.mokapos.android"
+  ],
+  "variants": [
+   "Y",
+   "Products customisable with variants",
+   "https://play.google.com/store/apps/details?id=com.mokapos.android"
+  ],
+  "modifiers": [
+   "Y",
+   "Modifiers; stock can be linked to modifiers (premium ingredients feature)",
+   "https://play.google.com/store/apps/details?id=com.mokapos.android"
+  ],
+  "bundles": [
+   "Y",
+   "Bundle packages at special price; stock syncs automatically",
+   "https://www.mokapos.com/en/sell-offline/point-of-sale"
+  ],
+  "item_note": [
+   "Y",
+   "Customer can add special notes in Moka Order QR ordering",
+   "https://www.mokapos.com/jualan-offline/moka-order"
+  ],
+  "hold_order": [
+   "Y",
+   "Save bill / open tabs that can be reopened",
+   "https://www.mokapos.com/en/sell-offline/point-of-sale"
+  ],
+  "split_bill": [
+   "Y",
+   "Split bill",
+   "https://www.mokapos.com/en/sell-offline/point-of-sale"
+  ],
+  "discount_order": [
+   "Y",
+   "Percentage or fixed rupiah custom discounts applied by cashier",
+   "https://apps.apple.com/id/app/moka-pos/id955811575"
+  ],
+  "promo_auto": [
+   "Y",
+   "Promotions with active period and rewards",
+   "https://www.mokapos.com/en/sell-offline/point-of-sale"
+  ],
+  "voucher_coupon": [
+   "A",
+   "Promo vouchers sent through CRM Pro (premium service)",
+   "https://www.mokapos.com/en/sell-offline/point-of-sale"
+  ],
+  "tax": [
+   "Y",
+   "Tax and gratuity configuration",
+   "https://www.mokapos.com/en/sell-offline/point-of-sale"
+  ],
+  "tips": [
+   "Y",
+   "Gratuity configuration (may be service charge; page wording is 'gratuity')",
+   "https://www.mokapos.com/en/sell-offline/point-of-sale"
+  ],
+  "refund": [
+   "Y",
+   "Refund for input errors",
+   "https://play.google.com/store/apps/details?id=com.mokapos.android"
+  ],
+  "cash": [
+   "Y",
+   "Records cash, card, e-wallet and other payment types",
+   "https://play.google.com/store/apps/details?id=com.mokapos.android"
+  ],
+  "qris_static": [
+   "Y",
+   "QRIS/e-wallet acceptance with printable QR codes; page does not say whether amount is dynamic",
+   "https://apps.apple.com/id/app/moka-pos/id955811575"
+  ],
+  "card_edc": [
+   "Y",
+   "GoBiz PLUS EDC (sold separately); ECR Link pushes the amount to the terminal",
+   "https://play.google.com/store/apps/details?id=com.mokapos.android"
+  ],
+  "ewallet": [
+   "Y",
+   "OVO, GoPay, LinkAja, DANA plus paylater Kredivo and Akulaku; MDR 0.7-1.5%",
+   "https://www.mokapos.com/en/sell-offline/payment"
+  ],
+  "receipt_email": [
+   "Y",
+   "Unlimited email receipts; SMS receipts also offered",
+   "https://mokapos.com/en/pricing"
+  ],
+  "kitchen_printer": [
+   "Y",
+   "Kitchen ticket printers",
+   "https://play.google.com/store/apps/details?id=com.mokapos.android"
+  ],
+  "cash_drawer": [
+   "Y",
+   "Cash drawer connection",
+   "https://play.google.com/store/apps/details?id=com.mokapos.android"
+  ],
+  "table_map": [
+   "A",
+   "Floor plan / room maps, labelled premium service",
+   "https://www.mokapos.com/en/sell-offline/point-of-sale"
+  ],
+  "table_qr_order": [
+   "Y",
+   "Moka Order: scan QR at table, order and pay; 1.5% payment fee per transaction",
+   "https://www.mokapos.com/jualan-offline/moka-order"
+  ],
+  "recipe_bom": [
+   "A",
+   "Recipes with raw and semi-finished ingredients (premium)",
+   "https://www.mokapos.com/en/sell-offline/inventory-management"
+  ],
+  "online_food_integration": [
+   "Y",
+   "GoFood and GrabFood orders received in POS, single menu management",
+   "https://play.google.com/store/apps/details?id=com.mokapos.android"
+  ],
+  "stock_tracking": [
+   "Y",
+   "Real-time stock",
+   "https://play.google.com/store/apps/details?id=com.mokapos.android"
+  ],
+  "low_stock_alert": [
+   "Y",
+   "Notified when items or ingredients need restocking",
+   "https://www.mokapos.com/en/sell-offline/inventory-management"
+  ],
+  "stock_opname": [
+   "N",
+   "'Adjustment' (stock opname) is marked Coming Soon on the page",
+   "https://www.mokapos.com/en/sell-offline/inventory-management"
+  ],
+  "purchase_order": [
+   "Y",
+   "PO tracking; Enterprise adds approval, partial fulfilment and completion states",
+   "https://www.mokapos.com/en/sell-offline/inventory-management"
+  ],
+  "supplier": [
+   "Y",
+   "Supplier database",
+   "https://www.mokapos.com/en/sell-offline/point-of-sale"
+  ],
+  "stock_transfer": [
+   "Y",
+   "Transfer between outlets; Enterprise gives more detail/control",
+   "https://www.mokapos.com/en/sell-offline/inventory-management"
+  ],
+  "production": [
+   "A",
+   "Semi-finished ingredients produced from raw ingredients (premium)",
+   "https://www.mokapos.com/en/sell-offline/inventory-management"
+  ],
+  "crm_customer": [
+   "Y",
+   "Up to 10,000 customers (Basic), 50,000 (Pro), unlimited (Enterprise)",
+   "https://mokapos.com/en/pricing"
+  ],
+  "loyalty_points": [
+   "Y",
+   "Loyalty programme without physical card",
+   "https://www.mokapos.com/en/sell-offline/point-of-sale"
+  ],
+  "marketing_broadcast": [
+   "A",
+   "CRM Pro sends promos by SMS/email",
+   "https://www.mokapos.com/en/sell-offline/point-of-sale"
+  ],
+  "feedback": [
+   "Y",
+   "Collects customer feedback",
+   "https://www.mokapos.com/en/sell-offline/point-of-sale"
+  ],
+  "roles_permissions": [
+   "Y",
+   "Role and access control; 5/10/20 employee accounts per outlet by plan, extra slot Rp10,000",
+   "https://play.google.com/store/apps/details?id=com.mokapos.android"
+  ],
+  "pin_login": [
+   "Y",
+   "Authorisation PIN protects sensitive functions",
+   "https://www.mokapos.com/en/sell-offline/employee-management"
+  ],
+  "shift_cash": [
+   "Y",
+   "Shift feature: each transaction tied to the employee on shift; cash-count detail not stated",
+   "https://www.mokapos.com/en/sell-offline/point-of-sale"
+  ],
+  "schedule": [
+   "Y",
+   "Shift scheduling",
+   "https://play.google.com/store/apps/details?id=com.mokapos.android"
+  ],
+  "invoice": [
+   "Y",
+   "Send and track invoices from mobile",
+   "https://play.google.com/store/apps/details?id=com.mokapos.android"
+  ],
+  "settlement_report": [
+   "Y",
+   "Consolidated T+1 settlement of digital payments",
+   "https://play.google.com/store/apps/details?id=com.mokapos.android"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "Dashboard and real-time reports",
+   "https://www.mokapos.com/en/sell-offline/point-of-sale"
+  ],
+  "sales_report": [
+   "Y",
+   "Daily sales, transaction reports",
+   "https://www.mokapos.com/en/sell-offline/point-of-sale"
+  ],
+  "shift_report": [
+   "Y",
+   "Detailed shift reports across outlets",
+   "https://www.mokapos.com/en/sell-offline/employee-management"
+  ],
+  "multi_outlet": [
+   "Y",
+   "Multi-outlet reports in one dashboard; priced per outlet",
+   "https://www.mokapos.com/en/sell-offline/point-of-sale"
+  ],
+  "online_store": [
+   "Y",
+   "Create a store website; GoStore orders, self pick-up",
+   "https://play.google.com/store/apps/details?id=com.mokapos.android"
+  ],
+  "product_catalog_link": [
+   "Y",
+   "GoPay Bio: link-in-bio page with catalogue and ordering",
+   "https://mokapos.com/en"
+  ],
+  "delivery_order": [
+   "Y",
+   "Moka Order supports dine-in, pick-up, delivery",
+   "https://mokapos.com/en"
+  ],
+  "multi_device_sync": [
+   "Y",
+   "Offline sync of tables across devices",
+   "https://apps.apple.com/id/app/moka-pos/id955811575"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "ECR Link to EDC",
+   "note": "Amount is pushed to the EDC automatically, no re-typing",
+   "url": "https://play.google.com/store/apps/details?id=com.mokapos.android"
+  },
+  {
+   "name": "Business loans (Moka Capital)",
+   "note": "Loan access via OJK-supervised partners",
+   "url": "https://play.google.com/store/apps/details?id=com.mokapos.android"
+  },
+  {
+   "name": "Cancelled-order history",
+   "note": "Cancellation log with reasons to detect fraud",
+   "url": "https://www.mokapos.com/en/sell-offline/table-management"
+  },
+  {
+   "name": "Dining duration tracking",
+   "note": "Shows how long each table has been seated",
+   "url": "https://www.mokapos.com/en/sell-offline/table-management"
+  },
+  {
+   "name": "Waiting list",
+   "note": "Waiting-list handling in table management",
+   "url": "https://www.mokapos.com/en/sell-offline/table-management"
+  },
+  {
+   "name": "Modifier stock",
+   "note": "Modifiers consume ingredient stock",
+   "url": "https://www.mokapos.com/en/sell-offline/inventory-management"
+  },
+  {
+   "name": "Paylater acceptance",
+   "note": "Kredivo, Akulaku at checkout",
+   "url": "https://www.mokapos.com/en/sell-offline/payment"
+  },
+  {
+   "name": "Third-party integrations",
+   "note": "Hubster food-order aggregation",
+   "url": "https://apps.apple.com/id/app/moka-pos/id955811575"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Customers with foreign phone numbers cannot be added; app forces +62 and has become more complicated",
+   "url": "https://play.google.com/store/apps/details?id=com.mokapos.android"
+  },
+  {
+   "theme": "Annual subscription paid but account not activated; refund approved then cancelled",
+   "url": "https://play.google.com/store/apps/details?id=com.mokapos.android"
+  },
+  {
+   "theme": "Promo types too limited (no custom packages), plan upgrades expensive, third-party apps add cost",
+   "url": "https://play.google.com/store/apps/details?id=com.mokapos.android"
+  },
+  {
+   "theme": "Third-party article quoting Play reviews: gets worse with each update, cannot log in after update",
+   "url": "https://www.hashmicro.com/id/blog/review-aplikasi-moka-pos/"
+  },
+  {
+   "theme": "Third-party article quoting Play reviews: cashier and web dashboard out of sync, GoFood orders arrive hours late, no phone support",
+   "url": "https://www.hashmicro.com/id/blog/review-aplikasi-moka-pos/"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://mokapos.com/en",
+   "read": "2026-12-24",
+   "what": "home"
+  },
+  {
+   "url": "https://mokapos.com/en/pricing",
+   "read": "2026-12-24",
+   "what": "pricing"
+  },
+  {
+   "url": "https://www.mokapos.com/en/sell-offline/point-of-sale",
+   "read": "2026-12-24",
+   "what": "POS features"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=com.mokapos.android",
+   "read": "2026-12-24",
+   "what": "Play Store listing + reviews"
+  },
+  {
+   "url": "https://apps.apple.com/id/app/moka-pos/id955811575",
+   "read": "2026-12-24",
+   "what": "App Store listing"
+  },
+  {
+   "url": "https://www.mokapos.com/en/sell-offline/inventory-management",
+   "read": "2026-12-24",
+   "what": "inventory"
+  },
+  {
+   "url": "https://www.mokapos.com/en/sell-offline/employee-management",
+   "read": "2026-12-24",
+   "what": "employees"
+  },
+  {
+   "url": "https://www.mokapos.com/jualan-offline/moka-order",
+   "read": "2026-12-24",
+   "what": "Moka Order"
+  },
+  {
+   "url": "https://www.mokapos.com/en/sell-offline/payment",
+   "read": "2026-12-24",
+   "what": "payments"
+  },
+  {
+   "url": "https://www.mokapos.com/en/sell-offline/table-management",
+   "read": "2026-12-24",
+   "what": "table management"
+  },
+  {
+   "url": "https://www.hashmicro.com/id/blog/review-aplikasi-moka-pos/",
+   "read": "2026-12-24",
+   "what": "3rd-party review by competitor HashMicro"
+  }
+ ],
+ "unconfirmed": [
+  "Pricing table check marks were not readable, so which plan holds table management, ingredients, CRM, loyalty is unconfirmed",
+  "help.mokapos.com could not be fetched",
+  "Print connection types, service charge, rounding, multi price tier not stated on pages read",
+  "Third-party page says no P&L/balance sheet, no payroll, no e-Faktur"
+ ]
+}

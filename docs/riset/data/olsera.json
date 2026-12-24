@@ -1,0 +1,456 @@
+{
+ "name": "Olsera",
+ "country": "Indonesia",
+ "segment": "semua: F&B, retail, jasa",
+ "platforms": [
+  "Android",
+  "iOS",
+  "Windows",
+  "Web"
+ ],
+ "price": "Basic Rp1.288.000, Premium Rp1.988.000, Pro Rp2.688.000 per year excl. VAT (list price Rp1.888.000 / 2.888.000 / 3.888.000)",
+ "price_source": "https://olsera.com/id/pricing",
+ "free_plan": "no; 14-day trial",
+ "store_rating": "Olsera Office App Store ID 3.9 (172 ratings). Play Store listing not read",
+ "slug": "olsera",
+ "features": {
+  "barcode_scan": [
+   "Y",
+   "Scanner used in stock opname",
+   "https://apps.apple.com/id/app/olsera-office/id1478712450"
+  ],
+  "camera_scan": [
+   "Y",
+   "Camera barcode scan in stock opname (owner app)",
+   "https://apps.apple.com/id/app/olsera-office/id1478712450"
+  ],
+  "variants": [
+   "Y",
+   "Unlimited variants",
+   "https://olsera.com/en/pos/toko-elektronik"
+  ],
+  "modifiers": [
+   "Y",
+   "Add-ons",
+   "https://apps.apple.com/id/app/olsera-office/id1478712450"
+  ],
+  "bundles": [
+   "Y",
+   "Package sales",
+   "https://apps.apple.com/id/app/olsera-office/id1478712450"
+  ],
+  "item_note": [
+   "Y",
+   "Custom note / order type",
+   "https://olsera.com/id/pricing"
+  ],
+  "split_bill": [
+   "Y",
+   "Row in plan table, plan mapping not readable",
+   "https://olsera.com/id/pricing"
+  ],
+  "merge_bill": [
+   "Y",
+   "Join bill row in plan table",
+   "https://olsera.com/id/pricing"
+  ],
+  "discount_item": [
+   "Y",
+   "Promotions by product, customer, coupon",
+   "https://olsera.com/id/pricing"
+  ],
+  "voucher_coupon": [
+   "Y",
+   "Discount coupon; voucher page in app",
+   "https://olsera.com/id/pricing"
+  ],
+  "multi_price_tier": [
+   "Y",
+   "Price by customer category; ojol price management",
+   "https://olsera.com/en/pos/toko-elektronik"
+  ],
+  "wholesale_qty_price": [
+   "Y",
+   "Price changes by quantity",
+   "https://olsera.com/en/pos/toko-elektronik"
+  ],
+  "cash": [
+   "Y",
+   "Cash and non-cash recording",
+   "https://olsera.com/id/pricing"
+  ],
+  "qris_static": [
+   "Y",
+   "One QR for all payments; page does not say static or dynamic",
+   "https://olsera.com/en/pos/toko-elektronik"
+  ],
+  "card_edc": [
+   "Y",
+   "BCA EDC ECR integration",
+   "https://olsera.com/en/olsera-pro"
+  ],
+  "ewallet": [
+   "Y",
+   "OVO, DANA, GoPay, LinkAja, ShopeePay, QRIS",
+   "https://olsera.com/id/pricing"
+  ],
+  "receipt_digital_wa": [
+   "Y",
+   "WhatsApp and email receipt, all plans",
+   "https://olsera.com/id/pricing"
+  ],
+  "receipt_email": [
+   "Y",
+   "All plans",
+   "https://olsera.com/id/pricing"
+  ],
+  "kitchen_printer": [
+   "A",
+   "Order check, waiter and kitchen print from Premium; Basic prints payment only",
+   "https://olsera.com/id/pricing"
+  ],
+  "label_barcode_print": [
+   "Y",
+   "Sticker label printing row",
+   "https://olsera.com/id/pricing"
+  ],
+  "table_map": [
+   "Y",
+   "Table management row",
+   "https://olsera.com/id/pricing"
+  ],
+  "table_qr_order": [
+   "Y",
+   "Scan QR at table, order and pay",
+   "https://olsera.com/id/pos/fnb"
+  ],
+  "waiter_app": [
+   "Y",
+   "Waiter app row",
+   "https://olsera.com/id/pricing"
+  ],
+  "queue_number": [
+   "Y",
+   "Queue number on POS",
+   "https://olsera.com/id/tutorial"
+  ],
+  "reservation": [
+   "Y",
+   "Table reservation",
+   "https://olsera.com/id/pos/fnb"
+  ],
+  "recipe_bom": [
+   "Y",
+   "Recipe management",
+   "https://olsera.com/id/pricing"
+  ],
+  "online_food_integration": [
+   "Y",
+   "GrabFood on all plans; own AntarinMakan; GoFood not named",
+   "https://olsera.com/id/pricing"
+  ],
+  "self_order_kiosk": [
+   "A",
+   "Self order in Pro; kiosk mode page",
+   "https://olsera.com/id/pricing"
+  ],
+  "stock_tracking": [
+   "Y",
+   "All plans",
+   "https://olsera.com/id/pricing"
+  ],
+  "low_stock_alert": [
+   "Y",
+   "By setting",
+   "https://apps.apple.com/id/app/olsera-office/id1478712450"
+  ],
+  "stock_opname": [
+   "Y",
+   "Included in accuracy calculation",
+   "https://olsera.com/en/pos/toko-elektronik"
+  ],
+  "purchase_order": [
+   "Y",
+   "Purchases and suppliers row",
+   "https://olsera.com/id/pricing"
+  ],
+  "supplier": [
+   "Y",
+   "Supplier per product for reorder",
+   "https://olsera.com/en/pos/toko-elektronik"
+  ],
+  "stock_transfer": [
+   "Y",
+   "Between stores",
+   "https://olsera.com/id/pricing"
+  ],
+  "serial_imei": [
+   "Y",
+   "Serial and IMEI tracking",
+   "https://olsera.com/en/pos/toko-elektronik"
+  ],
+  "multi_unit": [
+   "Y",
+   "UOM selection on stock pages",
+   "https://apps.apple.com/id/app/olsera-office/id1478712450"
+  ],
+  "waste": [
+   "Y",
+   "Wasted-stock row",
+   "https://olsera.com/id/pricing"
+  ],
+  "stock_card": [
+   "Y",
+   "Stock movement analysis",
+   "https://olsera.com/en/pos/toko-elektronik"
+  ],
+  "crm_customer": [
+   "Y",
+   "Centralised customer data",
+   "https://olsera.com/id/pricing"
+  ],
+  "loyalty_points": [
+   "Y",
+   "Points with expiry",
+   "https://apps.apple.com/id/app/olsera-office/id1478712450"
+  ],
+  "feedback": [
+   "Y",
+   "Customer satisfaction",
+   "https://olsera.com/id/pos"
+  ],
+  "roles_permissions": [
+   "Y",
+   "Basic: owner plus 2 staff; Premium up unlimited",
+   "https://olsera.com/id/pricing"
+  ],
+  "shift_cash": [
+   "Y",
+   "Staff and shift management row",
+   "https://olsera.com/id/pricing"
+  ],
+  "attendance": [
+   "Y",
+   "PIN attendance all plans",
+   "https://olsera.com/id/pricing"
+  ],
+  "fingerprint_face": [
+   "A",
+   "Face attendance in Pro",
+   "https://olsera.com/id/pricing"
+  ],
+  "commission": [
+   "Y",
+   "Staff commission",
+   "https://olsera.com/id/pricing"
+  ],
+  "activity_log": [
+   "Y",
+   "Employee activity log",
+   "https://olsera.com/id/pos"
+  ],
+  "schedule": [
+   "Y",
+   "Staff schedule",
+   "https://olsera.com/id/pos"
+  ],
+  "expense_tracking": [
+   "Y",
+   "Income and expense recording",
+   "https://olsera.com/id/pricing"
+  ],
+  "profit_loss": [
+   "A",
+   "Olsera Akunting in Pro",
+   "https://olsera.com/en/olsera-pro"
+  ],
+  "balance_sheet_accounting": [
+   "A",
+   "Balance sheet, equity changes, cash flow (Pro); integrates Jurnal, Accurate, Delegasi",
+   "https://olsera.com/en/olsera-pro"
+  ],
+  "dashboard_realtime": [
+   "A",
+   "Monitoring dashboard for branches (Pro)",
+   "https://olsera.com/en/olsera-pro"
+  ],
+  "sales_report": [
+   "Y",
+   "Professional report on all plans",
+   "https://olsera.com/id/pricing"
+  ],
+  "export_report": [
+   "Y",
+   "Export to Excel row",
+   "https://olsera.com/id/pricing"
+  ],
+  "email_report": [
+   "Y",
+   "Email report row",
+   "https://olsera.com/id/pricing"
+  ],
+  "multi_outlet": [
+   "Y",
+   "Multi-store monitoring; price is per year",
+   "https://olsera.com/en/olsera-pro"
+  ],
+  "franchise": [
+   "A",
+   "Franchise dashboard (Pro)",
+   "https://olsera.com/en/olsera-pro"
+  ],
+  "online_store": [
+   "A",
+   "Business website catalogue from Premium",
+   "https://olsera.com/id/pricing"
+  ],
+  "marketplace_sync": [
+   "A",
+   "Tokopedia, Shopee, Lazada, Blibli in Pro; Bukalapak coming soon",
+   "https://olsera.com/id/pricing"
+  ],
+  "delivery_courier": [
+   "Y",
+   "50+ couriers; shipping cost calculated in POS",
+   "https://olsera.com/id/pos"
+  ],
+  "appointment_booking": [
+   "Y",
+   "Zenwel by Olsera: online booking, reminders, WhatsApp notice",
+   "https://olsera.com/id/pos/service"
+  ],
+  "staff_assign": [
+   "Y",
+   "Personnel app shows reservations to staff",
+   "https://olsera.com/id/pos/service"
+  ],
+  "multi_device_sync": [
+   "Y",
+   "Basic max 3 devices, others unlimited",
+   "https://olsera.com/id/pricing"
+  ],
+  "delivery_order": [
+   "Y",
+   "Dine-in, takeaway, delivery, reservation orders",
+   "https://olsera.com/en/olsera-pro"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Zero service fee on every online order",
+   "note": "Selling point against 1% fee rivals",
+   "url": "https://olsera.com/en/olsera-pro"
+  },
+  {
+   "name": "Own food/goods courier service AntarinMakan and AntarinBarang",
+   "note": "Integrated fleet delivery",
+   "url": "https://olsera.com/en/olsera-pro"
+  },
+  {
+   "name": "Supply chain marketplace",
+   "note": "Buy stock from partner suppliers",
+   "url": "https://olsera.com/id/pos"
+  },
+  {
+   "name": "Accounting software integrations",
+   "note": "Jurnal, Accurate, Delegasi",
+   "url": "https://olsera.com/en/olsera-pro"
+  },
+  {
+   "name": "Working capital",
+   "note": "Financing partners",
+   "url": "https://olsera.com/id/pos"
+  },
+  {
+   "name": "Native Windows app",
+   "note": "Direct installer",
+   "url": "https://olsera.com/en/olsera-pro"
+  },
+  {
+   "name": "Notifications of loyalty point expiry",
+   "note": "Shown on customer page",
+   "url": "https://apps.apple.com/id/app/olsera-office/id1478712450"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "After-sales support slow and not communicative; user stopped",
+   "url": "https://apps.apple.com/id/app/olsera-office/id1478712450"
+  },
+  {
+   "theme": "Frequent bugs, including ones already reported",
+   "url": "https://apps.apple.com/id/app/olsera-office/id1478712450"
+  },
+  {
+   "theme": "New owner app harder: repeated login for reports, feels like web view, slow",
+   "url": "https://apps.apple.com/id/app/olsera-office/id1478712450"
+  },
+  {
+   "theme": "Too many ads and features make it complicated; regrets upgrade",
+   "url": "https://apps.apple.com/id/app/olsera-office/id1478712450"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://olsera.com/en/olsera-pro",
+   "read": "2026-12-24",
+   "what": "Olsera Pro"
+  },
+  {
+   "url": "https://olsera.com/id/pricing",
+   "read": "2026-12-24",
+   "what": "pricing table"
+  },
+  {
+   "url": "https://olsera.com/id/pos",
+   "read": "2026-12-24",
+   "what": "POS overview"
+  },
+  {
+   "url": "https://olsera.com/id/pos/fnb",
+   "read": "2026-12-24",
+   "what": "F&B page"
+  },
+  {
+   "url": "https://olsera.com/id/pos/retail",
+   "read": "2026-12-24",
+   "what": "retail page"
+  },
+  {
+   "url": "https://olsera.com/id/pos/service",
+   "read": "2026-12-24",
+   "what": "service page"
+  },
+  {
+   "url": "https://olsera.com/en/pos/toko-elektronik",
+   "read": "2026-12-24",
+   "what": "electronics store page"
+  },
+  {
+   "url": "https://apps.apple.com/id/app/olsera-office/id1478712450",
+   "read": "2026-12-24",
+   "what": "Olsera Office App Store listing + reviews"
+  },
+  {
+   "url": "https://olsera.com/id/tutorial",
+   "read": "2026-12-24",
+   "what": "tutorial index"
+  },
+  {
+   "url": "https://olsera.com/id/faq",
+   "read": "2026-12-24",
+   "what": "FAQ (questions only)"
+  },
+  {
+   "url": "https://www.g2.com/products/olsera/reviews",
+   "read": "2026-12-24",
+   "what": "G2: no reviews"
+  }
+ ],
+ "unconfirmed": [
+  "Offline mode not mentioned on any page read",
+  "Many plan-table check marks were not readable; rows marked Y may be higher tier",
+  "Olsera POS Play Store listing not found",
+  "Whether price is per outlet (third-party article says per outlet)"
+ ]
+}

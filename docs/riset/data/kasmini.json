@@ -1,0 +1,168 @@
+{
+ "name": "Kasmini (Basic, Laundry, Bengkel, Servis)",
+ "slug": "kasmini",
+ "country": "Indonesia",
+ "segment": "jasa (laundry, bengkel, servis) & toko kecil, offline sekali bayar",
+ "platforms": [
+  "iOS/iPadOS"
+ ],
+ "price": "One-time purchase, no subscription: Basic Rp99.000, Bengkel Rp199.000, Laundry Rp249.000, Servis Rp249.000.",
+ "price_source": "https://apps.apple.com/id/app/kasmini-laundry/id6475953719",
+ "free_plan": "no (paid download)",
+ "store_rating": "App Store: Laundry 4.0 (5), Bengkel 4.5 (4), Basic 4.4 (8), Servis 1.0 (1). Play Store installs not confirmed.",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "local storage, internet only to share receipts",
+   "https://apps.apple.com/id/app/kasmini-laundry/id6475953719"
+  ],
+  "print_bluetooth": [
+   "Y",
+   "58 mm and 80 mm",
+   "https://apps.apple.com/id/app/kasmini-laundry/id6475953719"
+  ],
+  "receipt_email": [
+   "Y",
+   "share by e-mail or chat",
+   "https://apps.apple.com/id/app/kasmini-laundry/id6475953719"
+  ],
+  "receipt_custom": [
+   "Y",
+   "logo, address, footnote",
+   "https://apps.apple.com/id/app/kasmini-laundry/id6475953719"
+  ],
+  "cash_drawer": [
+   "Y",
+   "drawer connection",
+   "https://apps.apple.com/id/app/kasmini-laundry/id6475953719"
+  ],
+  "stock_tracking": [
+   "Y",
+   "spare parts and items",
+   "https://apps.apple.com/id/app/id6476646496"
+  ],
+  "roles_permissions": [
+   "Y",
+   "menu access restriction",
+   "https://apps.apple.com/id/app/id6476646496"
+  ],
+  "commission": [
+   "N",
+   "only a mechanic/employee report, no commission stated",
+   "https://apps.apple.com/id/app/id6476646496"
+  ],
+  "expense_tracking": [
+   "Y",
+   "expenses",
+   "https://apps.apple.com/id/app/kasmini-laundry/id6475953719"
+  ],
+  "sales_report": [
+   "Y",
+   "sales and per-customer report",
+   "https://apps.apple.com/id/app/kasmini-laundry/id6475953719"
+  ],
+  "export_report": [
+   "Y",
+   "Excel",
+   "https://apps.apple.com/id/app/kasmini-laundry/id6475953719"
+  ],
+  "staff_assign": [
+   "Y",
+   "pick mechanic/employee per service",
+   "https://apps.apple.com/id/app/id6476646496"
+  ],
+  "service_order_tracking": [
+   "Y",
+   "estimated completion on receipt (laundry)",
+   "https://apps.apple.com/id/app/kasmini-laundry/id6475953719"
+  ],
+  "data_backup": [
+   "Y",
+   "backup/restore",
+   "https://apps.apple.com/id/app/kasmini-laundry/id6475953719"
+  ],
+  "barcode_scan": [
+   "Y",
+   "product barcode/QR (Basic)",
+   "https://apps.apple.com/id/app/kasmini-basic/id6476897230?l=id"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Lifetime licence",
+   "note": "pay once, no ads",
+   "url": "https://apps.apple.com/id/app/kasmini-laundry/id6475953719"
+  },
+  {
+   "name": "Vertical editions",
+   "note": "separate app per trade: laundry, workshop, service, car wash, dues, stock, fuel, credit",
+   "url": "https://apps.apple.com/id/app/kasmini-laundry/id6475953719"
+  },
+  {
+   "name": "Default service list",
+   "note": "laundry service types preloaded, units master",
+   "url": "https://apps.apple.com/id/app/kasmini-laundry/id6475953719"
+  },
+  {
+   "name": "Mechanic report",
+   "note": "report per mechanic",
+   "url": "https://apps.apple.com/id/app/id6476646496"
+  },
+  {
+   "name": "Video tutorials",
+   "note": "in-app",
+   "url": "https://apps.apple.com/id/app/kasmini-laundry/id6475953719"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Missing payment method choices, item notes, variants, delivery fee (Basic)",
+   "url": "https://apps.apple.com/id/app/kasmini-basic/id6476897230?l=id"
+  },
+  {
+   "theme": "Unclear if one purchase works on two devices",
+   "url": "https://apps.apple.com/id/app/kasmini-basic/id6476897230?l=id"
+  },
+  {
+   "theme": "Printed prices show '.0'",
+   "url": "https://apps.apple.com/id/app/kasmini-basic/id6476897230?l=id"
+  },
+  {
+   "theme": "Frequent unclear errors on wrong input (Servis)",
+   "url": "https://apps.apple.com/id/app/kasmini-servis/id6470970872"
+  },
+  {
+   "theme": "Low-stock highlight, product notes, larger photos wanted (Bengkel)",
+   "url": "https://apps.apple.com/id/app/id6476646496"
+  },
+  {
+   "theme": "No bulk select in history, no QR/image on receipt for tracking (Laundry)",
+   "url": "https://apps.apple.com/id/app/kasmini-laundry/id6475953719"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://apps.apple.com/id/app/kasmini-laundry/id6475953719",
+   "read": "2026-12-24",
+   "what": "laun"
+  },
+  {
+   "url": "https://apps.apple.com/id/app/id6476646496",
+   "read": "2026-12-24",
+   "what": "beng"
+  },
+  {
+   "url": "https://apps.apple.com/id/app/kasmini-servis/id6470970872",
+   "read": "2026-12-24",
+   "what": "serv"
+  },
+  {
+   "url": "https://apps.apple.com/id/app/kasmini-basic/id6476897230?l=id",
+   "read": "2026-12-24",
+   "what": "basic"
+  }
+ ],
+ "unconfirmed": [
+  "No large Play Store install figure found; chosen as the one-time-purchase service/workshop example"
+ ]
+}

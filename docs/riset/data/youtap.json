@@ -1,0 +1,321 @@
+{
+ "name": "Youtap POS",
+ "country": "Indonesia",
+ "segment": "UMKM: F&B, retail, jasa",
+ "platforms": [
+  "Android (tablet/phone)",
+  "iOS",
+  "Web portal"
+ ],
+ "price": "Basic free; Starter Rp750.000/year; Plus Rp199.000/month, Rp1.194.000/6 months, Rp2.388.000/12 months; Pro price not shown",
+ "price_source": "https://pos.youtap.id/en/pricing",
+ "free_plan": "yes: products, cash and QRIS, history, basic report, receipt print/share, calculator",
+ "store_rating": "Play Store 3.5 (1.3K reviews), 50K+ downloads; App Store too few ratings",
+ "slug": "youtap",
+ "features": {
+  "barcode_scan": [
+   "Y",
+   "SKU barcode scan from Starter",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "open_price_item": [
+   "Y",
+   "Digital calculator / manual input, free plan",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "variants": [
+   "A",
+   "Plus and up",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "modifiers": [
+   "Y",
+   "Add-on product variations",
+   "https://apps.apple.com/app/id1568058454"
+  ],
+  "item_note": [
+   "A",
+   "Order notes, Starter and up",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "hold_order": [
+   "A",
+   "Open bill, Starter and up",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "split_bill": [
+   "A",
+   "Starter and up",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "merge_bill": [
+   "A",
+   "Plus and up",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "promo_auto": [
+   "A",
+   "Promo management in Pro",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "voucher_coupon": [
+   "Y",
+   "Scans e-vouchers from SNAP customer app",
+   "https://play.google.com/store/apps/details?id=id.youtap.merchant.tablet&hl=en"
+  ],
+  "multi_price_tier": [
+   "Y",
+   "Tiered pricing in catalogue",
+   "https://pos.youtap.id/en"
+  ],
+  "tax": [
+   "Y",
+   "Tax invoices mentioned",
+   "https://pos.youtap.id/en"
+  ],
+  "refund": [
+   "A",
+   "Transaction cancellation in Plus",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "void_with_approval": [
+   "Y",
+   "PIN needed to delete open-bill item; void cash in Pro",
+   "https://apps.apple.com/app/id1568058454"
+  ],
+  "delivery_order": [
+   "Y",
+   "Order from phone for delivery, takeaway, dine-in",
+   "https://play.google.com/store/apps/details?id=id.youtap.merchant.tablet&hl=en"
+  ],
+  "multi_currency": [
+   "Y",
+   "Several currencies (v3.0.18)",
+   "https://apps.apple.com/app/id1568058454"
+  ],
+  "cash": [
+   "Y",
+   "Free plan",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "qris_static": [
+   "Y",
+   "Free plan",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "qris_dynamic": [
+   "Y",
+   "Free plan; QR can be sent by WhatsApp",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "ewallet": [
+   "Y",
+   "Via QRIS, next business day settlement",
+   "https://play.google.com/store/apps/details?id=id.youtap.merchant.tablet&hl=en"
+  ],
+  "receipt_digital_wa": [
+   "Y",
+   "Print and share receipt, free plan",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "receipt_custom": [
+   "A",
+   "Plus and up",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "kitchen_printer": [
+   "A",
+   "Multi printer in Plus",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "cash_drawer": [
+   "Y",
+   "Through printer, free plan",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "soundbox": [
+   "A",
+   "Payment sound notification in Pro",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "table_map": [
+   "A",
+   "Table management in Pro",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "table_qr_order": [
+   "A",
+   "Order from phone; online order in Plus",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "kds": [
+   "A",
+   "Kitchen screen in Pro",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "reservation": [
+   "A",
+   "Reservation bill Plus, booking Pro",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "recipe_bom": [
+   "A",
+   "Raw material stock in Plus",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "stock_tracking": [
+   "A",
+   "Plus and up",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "stock_opname": [
+   "Y",
+   "Stock counts (v1.28)",
+   "https://apps.apple.com/app/id1568058454"
+  ],
+  "purchase_order": [
+   "Y",
+   "Purchasing (v1.28)",
+   "https://apps.apple.com/app/id1568058454"
+  ],
+  "crm_customer": [
+   "A",
+   "Pro",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "loyalty_points": [
+   "Y",
+   "Loyalty programme mentioned, no detail",
+   "https://play.google.com/store/apps/details?id=id.youtap.merchant.tablet&hl=en"
+  ],
+  "roles_permissions": [
+   "A",
+   "Cashier user management in Plus",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "expense_tracking": [
+   "Y",
+   "Cashier expense tracking (v1.30)",
+   "https://apps.apple.com/app/id1568058454"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "Web business portal",
+   "https://play.google.com/store/apps/details?id=id.youtap.merchant.tablet&hl=en"
+  ],
+  "sales_report": [
+   "Y",
+   "Daily, weekly, monthly",
+   "https://play.google.com/store/apps/details?id=id.youtap.merchant.tablet&hl=en"
+  ],
+  "multi_outlet": [
+   "A",
+   "Pro",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "marketplace_sync": [
+   "A",
+   "Marketplace integration in Pro, platforms not named",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "product_catalog_link": [
+   "Y",
+   "Shareable e-Menu",
+   "https://play.google.com/store/apps/details?id=id.youtap.merchant.tablet&hl=en"
+  ],
+  "appointment_booking": [
+   "A",
+   "Booking and reservation in Pro",
+   "https://pos.youtap.id/en/pricing"
+  ],
+  "multi_language": [
+   "Y",
+   "English version added",
+   "https://apps.apple.com/app/id1568058454"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Smart Analysis",
+   "note": "Business insights, method not described",
+   "url": "https://play.google.com/store/apps/details?id=id.youtap.merchant.tablet&hl=en"
+  },
+  {
+   "name": "Capital price field",
+   "note": "Cost price per product, Plus",
+   "url": "https://pos.youtap.id/en/pricing"
+  },
+  {
+   "name": "Daily report by WhatsApp",
+   "note": "Daily/weekly/monthly",
+   "url": "https://play.google.com/store/apps/details?id=id.youtap.merchant.tablet&hl=en"
+  },
+  {
+   "name": "Wholesale restocking inside the ecosystem",
+   "note": "Youtap BOS supplier marketplace with delivery",
+   "url": "https://apps.apple.com/id/app/youtap-bos/id1528943152"
+  },
+  {
+   "name": "Payment QR sent by WhatsApp",
+   "note": "Remote pay",
+   "url": "https://play.google.com/store/apps/details?id=id.youtap.merchant.tablet&hl=en"
+  },
+  {
+   "name": "Free plan with static and dynamic QRIS",
+   "note": "",
+   "url": "https://pos.youtap.id/en/pricing"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Receipt still shows Youtap logo, e-Menu poor, ID card verification required",
+   "url": "https://play.google.com/store/apps/details?id=id.youtap.merchant.tablet&hl=en"
+  },
+  {
+   "theme": "Youtap BOS: no account deletion, QR feature missing after KTP verification, back button missing",
+   "url": "https://apps.apple.com/id/app/youtap-bos/id1528943152"
+  },
+  {
+   "theme": "Youtap BOS: KTP demanded right after sign-up",
+   "url": "https://apps.apple.com/id/app/youtap-bos/id1528943152"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://pos.youtap.id/en",
+   "read": "2026-12-24",
+   "what": "POS home"
+  },
+  {
+   "url": "https://pos.youtap.id/en/pricing",
+   "read": "2026-12-24",
+   "what": "pricing"
+  },
+  {
+   "url": "https://pos.youtap.id/en/faq",
+   "read": "2026-12-24",
+   "what": "FAQ (answers not shown)"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=id.youtap.merchant.tablet&hl=en",
+   "read": "2026-12-24",
+   "what": "Play Store + reviews"
+  },
+  {
+   "url": "https://apps.apple.com/app/id1568058454",
+   "read": "2026-12-24",
+   "what": "App Store + version history"
+  },
+  {
+   "url": "https://apps.apple.com/id/app/youtap-bos/id1528943152",
+   "read": "2026-12-24",
+   "what": "Youtap BOS listing + reviews"
+  }
+ ],
+ "unconfirmed": [
+  "Offline mode not mentioned anywhere read",
+  "Printer connection types and hardware list (FAQ answers hidden)",
+  "Pro price",
+  "Pricing page is internally inconsistent on plan labels"
+ ]
+}

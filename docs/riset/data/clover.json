@@ -1,0 +1,406 @@
+{
+ "name": "Clover",
+ "country": "US (Fiserv network)",
+ "segment": "semua",
+ "platforms": [
+  "Clover proprietary devices",
+  "Web dashboard"
+ ],
+ "price": "Plans named Payments, Essentials, Register, Table Service; plan prices not readable (US pricing page needs JavaScript). Many functions are paid third-party apps, roughly GBP0.99-45/mo each",
+ "price_source": "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf",
+ "free_plan": "not confirmed",
+ "store_rating": "Trustpilot 1.9/5 from 2,215 reviews, 54% one-star",
+ "slug": "clover",
+ "features": {
+  "barcode_scan": [
+   "A",
+   "Barcode parsers for price/weight barcodes are apps",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "variants": [
+   "Y",
+   "Item variations; bulk variants by app",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "bundles": [
+   "A",
+   "Mix-and-match bundle app",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "split_bill": [
+   "A",
+   "Table Service plan (Clover Dining)",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "merge_bill": [
+   "A",
+   "Combine checks in Clover Dining",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "discount_item": [
+   "Y",
+   "Sale/Register app",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "discount_order": [
+   "Y",
+   "Sale/Register app",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "happy_hour": [
+   "A",
+   "Order Discounts app GBP1.99/mo, scheduled",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "tax": [
+   "Y",
+   "Register app",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "refund": [
+   "Y",
+   "With audit trail",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "customer_display": [
+   "Y",
+   "Station Duo second screen, pole display",
+   "https://ca.clover.com/content/dam/firstdata/ca-clover/en_ca/pdf/CA-Clover-For-Retail-Merchants.pdf"
+  ],
+  "delivery_order": [
+   "Y",
+   "Order types dine-in, takeout, delivery",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "deposit_dp": [
+   "A",
+   "Item deposit manager is for containers",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "tempo_credit_sale": [
+   "A",
+   "House account app from GBP9.95/mo",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "sales_by_weight_scale": [
+   "A",
+   "Weight-embedded barcode app",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "cash": [
+   "Y",
+   "Cash log",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "card_edc": [
+   "Y",
+   "Core business",
+   "https://ca.clover.com/content/dam/firstdata/ca-clover/en_ca/pdf/CA-Clover-For-Retail-Merchants.pdf"
+  ],
+  "bank_transfer": [
+   "A",
+   "Pay-by-bank QR app GBP10/mo",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "gift_card": [
+   "A",
+   "Apps",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "store_credit": [
+   "A",
+   "Gift card app with credits GBP15/mo",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "kitchen_printer": [
+   "Y",
+   "Kitchen routing on Table Service",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "label_barcode_print": [
+   "A",
+   "Easy Labels GBP7.99/mo",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "receipt_custom": [
+   "A",
+   "Several receipt apps",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "table_map": [
+   "A",
+   "Table Service plan",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "table_qr_order": [
+   "A",
+   "Online Ordering app EUR45/mo + 2.5%",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "kds": [
+   "A",
+   "Android kitchen display app GBP4.95/mo",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "reservation": [
+   "A",
+   "SeatOn app (name only)",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "online_food_integration": [
+   "A",
+   "Deliverect: Uber Eats, Deliveroo, Just Eat",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "self_order_kiosk": [
+   "A",
+   "Self Checkout app (name only)",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "stock_tracking": [
+   "Y",
+   "Essentials up; advanced on Register plan",
+   "https://ca.clover.com/content/dam/firstdata/ca-clover/en_ca/pdf/CA-Clover-For-Retail-Merchants.pdf"
+  ],
+  "low_stock_alert": [
+   "Y",
+   "Inventory app",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "stock_opname": [
+   "A",
+   "Inventory Count GBP9.95/mo",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "purchase_order": [
+   "A",
+   "Top Up app (name only)",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "import_export_excel": [
+   "A",
+   "Report export app",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "crm_customer": [
+   "Y",
+   "Customers app",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "loyalty_points": [
+   "A",
+   "GBP0.15 per active customer/mo (app)",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "marketing_broadcast": [
+   "A",
+   "Movylo app",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "feedback": [
+   "A",
+   "Survey on receipt GBP4.95-14.95/mo",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "shift_cash": [
+   "Y",
+   "Cash in/out, drops, payouts",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "attendance": [
+   "Y",
+   "Employees app",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "schedule": [
+   "A",
+   "Add-on",
+   "https://ca.clover.com/content/dam/firstdata/ca-clover/en_ca/pdf/CA-Clover-For-Retail-Merchants.pdf"
+  ],
+  "expense_tracking": [
+   "A",
+   "Receipt scanner app GBP9.99/mo",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "invoice": [
+   "A",
+   "Add-on",
+   "https://ca.clover.com/content/dam/firstdata/ca-clover/en_ca/pdf/CA-Clover-For-Retail-Merchants.pdf"
+  ],
+  "balance_sheet_accounting": [
+   "A",
+   "QuickBooks/Xero sync apps",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "Web dashboard",
+   "https://ca.clover.com/content/dam/firstdata/ca-clover/en_ca/pdf/CA-Clover-For-Retail-Merchants.pdf"
+  ],
+  "sales_report": [
+   "Y",
+   "By item, employee",
+   "https://ca.clover.com/content/dam/firstdata/ca-clover/en_ca/pdf/CA-Clover-For-Retail-Merchants.pdf"
+  ],
+  "product_report": [
+   "Y",
+   "Best and slow sellers",
+   "https://ca.clover.com/content/dam/firstdata/ca-clover/en_ca/pdf/CA-Clover-For-Retail-Merchants.pdf"
+  ],
+  "email_report": [
+   "A",
+   "Daily Email app from GBP1.99/mo",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "ai_insight": [
+   "A",
+   "BusinessQ app",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "online_store": [
+   "A",
+   "E-commerce integrations",
+   "https://ca.clover.com/content/dam/firstdata/ca-clover/en_ca/pdf/CA-Clover-For-Retail-Merchants.pdf"
+  ],
+  "marketplace_sync": [
+   "A",
+   "Sell-online add-on",
+   "https://ca.clover.com/content/dam/firstdata/ca-clover/en_ca/pdf/CA-Clover-For-Retail-Merchants.pdf"
+  ],
+  "appointment_booking": [
+   "A",
+   "Booking add-on",
+   "https://ca.clover.com/content/dam/firstdata/ca-clover/en_ca/pdf/CA-Clover-For-Retail-Merchants.pdf"
+  ],
+  "rental": [
+   "A",
+   "Rent Item app (name only)",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ],
+  "open_api": [
+   "Y",
+   "Developer tools and App Market",
+   "https://ca.clover.com/content/dam/firstdata/ca-clover/en_ca/pdf/CA-Clover-For-Retail-Merchants.pdf"
+  ],
+  "multi_outlet": [
+   "Y",
+   "Multi-site printers/reports",
+   "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "App marketplace",
+   "note": "Dozens of small paid apps extend the POS",
+   "url": "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  },
+  {
+   "name": "Automation rules",
+   "note": "\"Actions\" app auto-adds fee, item or note on a trigger, GBP1.99/mo",
+   "url": "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  },
+  {
+   "name": "Dynamic \"drink exchange\" pricing",
+   "note": "Prices move with demand, shown on TV",
+   "url": "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  },
+  {
+   "name": "Self-service price checker",
+   "note": "Android tablet in aisle, GBP4.95/mo",
+   "url": "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  },
+  {
+   "name": "Receipt extras",
+   "note": "Survey, games, fortune, QR and social links on receipts",
+   "url": "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  },
+  {
+   "name": "Move order by 2-digit code",
+   "note": "Start on one device, pay on another",
+   "url": "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  },
+  {
+   "name": "Donation kiosk",
+   "note": "For churches/non-profits",
+   "url": "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  },
+  {
+   "name": "Ticket selling and redemption",
+   "note": "Attractions, events",
+   "url": "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  },
+  {
+   "name": "Hotel PMS charge to room",
+   "note": "Bill to room",
+   "url": "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  },
+  {
+   "name": "Container deposit refunds",
+   "note": "Bottle deposit tracking",
+   "url": "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  },
+  {
+   "name": "Live local inventory on Google",
+   "note": "Free version",
+   "url": "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  },
+  {
+   "name": "Virtual terminal",
+   "note": "Take phone payments in browser",
+   "url": "https://ca.clover.com/content/dam/firstdata/ca-clover/en_ca/pdf/CA-Clover-For-Retail-Merchants.pdf"
+  },
+  {
+   "name": "Cash payout manager",
+   "note": "Tips, payroll, cash drops",
+   "url": "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Hard-to-cancel contracts and equipment leases that keep billing",
+   "url": "https://www.trustpilot.com/review/clover.com?page=3"
+  },
+  {
+   "theme": "Hidden or unexpected fees",
+   "url": "https://www.trustpilot.com/review/clover.com?page=3"
+  },
+  {
+   "theme": "Payouts delayed or frozen",
+   "url": "https://www.trustpilot.com/review/clover.com?page=3"
+  },
+  {
+   "theme": "Support bounces callers around",
+   "url": "https://www.trustpilot.com/review/clover.com?page=3"
+  },
+  {
+   "theme": "Sales promises not delivered",
+   "url": "https://www.trustpilot.com/review/clover.com?page=3"
+  },
+  {
+   "theme": "Reporting features removed in updates; device failures",
+   "url": "https://www.trustpilot.com/review/clover.com?page=3"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://uk.clover.com/content/dam/firstdata/clover-uk/en/assets/clover-apps/Comprehensive_Guide_to%20_Clover_Apps_and_Features_Dec_2024.pdf",
+   "read": "2026-12-24",
+   "what": "apps and features guide, UK, Dec 2024"
+  },
+  {
+   "url": "https://ca.clover.com/content/dam/firstdata/ca-clover/en_ca/pdf/CA-Clover-For-Retail-Merchants.pdf",
+   "read": "2026-12-24",
+   "what": "retail brochure, Canada"
+  },
+  {
+   "url": "https://www.trustpilot.com/review/clover.com?page=3",
+   "read": "2026-12-24",
+   "what": "Trustpilot reviews"
+  }
+ ],
+ "unconfirmed": [
+  "All clover.com US pages (pricing, retail, POS systems) need JavaScript: no plan prices read",
+  "Offline mode not confirmed",
+  "Country/HQ field is general knowledge, not read on a page"
+ ]
+}

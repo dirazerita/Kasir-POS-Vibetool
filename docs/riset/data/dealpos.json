@@ -1,0 +1,491 @@
+{
+ "name": "DealPOS",
+ "slug": "dealpos",
+ "country": "Indonesia",
+ "segment": "retail",
+ "platforms": [
+  "Web",
+  "Android"
+ ],
+ "price": "USD 25 per outlet/month, or USD 21.25 per outlet/month billed yearly; 1 cashier slot, unlimited users and orders (fair use). Extra register USD 10 (8.5 yearly). Accounting USD 15/month (FAQ: Books IDR 150K/month). Brand Loyalty App from IDR 6M/year. Outlets with 25 orders/month or fewer are not charged. 14-day trial.",
+ "price_source": "https://www.dealpos.com/pricing",
+ "free_plan": "no; 14-day trial (outlets under 25 orders/month are not billed)",
+ "store_rating": "Play Store page read as a stored copy without rating/downloads. Capterra 4.0 (1 review).",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "Android app works without internet",
+   "https://play.google.com/store/apps/details?id=com.dealpos.app"
+  ],
+  "barcode_scan": [
+   "Y",
+   "scan to sell",
+   "https://www.dealpos.com/tour/minimarket"
+  ],
+  "camera_scan": [
+   "A",
+   "Scanner App add-on uses an Android device for stock taking",
+   "https://www.dealpos.com/tour/whats-new"
+  ],
+  "variants": [
+   "Y",
+   "stock per model/colour/spec, variant prices",
+   "https://www.dealpos.com/tour/electronic"
+  ],
+  "bundles": [
+   "Y",
+   "bundle packages",
+   "https://www.dealpos.com/tour/quick-service"
+  ],
+  "split_payment": [
+   "Y",
+   "one sale paid by several methods",
+   "https://play.google.com/store/apps/details?id=com.dealpos.app"
+  ],
+  "discount_item": [
+   "Y",
+   "automatic discount for near-expiry/seasonal items",
+   "https://www.dealpos.com/tour/fruit-meat"
+  ],
+  "promo_auto": [
+   "Y",
+   "BOGO, group price, gift at a minimum spend",
+   "https://www.dealpos.com/tour/minimarket"
+  ],
+  "voucher_coupon": [
+   "Y",
+   "coupon redemption via linked TADA",
+   "https://play.google.com/store/apps/details?id=com.dealpos.app"
+  ],
+  "multi_price_tier": [
+   "Y",
+   "pricebook for wholesale vs retail buyers",
+   "https://www.dealpos.com/tour/building-material"
+  ],
+  "wholesale_qty_price": [
+   "Y",
+   "special price for bulk buyers",
+   "https://www.dealpos.com/tour/retail"
+  ],
+  "customer_display": [
+   "Y",
+   "web+Android second screen with cart, promos, payment QR",
+   "https://www.dealpos.com/tour/customer-facing-display"
+  ],
+  "pre_order": [
+   "Y",
+   "pre-order upcoming products",
+   "https://www.dealpos.com/tour/electronic"
+  ],
+  "deposit_dp": [
+   "Y",
+   "down payment; layaway with instalments",
+   "https://www.dealpos.com/tour/building-material"
+  ],
+  "tempo_credit_sale": [
+   "Y",
+   "customer credit receivables",
+   "https://www.dealpos.com/tour/building-material"
+  ],
+  "delivery_order": [
+   "Y",
+   "pre-delivery of goods (no detail)",
+   "https://www.dealpos.com/tour/building-material"
+  ],
+  "sales_by_weight_scale": [
+   "Y",
+   "scan barcode label printed by digital scale",
+   "https://www.dealpos.com/tour/fruit-meat"
+  ],
+  "qris_dynamic": [
+   "Y",
+   "per-transaction QR on customer display, cashier notified when paid",
+   "https://www.dealpos.com/tour/customer-facing-display"
+  ],
+  "card_edc": [
+   "A",
+   "EDC integration add-on",
+   "https://dealpos.com/about/why-us"
+  ],
+  "ewallet": [
+   "Y",
+   "e-wallets and QR codes",
+   "https://www.dealpos.com/tour/retail"
+  ],
+  "bank_transfer": [
+   "Y",
+   "via payment link",
+   "https://www.dealpos.com/tour/payment-link"
+  ],
+  "payment_link": [
+   "Y",
+   "share link on IG/WA, status updates in POS",
+   "https://www.dealpos.com/tour/payment-link"
+  ],
+  "cash": [
+   "Y",
+   "plus automated Glory cash machine add-on",
+   "https://www.dealpos.com/tour/cash-machine"
+  ],
+  "print_bluetooth": [
+   "Y",
+   "Bluetooth printers",
+   "https://play.google.com/store/apps/details?id=com.dealpos.app"
+  ],
+  "print_lan": [
+   "Y",
+   "network printers",
+   "https://play.google.com/store/apps/details?id=com.dealpos.app"
+  ],
+  "receipt_digital_wa": [
+   "Y",
+   "WhatsApp receipt",
+   "https://dealpos.com/about/why-us"
+  ],
+  "label_barcode_print": [
+   "Y",
+   "print product barcodes",
+   "https://www.dealpos.com/tour/retail"
+  ],
+  "kds": [
+   "A",
+   "Order Fulfillment Display add-on; can serve kitchen/barista",
+   "https://www.dealpos.com/tour/quick-service"
+  ],
+  "stock_tracking": [
+   "Y",
+   "on hand / allocated / available",
+   "https://www.dealpos.com/tour/inventory-management-system"
+  ],
+  "low_stock_alert": [
+   "Y",
+   "buffer and threshold with reorder suggestion",
+   "https://www.dealpos.com/tour/inventory-management-system"
+  ],
+  "stock_opname": [
+   "Y",
+   "web or Scanner App; opname for expired goods",
+   "https://www.dealpos.com/tour/fruit-meat"
+  ],
+  "purchase_order": [
+   "Y",
+   "incl. AI-drafted PO (AI Assistant add-on)",
+   "https://www.dealpos.com/tour/ai-assistant"
+  ],
+  "multi_warehouse": [
+   "Y",
+   "warehouse inventory control, shelf location",
+   "https://www.dealpos.com/tour/minimarket"
+  ],
+  "batch_expiry": [
+   "Y",
+   "batch number, production and expiry dates",
+   "https://www.dealpos.com/tour/whats-new"
+  ],
+  "serial_imei": [
+   "Y",
+   "serial on buy and sell, look up transaction by serial",
+   "https://www.dealpos.com/tour/electronic"
+  ],
+  "multi_unit": [
+   "Y",
+   "multiple units with ratios",
+   "https://www.dealpos.com/tour/building-material"
+  ],
+  "production": [
+   "Y",
+   "product manufacturing listed; cut whole item into parts",
+   "https://www.dealpos.com/tour/fruit-meat"
+  ],
+  "stock_card": [
+   "Y",
+   "every movement logged",
+   "https://www.dealpos.com/tour/inventory-management-system"
+  ],
+  "import_export_excel": [
+   "Y",
+   "CSV import for migration",
+   "https://www.dealpos.com/faq"
+  ],
+  "loyalty_points": [
+   "Y",
+   "points; rolling expiry; OTP-verified redemption",
+   "https://www.dealpos.com/tour/whats-new"
+  ],
+  "membership_tier": [
+   "A",
+   "tiers in Brand Loyalty App",
+   "https://www.dealpos.com/tour/brand-loyalty-app"
+  ],
+  "marketing_broadcast": [
+   "A",
+   "push notifications in Brand Loyalty App",
+   "https://www.dealpos.com/tour/brand-loyalty-app"
+  ],
+  "feedback": [
+   "Y",
+   "customer feedback UI (listed only)",
+   "https://www.dealpos.com/tour/whats-new"
+  ],
+  "roles_permissions": [
+   "Y",
+   "role-based access, sensitive fields",
+   "https://www.dealpos.com/tour/ai-assistant"
+  ],
+  "expense_tracking": [
+   "A",
+   "Books app",
+   "https://www.dealpos.com/tour/whats-new"
+  ],
+  "profit_loss": [
+   "A",
+   "Accounting add-on",
+   "https://www.dealpos.com/pricing"
+  ],
+  "balance_sheet_accounting": [
+   "A",
+   "Accounting add-on, financial reports",
+   "https://www.dealpos.com/pricing"
+  ],
+  "debt_payable": [
+   "Y",
+   "supplier payables",
+   "https://www.dealpos.com/tour/building-material"
+  ],
+  "bank_reconciliation": [
+   "A",
+   "Books app reconciles in real time",
+   "https://www.dealpos.com/tour/whats-new"
+  ],
+  "sales_report": [
+   "Y",
+   "sales and trend report",
+   "https://www.dealpos.com/tour/whats-new"
+  ],
+  "product_report": [
+   "Y",
+   "product life cycle, trend by product",
+   "https://www.dealpos.com/tour/inventory-management-system"
+  ],
+  "ai_insight": [
+   "A",
+   "AI Assistant answers questions on your data",
+   "https://www.dealpos.com/tour/ai-assistant"
+  ],
+  "forecast": [
+   "A",
+   "30-day sales forecast request to AI Assistant",
+   "https://www.dealpos.com/tour/ai-assistant"
+  ],
+  "multi_outlet": [
+   "Y",
+   "stock check across branches; priced per outlet",
+   "https://www.dealpos.com/tour/inventory-management-system"
+  ],
+  "marketplace_sync": [
+   "Y",
+   "Shopee, Tokopedia, Lazada, TikTok Shop, Shopify, WooCommerce",
+   "https://dealpos.com/about/why-us"
+  ],
+  "social_commerce": [
+   "Y",
+   "sales from IG/WA by payment link",
+   "https://www.dealpos.com/tour/payment-link"
+  ],
+  "online_store": [
+   "Y",
+   "WooCommerce/Shopify integration",
+   "https://www.dealpos.com/tour/retail"
+  ],
+  "open_api": [
+   "Y",
+   "developer docs and app store",
+   "https://dealpos.com/about/why-us"
+  ],
+  "onboarding_import": [
+   "Y",
+   "CSV import plus on-site setup help",
+   "https://www.dealpos.com/faq"
+  ],
+  "data_backup": [
+   "Y",
+   "Azure backup",
+   "https://dealpos.com/about/why-us"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "RFID solution",
+   "note": "RFID add-on",
+   "url": "https://dealpos.com/about/why-us"
+  },
+  {
+   "name": "Automated cash machine",
+   "note": "Glory machine counts cash and gives change",
+   "url": "https://www.dealpos.com/tour/cash-machine"
+  },
+  {
+   "name": "Geo-fencing login",
+   "note": "log in only within a radius of the outlet",
+   "url": "https://www.dealpos.com/tour/security"
+  },
+  {
+   "name": "IP restriction and 2FA",
+   "note": "TOTP and registered IPs",
+   "url": "https://www.dealpos.com/tour/security"
+  },
+  {
+   "name": "Block item deletion",
+   "note": "owner can disable deleting items in the sell screen (anti-fraud)",
+   "url": "https://www.dealpos.com/tour/whats-new"
+  },
+  {
+   "name": "Force logout",
+   "note": "remote logout (named only)",
+   "url": "https://www.dealpos.com/tour/whats-new"
+  },
+  {
+   "name": "AI procurement agent",
+   "note": "watches stock, drafts POs per supplier for approval",
+   "url": "https://www.dealpos.com/tour/ai-assistant"
+  },
+  {
+   "name": "AI product descriptions",
+   "note": "generated from product name",
+   "url": "https://www.dealpos.com/tour/whats-new"
+  },
+  {
+   "name": "Warranty tracking",
+   "note": "warranty period by sale",
+   "url": "https://www.dealpos.com/tour/electronic"
+  },
+  {
+   "name": "Layaway",
+   "note": "goods held until instalments are paid",
+   "url": "https://www.dealpos.com/tour/building-material"
+  },
+  {
+   "name": "Allocated stock",
+   "note": "sold but undelivered stock separated",
+   "url": "https://www.dealpos.com/tour/inventory-management-system"
+  },
+  {
+   "name": "Point-in-time stock",
+   "note": "stock on hand on any past date",
+   "url": "https://www.dealpos.com/tour/inventory-management-system"
+  },
+  {
+   "name": "Brand loyalty app",
+   "note": "white-label customer app with shop, wishlist, order tracking",
+   "url": "https://www.dealpos.com/tour/brand-loyalty-app"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Some interface quirks, needs optimisation (2018, single review)",
+   "url": "https://www.capterra.com/p/164388/DealPOS/"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://dealpos.com/about/why-us",
+   "read": "2026-12-24",
+   "what": "why"
+  },
+  {
+   "url": "https://www.dealpos.com/pricing",
+   "read": "2026-12-24",
+   "what": "price"
+  },
+  {
+   "url": "https://www.dealpos.com/faq",
+   "read": "2026-12-24",
+   "what": "faq"
+  },
+  {
+   "url": "https://www.dealpos.com/tour/whats-new",
+   "read": "2026-12-24",
+   "what": "new"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=com.dealpos.app",
+   "read": "2026-12-24",
+   "what": "play"
+  },
+  {
+   "url": "https://www.dealpos.com/tour/retail",
+   "read": "2026-12-24",
+   "what": "retail"
+  },
+  {
+   "url": "https://www.dealpos.com/tour/inventory-management-system",
+   "read": "2026-12-24",
+   "what": "inv"
+  },
+  {
+   "url": "https://www.dealpos.com/tour/quick-service",
+   "read": "2026-12-24",
+   "what": "qs"
+  },
+  {
+   "url": "https://www.dealpos.com/tour/ai-assistant",
+   "read": "2026-12-24",
+   "what": "ai"
+  },
+  {
+   "url": "https://www.dealpos.com/tour/brand-loyalty-app",
+   "read": "2026-12-24",
+   "what": "loy"
+  },
+  {
+   "url": "https://www.dealpos.com/tour/minimarket",
+   "read": "2026-12-24",
+   "what": "mini"
+  },
+  {
+   "url": "https://www.dealpos.com/tour/security",
+   "read": "2026-12-24",
+   "what": "sec"
+  },
+  {
+   "url": "https://www.dealpos.com/tour/cash-machine",
+   "read": "2026-12-24",
+   "what": "cash"
+  },
+  {
+   "url": "https://www.dealpos.com/tour/payment-link",
+   "read": "2026-12-24",
+   "what": "link"
+  },
+  {
+   "url": "https://www.dealpos.com/tour/electronic",
+   "read": "2026-12-24",
+   "what": "elec"
+  },
+  {
+   "url": "https://www.dealpos.com/tour/fruit-meat",
+   "read": "2026-12-24",
+   "what": "fresh"
+  },
+  {
+   "url": "https://www.dealpos.com/tour/building-material",
+   "read": "2026-12-24",
+   "what": "build"
+  },
+  {
+   "url": "https://www.dealpos.com/tour/customer-facing-display",
+   "read": "2026-12-24",
+   "what": "cfd"
+  },
+  {
+   "url": "https://www.capterra.com/p/164388/DealPOS/",
+   "read": "2026-12-24",
+   "what": "cap"
+  }
+ ],
+ "unconfirmed": [
+  "G2 page has no reviews",
+  "Play Store rating and downloads not shown in the copy read",
+  "Shift management, refunds, commission not found on own pages (Capterra lists commission management)"
+ ]
+}

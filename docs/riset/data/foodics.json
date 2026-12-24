@@ -1,0 +1,499 @@
+{
+ "name": "Foodics",
+ "country": "Saudi Arabia / MENA",
+ "segment": "F&B",
+ "platforms": [
+  "iPad/iPhone",
+  "Foodics One all-in-one device",
+  "Web console"
+ ],
+ "price": "UAE billed annually: Starter AED199/mo, Basic AED375/mo, Advanced AED556/mo. Global page (currency not shown): QSR 423/801/1,224; cloud kitchen 612/936; dine-in 1,183 per month billed monthly",
+ "price_source": "https://www.foodics.com/foodics-pricing-uae/",
+ "free_plan": "no",
+ "store_rating": "Capterra 3.6/8 reviews",
+ "slug": "foodics",
+ "features": {
+  "modifiers": [
+   "Y",
+   "Modifier cost report",
+   "https://help.foodics.com/hc/en-us/articles/14277282042396-Master-guide-on-Console-Reports-and-how-to-utilize-them"
+  ],
+  "item_note": [
+   "Y",
+   "Order notes",
+   "https://help.foodics.com/hc/en-us/articles/9221233608732-Comprehensive-Guide-to-Use-the-Waiter-App"
+  ],
+  "hold_order": [
+   "Y",
+   "Hold item",
+   "https://help.foodics.com/hc/en-us/articles/9221233608732-Comprehensive-Guide-to-Use-the-Waiter-App"
+  ],
+  "split_bill": [
+   "Y",
+   "Drag items between orders",
+   "https://help.foodics.com/hc/en-us/articles/9221233608732-Comprehensive-Guide-to-Use-the-Waiter-App"
+  ],
+  "split_payment": [
+   "Y",
+   "Partial and custom amount payments",
+   "https://help.foodics.com/hc/en-us/articles/4406613681554-Cashier-App-Settings"
+  ],
+  "discount_item": [
+   "Y",
+   "Per product",
+   "https://help.foodics.com/hc/en-us/articles/9221233608732-Comprehensive-Guide-to-Use-the-Waiter-App"
+  ],
+  "discount_order": [
+   "Y",
+   "Whole order; can require customer info",
+   "https://help.foodics.com/hc/en-us/articles/9221233608732-Comprehensive-Guide-to-Use-the-Waiter-App"
+  ],
+  "promo_auto": [
+   "Y",
+   "Automatic on selected items; Basic plan up in UAE",
+   "https://www.foodics.com/rms-features/"
+  ],
+  "voucher_coupon": [
+   "Y",
+   "Codes with tracking",
+   "https://www.foodics.com/rms-features/"
+  ],
+  "happy_hour": [
+   "Y",
+   "Timed events by day and hour",
+   "https://www.foodics.com/rms-features/"
+  ],
+  "tax": [
+   "Y",
+   "Tax reports",
+   "https://help.foodics.com/hc/en-us/articles/14277282042396-Master-guide-on-Console-Reports-and-how-to-utilize-them"
+  ],
+  "service_charge": [
+   "Y",
+   "Additional charges on order",
+   "https://help.foodics.com/hc/en-us/articles/9221233608732-Comprehensive-Guide-to-Use-the-Waiter-App"
+  ],
+  "rounding": [
+   "Y",
+   "Up/down/average, step setting",
+   "https://help.foodics.com/hc/en-us/articles/4406613681554-Cashier-App-Settings"
+  ],
+  "tips": [
+   "Y",
+   "Preset percentages",
+   "https://help.foodics.com/hc/en-us/articles/4406613681554-Cashier-App-Settings"
+  ],
+  "refund": [
+   "Y",
+   "Return window: none, limited minutes or unlimited",
+   "https://help.foodics.com/hc/en-us/articles/4406613681554-Cashier-App-Settings"
+  ],
+  "void_with_approval": [
+   "Y",
+   "Mandatory reason and customer info for void",
+   "https://help.foodics.com/hc/en-us/articles/4406613681554-Cashier-App-Settings"
+  ],
+  "customer_display": [
+   "Y",
+   "Customer display screen",
+   "https://www.foodics.com/foodics-pos-system-manage-your-restaurant-like-never-before/"
+  ],
+  "tempo_credit_sale": [
+   "Y",
+   "House accounts, pay at any branch",
+   "https://help.foodics.com/hc/en-us/articles/4408281561490-Enabling-House-Accounts-for-Customers"
+  ],
+  "customer_debt": [
+   "Y",
+   "House account balance",
+   "https://help.foodics.com/hc/en-us/articles/4408281561490-Enabling-House-Accounts-for-Customers"
+  ],
+  "multi_currency": [
+   "Y",
+   "Several tender currencies",
+   "https://help.foodics.com/hc/en-us/articles/4406613681554-Cashier-App-Settings"
+  ],
+  "delivery_order": [
+   "Y",
+   "Delivery zones",
+   "https://www.foodics.com/pricing/"
+  ],
+  "card_edc": [
+   "Y",
+   "Foodics Pay, Mada",
+   "https://www.foodics.com/rms-features/"
+  ],
+  "ewallet": [
+   "Y",
+   "Apple Pay",
+   "https://www.foodics.com/rms-features/"
+  ],
+  "gift_card": [
+   "Y",
+   "Track balances; dine-in/Basic up",
+   "https://www.foodics.com/rms-features/"
+  ],
+  "receipt_digital_wa": [
+   "A",
+   "\"Digital receipts\" add-on, channel not stated",
+   "https://www.foodics.com/foodics-pricing-uae/"
+  ],
+  "print_lan": [
+   "Y",
+   "Printer by IP address",
+   "https://help.foodics.com/hc/en-us/articles/9221233608732-Comprehensive-Guide-to-Use-the-Waiter-App"
+  ],
+  "kitchen_printer": [
+   "Y",
+   "Send to kitchen, auto after full payment",
+   "https://help.foodics.com/hc/en-us/articles/4406613681554-Cashier-App-Settings"
+  ],
+  "table_map": [
+   "Y",
+   "Seating chart",
+   "https://www.foodics.com/rms-features/"
+  ],
+  "table_qr_order": [
+   "Y",
+   "QR menu, pay at table: view, split and pay",
+   "https://www.foodics.com/foodics-pos-system-manage-your-restaurant-like-never-before/"
+  ],
+  "kds": [
+   "Y",
+   "Also speed-of-service report",
+   "https://www.foodics.com/pricing/"
+  ],
+  "waiter_app": [
+   "Y",
+   "PIN, order, split, pay",
+   "https://help.foodics.com/hc/en-us/articles/9221233608732-Comprehensive-Guide-to-Use-the-Waiter-App"
+  ],
+  "course_menu": [
+   "Y",
+   "Served-by-course sequencing",
+   "https://www.foodics.com/rms-features/"
+  ],
+  "recipe_bom": [
+   "Y",
+   "Ingredient deduction",
+   "https://www.foodics.com/rms-features/"
+  ],
+  "online_food_integration": [
+   "A",
+   "Aggregators via Deliverect, UrbanPiper, GrabTech",
+   "https://www.foodics.com/pricing/"
+  ],
+  "self_order_kiosk": [
+   "Y",
+   "Kiosk orders auto-close after KDS bump",
+   "https://help.foodics.com/hc/en-us/articles/4406613681554-Cashier-App-Settings"
+  ],
+  "stock_tracking": [
+   "A",
+   "Not in Starter",
+   "https://www.foodics.com/foodics-pricing-uae/"
+  ],
+  "low_stock_alert": [
+   "Y",
+   "Order recommendations",
+   "https://www.foodics.com/rms-features/"
+  ],
+  "stock_opname": [
+   "Y",
+   "Can be forced before end of day",
+   "https://help.foodics.com/hc/en-us/articles/4406613681554-Cashier-App-Settings"
+  ],
+  "purchase_order": [
+   "Y",
+   "With approval cycle",
+   "https://www.foodics.com/rms-features/"
+  ],
+  "supplier": [
+   "Y",
+   "Linked to products",
+   "https://www.foodics.com/rms-features/"
+  ],
+  "stock_transfer": [
+   "Y",
+   "Branch, warehouse, central kitchen",
+   "https://www.foodics.com/rms-features/"
+  ],
+  "multi_warehouse": [
+   "Y",
+   "Warehouse management",
+   "https://www.foodics.com/rms-features/"
+  ],
+  "cogs_fifo_avg": [
+   "Y",
+   "Cost and cost-adjustment history reports",
+   "https://help.foodics.com/hc/en-us/articles/14277282042396-Master-guide-on-Console-Reports-and-how-to-utilize-them"
+  ],
+  "production": [
+   "Y",
+   "Producing items",
+   "https://www.foodics.com/rms-features/"
+  ],
+  "waste": [
+   "Y",
+   "Quantity adjustment for waste/expiry",
+   "https://www.foodics.com/rms-features/"
+  ],
+  "stock_card": [
+   "Y",
+   "Inventory history report",
+   "https://help.foodics.com/hc/en-us/articles/14277282042396-Master-guide-on-Console-Reports-and-how-to-utilize-them"
+  ],
+  "central_kitchen": [
+   "Y",
+   "Transfers with central kitchen",
+   "https://www.foodics.com/rms-features/"
+  ],
+  "crm_customer": [
+   "Y",
+   "Several addresses, history",
+   "https://www.foodics.com/rms-features/"
+  ],
+  "loyalty_points": [
+   "A",
+   "Points or punch card; Advanced or add-on in UAE",
+   "https://www.foodics.com/foodics-pricing-uae/"
+  ],
+  "roles_permissions": [
+   "Y",
+   "By authority",
+   "https://www.foodics.com/rms-features/"
+  ],
+  "pin_login": [
+   "Y",
+   "Waiter app PIN",
+   "https://help.foodics.com/hc/en-us/articles/9221233608732-Comprehensive-Guide-to-Use-the-Waiter-App"
+  ],
+  "shift_cash": [
+   "Y",
+   "Tills, drawer operations, single-till mode",
+   "https://help.foodics.com/hc/en-us/articles/4406613681554-Cashier-App-Settings"
+  ],
+  "attendance": [
+   "Y",
+   "Shifts report",
+   "https://help.foodics.com/hc/en-us/articles/14277282042396-Master-guide-on-Console-Reports-and-how-to-utilize-them"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "General, branch, inventory",
+   "https://help.foodics.com/hc/en-us/articles/14277282042396-Master-guide-on-Console-Reports-and-how-to-utilize-them"
+  ],
+  "sales_report": [
+   "Y",
+   "By staff, product, table, hour",
+   "https://www.foodics.com/rms-features/"
+  ],
+  "product_report": [
+   "Y",
+   "Menu engineering",
+   "https://www.foodics.com/rms-features/"
+  ],
+  "shift_report": [
+   "Y",
+   "Shifts and tills",
+   "https://help.foodics.com/hc/en-us/articles/14277282042396-Master-guide-on-Console-Reports-and-how-to-utilize-them"
+  ],
+  "hourly_report": [
+   "Y",
+   "By hour",
+   "https://www.foodics.com/rms-features/"
+  ],
+  "export_report": [
+   "Y",
+   "Order export",
+   "https://help.foodics.com/hc/en-us/articles/14277282042396-Master-guide-on-Console-Reports-and-how-to-utilize-them"
+  ],
+  "tax_report": [
+   "Y",
+   "Taxes",
+   "https://help.foodics.com/hc/en-us/articles/14277282042396-Master-guide-on-Console-Reports-and-how-to-utilize-them"
+  ],
+  "settlement_report": [
+   "Y",
+   "Pay payouts guide",
+   "https://help.foodics.com/hc/en-us/articles/14277282042396-Master-guide-on-Console-Reports-and-how-to-utilize-them"
+  ],
+  "balance_sheet_accounting": [
+   "A",
+   "Accounting and HR module from Basic",
+   "https://www.foodics.com/pricing/"
+  ],
+  "multi_outlet": [
+   "Y",
+   "Branches",
+   "https://www.foodics.com/rms-features/"
+  ],
+  "central_product": [
+   "Y",
+   "Menu management",
+   "https://www.foodics.com/pricing/"
+  ],
+  "online_store": [
+   "A",
+   "Online web/app creation",
+   "https://www.foodics.com/pricing/"
+  ],
+  "open_api": [
+   "A",
+   "Advanced or add-on",
+   "https://www.foodics.com/foodics-pricing-uae/"
+  ],
+  "multi_language": [
+   "Y",
+   "English and Arabic",
+   "https://www.foodics.com/foodics-pos-system-manage-your-restaurant-like-never-before/"
+  ],
+  "multi_device_sync": [
+   "Y",
+   "Auto sync at start of day",
+   "https://help.foodics.com/hc/en-us/articles/4406613681554-Cashier-App-Settings"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Menu engineering matrix",
+   "note": "Rates each item on popularity and profit",
+   "url": "https://www.foodics.com/rms-features/"
+  },
+  {
+   "name": "Forced stock count before end of day",
+   "note": "Branch cannot close without count",
+   "url": "https://help.foodics.com/hc/en-us/articles/4406613681554-Cashier-App-Settings"
+  },
+  {
+   "name": "Approval cycles for purchase and transfer",
+   "note": "Internal approvals",
+   "url": "https://www.foodics.com/rms-features/"
+  },
+  {
+   "name": "Mandatory void reason and customer data",
+   "note": "Fraud control",
+   "url": "https://help.foodics.com/hc/en-us/articles/4406613681554-Cashier-App-Settings"
+  },
+  {
+   "name": "Speed of service report",
+   "note": "Kitchen time analysis",
+   "url": "https://help.foodics.com/hc/en-us/articles/14277282042396-Master-guide-on-Console-Reports-and-how-to-utilize-them"
+  },
+  {
+   "name": "Multi-brand cloud kitchen",
+   "note": "Several brands on one POS",
+   "url": "https://www.foodics.com/pricing/"
+  },
+  {
+   "name": "Call centre orders",
+   "note": "Call-centre activity report",
+   "url": "https://www.foodics.com/rms-features/"
+  },
+  {
+   "name": "Block sale of out-of-stock products",
+   "note": "Toggle",
+   "url": "https://help.foodics.com/hc/en-us/articles/4406613681554-Cashier-App-Settings"
+  },
+  {
+   "name": "Auto logout for idle cashier",
+   "note": "Minutes setting",
+   "url": "https://help.foodics.com/hc/en-us/articles/4406613681554-Cashier-App-Settings"
+  },
+  {
+   "name": "Return window setting",
+   "note": "Limits refunds by time",
+   "url": "https://help.foodics.com/hc/en-us/articles/4406613681554-Cashier-App-Settings"
+  },
+  {
+   "name": "Preset cash denominations",
+   "note": "Quick tender buttons",
+   "url": "https://help.foodics.com/hc/en-us/articles/4406613681554-Cashier-App-Settings"
+  },
+  {
+   "name": "Pay at table by QR",
+   "note": "Guest views, splits and pays alone",
+   "url": "https://www.foodics.com/foodics-pos-system-manage-your-restaurant-like-never-before/"
+  },
+  {
+   "name": "Notifier",
+   "note": "Alerts module on Advanced",
+   "url": "https://www.foodics.com/pricing/"
+  },
+  {
+   "name": "Automatic end-of-day prints",
+   "note": "Product mix and till summary",
+   "url": "https://help.foodics.com/hc/en-us/articles/4406613681554-Cashier-App-Settings"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Support tickets unresolved for months",
+   "url": "https://www.capterra.com/p/157590/Foodics/reviews/"
+  },
+  {
+   "theme": "Promised integrations unfinished",
+   "url": "https://www.capterra.com/p/157590/Foodics/reviews/"
+  },
+  {
+   "theme": "Bugs after updates",
+   "url": "https://www.capterra.com/p/157590/Foodics/reviews/"
+  },
+  {
+   "theme": "Overpriced; weak inventory; iPad only",
+   "url": "https://www.capterra.com/p/157590/Foodics/reviews/"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.foodics.com/pricing/",
+   "read": "2026-12-24",
+   "what": "pricing"
+  },
+  {
+   "url": "https://www.foodics.com/foodics-pricing-uae/",
+   "read": "2026-12-24",
+   "what": "UAE pricing"
+  },
+  {
+   "url": "https://www.foodics.com/rms-features/",
+   "read": "2026-12-24",
+   "what": "features"
+  },
+  {
+   "url": "https://help.foodics.com/hc/en-us/articles/4406613681554-Cashier-App-Settings",
+   "read": "2026-12-24",
+   "what": "cashier settings"
+  },
+  {
+   "url": "https://help.foodics.com/hc/en-us/articles/9221233608732-Comprehensive-Guide-to-Use-the-Waiter-App",
+   "read": "2026-12-24",
+   "what": "waiter app"
+  },
+  {
+   "url": "https://help.foodics.com/hc/en-us/articles/14277282042396-Master-guide-on-Console-Reports-and-how-to-utilize-them",
+   "read": "2026-12-24",
+   "what": "reports index"
+  },
+  {
+   "url": "https://help.foodics.com/hc/en-us/articles/4408281561490-Enabling-House-Accounts-for-Customers",
+   "read": "2026-12-24",
+   "what": "house accounts"
+  },
+  {
+   "url": "https://www.foodics.com/foodics-pos-system-manage-your-restaurant-like-never-before/",
+   "read": "2026-12-24",
+   "what": "device overview"
+  },
+  {
+   "url": "https://www.capterra.com/p/157590/Foodics/reviews/",
+   "read": "2026-12-24",
+   "what": "Capterra"
+  }
+ ],
+ "unconfirmed": [
+  "Offline mode: not mentioned on pages read",
+  "Currency on global pricing page not shown",
+  "Country/HQ field is general knowledge, not read on a page"
+ ]
+}

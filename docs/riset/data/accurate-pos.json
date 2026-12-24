@@ -1,0 +1,394 @@
+{
+ "name": "Accurate POS",
+ "slug": "accurate-pos",
+ "country": "Indonesia",
+ "segment": "semua (F&B & retail, terhubung Accurate Online)",
+ "platforms": [
+  "Android"
+ ],
+ "price": "Base Rp222.000/month incl. 11% VAT (1 database, 1 user, 1 outlet). Add-ons per month: extra outlet Rp222.000, extra device Rp22.200, table management Rp55.500, back office user Rp22.200, food delivery from Rp25.000; KDS (beta) and QR self order free.",
+ "price_source": "https://accurate.id/pos/harga/",
+ "free_plan": "no; 30-day trial",
+ "store_rating": "Play Store listing not found/read",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "saved offline, synced later",
+   "https://accurate.id/pos/"
+  ],
+  "barcode_scan": [
+   "Y",
+   "shows product barcodes",
+   "https://accurate.id/pos/fitur/kelola-stok/"
+  ],
+  "variants": [
+   "Y",
+   "size/colour/flavour with stock per variant",
+   "https://accurate.id/pos/fitur/penjualan/"
+  ],
+  "modifiers": [
+   "Y",
+   "toppings, spice level",
+   "https://accurate.id/pos/fitur/penjualan/"
+  ],
+  "bundles": [
+   "Y",
+   "group/bundle",
+   "https://accurate.id/pos/fitur/kelola-stok/"
+  ],
+  "item_note": [
+   "Y",
+   "order notes",
+   "https://accurate.id/pos/fitur/food-delivery-service/"
+  ],
+  "hold_order": [
+   "Y",
+   "open bill and drafts",
+   "https://accurate.id/pos/fitur/penjualan/"
+  ],
+  "split_bill": [
+   "Y",
+   "split by portion",
+   "https://accurate.id/pos/fitur/penjualan/"
+  ],
+  "merge_bill": [
+   "Y",
+   "merge",
+   "https://accurate.id/pos/fitur/penjualan/"
+  ],
+  "split_payment": [
+   "Y",
+   "several methods in one sale",
+   "https://accurate.id/pos/fitur/pembayaran"
+  ],
+  "discount_item": [
+   "Y",
+   "per item",
+   "https://accurate.id/pos/fitur/penjualan/"
+  ],
+  "discount_order": [
+   "Y",
+   "percent or total",
+   "https://accurate.id/pos/fitur/penjualan/"
+  ],
+  "promo_auto": [
+   "Y",
+   "add-on deals (tebus murah), flash sale, B1G1",
+   "https://accurate.id/pos/fitur/penjualan/"
+  ],
+  "multi_price_tier": [
+   "Y",
+   "price and service charge per sale type",
+   "https://accurate.id/pos/fitur/penjualan/"
+  ],
+  "tax": [
+   "Y",
+   "tax on sale",
+   "https://accurate.id/pos/fitur/penjualan/"
+  ],
+  "service_charge": [
+   "Y",
+   "per sale type",
+   "https://accurate.id/pos/fitur/penjualan/"
+  ],
+  "refund": [
+   "Y",
+   "sales returns reflected in reports",
+   "https://accurate.id/pos/fitur/penjualan/"
+  ],
+  "void_with_approval": [
+   "Y",
+   "voids, big discounts, refunds restricted to supervisor",
+   "https://accurate.id/pos/fitur/management-karyawan/"
+  ],
+  "tempo_credit_sale": [
+   "Y",
+   "pay later receivables",
+   "https://accurate.id/pos/fitur/pembayaran"
+  ],
+  "quotation": [
+   "Y",
+   "flow from quotation to invoice to delivery",
+   "https://accurate.id/pos/fitur/"
+  ],
+  "delivery_order": [
+   "Y",
+   "part of the sales flow",
+   "https://accurate.id/pos/fitur/"
+  ],
+  "cash": [
+   "Y",
+   "cash",
+   "https://accurate.id/pos/fitur/pembayaran"
+  ],
+  "qris_static": [
+   "Y",
+   "QRIS (type not stated)",
+   "https://accurate.id/pos/fitur/pembayaran"
+  ],
+  "card_edc": [
+   "Y",
+   "BCA EDC integration",
+   "https://accurate.id/pos/fitur/pembayaran"
+  ],
+  "ewallet": [
+   "Y",
+   "OVO, GoPay, DANA, ShopeePay",
+   "https://accurate.id/pos/fitur/pembayaran"
+  ],
+  "bank_transfer": [
+   "Y",
+   "transfer",
+   "https://accurate.id/pos/fitur/pembayaran"
+  ],
+  "print_bluetooth": [
+   "Y",
+   "Bluetooth",
+   "https://accurate.id/pos/"
+  ],
+  "print_lan": [
+   "Y",
+   "WiFi/LAN",
+   "https://accurate.id/pos/"
+  ],
+  "kitchen_printer": [
+   "Y",
+   "multi printer routing to kitchen/warehouse; order labels",
+   "https://accurate.id/pos/fitur/"
+  ],
+  "table_map": [
+   "A",
+   "Rp55.500/month; status, move, merge, duration",
+   "https://accurate.id/pos/fitur/table-management/"
+  ],
+  "table_qr_order": [
+   "A",
+   "free but needs table management add-on; pay by QRIS or at cashier",
+   "https://accurate.id/pos/fitur/qr-self-order/"
+  ],
+  "kds": [
+   "Y",
+   "free, beta",
+   "https://accurate.id/pos/harga/"
+  ],
+  "reservation": [
+   "A",
+   "waiting list and reservations in table add-on",
+   "https://accurate.id/pos/fitur/table-management/"
+  ],
+  "online_food_integration": [
+   "A",
+   "GoFood, GrabFood, ShopeeFood, GrabMart; quota shared by outlets",
+   "https://accurate.id/pos/fitur/food-delivery-service/"
+  ],
+  "stock_tracking": [
+   "Y",
+   "real time",
+   "https://accurate.id/pos/fitur/kelola-stok/"
+  ],
+  "low_stock_alert": [
+   "Y",
+   "minimum stock",
+   "https://accurate.id/pos/fitur/kelola-stok/"
+  ],
+  "stock_opname": [
+   "N",
+   "must be done in Accurate Online",
+   "https://accurate.id/pos/fitur/kelola-stok/"
+  ],
+  "stock_transfer": [
+   "N",
+   "must be done in Accurate Online",
+   "https://accurate.id/pos/fitur/kelola-stok/"
+  ],
+  "batch_expiry": [
+   "Y",
+   "production number/expiry",
+   "https://accurate.id/pos/fitur/kelola-stok/"
+  ],
+  "serial_imei": [
+   "Y",
+   "serial number",
+   "https://accurate.id/pos/fitur/kelola-stok/"
+  ],
+  "multi_unit": [
+   "Y",
+   "multi unit with decimals",
+   "https://accurate.id/pos/fitur/kelola-stok/"
+  ],
+  "crm_customer": [
+   "Y",
+   "customer database and preferences",
+   "https://accurate.id/aplikasi-kasir/mengenal-fitur-accurate-pos/"
+  ],
+  "loyalty_points": [
+   "Y",
+   "points and rewards; also via Bliss app",
+   "https://accurate.id/pos/fitur/penjualan/"
+  ],
+  "roles_permissions": [
+   "Y",
+   "per role, per outlet, per device",
+   "https://accurate.id/pos/fitur/management-karyawan/"
+  ],
+  "pin_login": [
+   "Y",
+   "personal PIN",
+   "https://accurate.id/pos/fitur/management-karyawan/"
+  ],
+  "shift_cash": [
+   "Y",
+   "opening cash, shift close",
+   "https://accurate.id/pos/fitur/management-karyawan/"
+  ],
+  "schedule": [
+   "Y",
+   "shift scheduling",
+   "https://accurate.id/pos/fitur/management-karyawan/"
+  ],
+  "expense_tracking": [
+   "Y",
+   "daily expenses per outlet",
+   "https://accurate.id/pos/fitur/"
+  ],
+  "profit_loss": [
+   "N",
+   "full statements only in Accurate Online",
+   "https://accurate.id/pos/fitur/laporan-keuangan/"
+  ],
+  "balance_sheet_accounting": [
+   "N",
+   "only in Accurate Online (integrated)",
+   "https://accurate.id/pos/fitur/laporan-keuangan/"
+  ],
+  "sales_report": [
+   "Y",
+   "daily, by period, by payment method",
+   "https://accurate.id/pos/fitur/laporan-keuangan/"
+  ],
+  "product_report": [
+   "Y",
+   "best sellers",
+   "https://accurate.id/pos/fitur/laporan-keuangan/"
+  ],
+  "shift_report": [
+   "Y",
+   "cashier shift, voided transactions",
+   "https://accurate.id/pos/fitur/laporan-keuangan/"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "per outlet or combined",
+   "https://accurate.id/pos/fitur/multi-outlet/"
+  ],
+  "multi_outlet": [
+   "A",
+   "Rp222.000/month per extra outlet",
+   "https://accurate.id/pos/harga/"
+  ],
+  "multi_device_sync": [
+   "A",
+   "Rp22.200/month per device",
+   "https://accurate.id/pos/harga/"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Payment difference handling",
+   "note": "reconciles food-platform payout vs POS amount",
+   "url": "https://accurate.id/pos/fitur/food-delivery-service/"
+  },
+  {
+   "name": "Bulk table QR PDF",
+   "note": "print QR codes for many tables at once",
+   "url": "https://accurate.id/pos/fitur/qr-self-order/"
+  },
+  {
+   "name": "Menu and outlet mapping",
+   "note": "keeps price and availability aligned with delivery apps",
+   "url": "https://accurate.id/pos/fitur/food-delivery-service/"
+  },
+  {
+   "name": "Order labels",
+   "note": "automatic label print for prep staff",
+   "url": "https://accurate.id/pos/fitur/penjualan/"
+  },
+  {
+   "name": "Branded order page",
+   "note": "logo, banner, theme colour for self-order",
+   "url": "https://accurate.id/pos/fitur/qr-self-order/"
+  }
+ ],
+ "complaints": [],
+ "sources": [
+  {
+   "url": "https://accurate.id/pos/harga/",
+   "read": "2026-12-24",
+   "what": "harga"
+  },
+  {
+   "url": "https://accurate.id/pos/",
+   "read": "2026-12-24",
+   "what": "home"
+  },
+  {
+   "url": "https://accurate.id/pos/fitur/penjualan/",
+   "read": "2026-12-24",
+   "what": "jual"
+  },
+  {
+   "url": "https://accurate.id/pos/fitur/pembayaran",
+   "read": "2026-12-24",
+   "what": "bayar"
+  },
+  {
+   "url": "https://accurate.id/pos/fitur/kelola-stok/",
+   "read": "2026-12-24",
+   "what": "stok"
+  },
+  {
+   "url": "https://accurate.id/pos/fitur/food-delivery-service/",
+   "read": "2026-12-24",
+   "what": "fds"
+  },
+  {
+   "url": "https://accurate.id/pos/fitur/management-karyawan/",
+   "read": "2026-12-24",
+   "what": "kar"
+  },
+  {
+   "url": "https://accurate.id/pos/fitur/laporan-keuangan/",
+   "read": "2026-12-24",
+   "what": "lap"
+  },
+  {
+   "url": "https://accurate.id/pos/fitur/qr-self-order/",
+   "read": "2026-12-24",
+   "what": "qr"
+  },
+  {
+   "url": "https://accurate.id/pos/fitur/table-management/",
+   "read": "2026-12-24",
+   "what": "meja"
+  },
+  {
+   "url": "https://accurate.id/pos/fitur/multi-outlet/",
+   "read": "2026-12-24",
+   "what": "multi"
+  },
+  {
+   "url": "https://accurate.id/pos/fitur/",
+   "read": "2026-12-24",
+   "what": "fitur"
+  },
+  {
+   "url": "https://accurate.id/aplikasi-kasir/mengenal-fitur-accurate-pos/",
+   "read": "2026-12-24",
+   "what": "art"
+  }
+ ],
+ "unconfirmed": [
+  "No user reviews found (G2 page for CPSSoft is empty)",
+  "Platform list not stated beyond page title 'Android'"
+ ]
+}

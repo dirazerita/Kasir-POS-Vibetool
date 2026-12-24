@@ -1,0 +1,435 @@
+{
+ "name": "Vyapar",
+ "country": "India",
+ "segment": "retail, grosir, UMKM (invoice + akuntansi)",
+ "platforms": [
+  "Android",
+  "iOS",
+  "Windows",
+  "Mac"
+ ],
+ "price": "Per year - Mobile: Silver INR699, Gold INR799, Retail Pro INR2,099. Desktop: Silver INR3,799, Gold INR4,099, Retail Pro INR8,999 (other pages show different monthly figures: 308/833 per month)",
+ "price_source": "https://vyaparapp.in/free/billing-software-for-retail-shop",
+ "free_plan": "yes - mobile, lifetime, 1 firm, limited; desktop 7-day trial",
+ "store_rating": "4.8; ~189-197K reviews; 10M+ downloads. Capterra 4.3/185",
+ "slug": "vyapar",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "Billing, scan and print offline on desktop and mobile",
+   "https://vyaparapp.in/free/billing-software-for-retail-shop/jewellery-shop"
+  ],
+  "barcode_scan": [
+   "Y",
+   "USB/Bluetooth",
+   "https://vyaparapp.in/free/pos-billing-software"
+  ],
+  "discount_item": [
+   "Y",
+   "Automatic calculation",
+   "https://vyaparapp.in/free/pos-billing-software"
+  ],
+  "discount_order": [
+   "Y",
+   "Discounts",
+   "https://vyaparapp.in/free/billing-software-for-retail-shop"
+  ],
+  "multi_price_tier": [
+   "Y",
+   "Retail and wholesale price, chosen by customer",
+   "https://vyaparapp.in/free/billing-software-for-retail-shop"
+  ],
+  "wholesale_qty_price": [
+   "Y",
+   "Wholesale price per item (by party)",
+   "https://vyaparapp.in/free/billing-software-for-retail-shop"
+  ],
+  "tax": [
+   "Y",
+   "GST/HSN",
+   "https://vyaparapp.in/free/pos-billing-software"
+  ],
+  "refund": [
+   "Y",
+   "Returns and credit notes",
+   "https://vyaparapp.in/free/billing-software-for-retail-shop"
+  ],
+  "exchange": [
+   "Y",
+   "Old-gold exchange by weight/purity",
+   "https://vyaparapp.in/free/billing-software-for-retail-shop/jewellery-shop"
+  ],
+  "tempo_credit_sale": [
+   "Y",
+   "Credit sales with partial payment",
+   "https://vyaparapp.in/free/billing-software-for-retail-shop"
+  ],
+  "deposit_dp": [
+   "Y",
+   "Advance payment tracking",
+   "https://vyaparapp.in/manufacturing"
+  ],
+  "quotation": [
+   "S",
+   "Only a web quotation tool linked, in-app not confirmed",
+   "https://vyaparapp.in/free/billing-software-for-retail-shop"
+  ],
+  "delivery_order": [
+   "Y",
+   "Delivery challan, convert to invoice",
+   "https://vyaparapp.in/manufacturing"
+  ],
+  "sales_by_weight_scale": [
+   "A",
+   "Scale integration in Retail Pro",
+   "https://vyaparapp.in/free/pos-billing-software"
+  ],
+  "cash": [
+   "Y",
+   "Yes",
+   "https://vyaparapp.in/free/billing-software-for-retail-shop"
+  ],
+  "ewallet": [
+   "Y",
+   "UPI and wallets",
+   "https://vyaparapp.in/free/billing-software-for-retail-shop"
+  ],
+  "card_edc": [
+   "Y",
+   "Card mode; Vyapar POS & Payments in Retail Pro",
+   "https://vyaparapp.in/free/billing-software-for-retail-shop"
+  ],
+  "receipt_digital_wa": [
+   "A",
+   "WhatsApp integration in Gold",
+   "https://vyaparapp.in/free/pos-billing-software"
+  ],
+  "receipt_custom": [
+   "Y",
+   "Logo, formats",
+   "https://play.google.com/store/apps/details?id=in.android.vyapar&hl=en"
+  ],
+  "print_bluetooth": [
+   "Y",
+   "2-4 inch thermal",
+   "https://vyaparapp.in/free/pos-billing-software"
+  ],
+  "print_usb": [
+   "Y",
+   "By cable",
+   "https://vyaparapp.in/free/pos-billing-software"
+  ],
+  "print_lan": [
+   "Y",
+   "Wi-Fi",
+   "https://vyaparapp.in/free/pos-billing-software"
+  ],
+  "cash_drawer": [
+   "Y",
+   "Supported",
+   "https://vyaparapp.in/free/pos-billing-software"
+  ],
+  "label_barcode_print": [
+   "A",
+   "Barcode generation in Retail Pro",
+   "https://vyaparapp.in/free/pos-billing-software"
+  ],
+  "stock_tracking": [
+   "Y",
+   "Auto deduct",
+   "https://vyaparapp.in/free/pos-billing-software"
+  ],
+  "low_stock_alert": [
+   "A",
+   "Listed under Gold",
+   "https://vyaparapp.in/free/pos-billing-software"
+  ],
+  "purchase_order": [
+   "Y",
+   "Sent by WhatsApp",
+   "https://vyaparapp.in/manufacturing"
+  ],
+  "supplier": [
+   "Y",
+   "Profiles, dues",
+   "https://vyaparapp.in/free/billing-software-for-retail-shop"
+  ],
+  "stock_transfer": [
+   "A",
+   "Godown and transfer in Pro",
+   "https://vyaparapp.in/manufacturing"
+  ],
+  "multi_warehouse": [
+   "A",
+   "Godowns in Pro",
+   "https://vyaparapp.in/manufacturing"
+  ],
+  "batch_expiry": [
+   "Y",
+   "Batch with advance alerts",
+   "https://vyaparapp.in/free/pos-billing-software"
+  ],
+  "production": [
+   "A",
+   "BOM manufacturing, Pro",
+   "https://vyaparapp.in/manufacturing"
+  ],
+  "recipe_bom": [
+   "A",
+   "Raw materials per product",
+   "https://vyaparapp.in/manufacturing"
+  ],
+  "waste": [
+   "Y",
+   "Scrap/wastage records",
+   "https://vyaparapp.in/manufacturing"
+  ],
+  "cogs_fifo_avg": [
+   "Y",
+   "Cost per finished good; user says no cost averaging",
+   "https://vyaparapp.in/manufacturing"
+  ],
+  "import_export_excel": [
+   "A",
+   "Import items/parties, Tally export",
+   "https://vyaparapp.in/free/pos-billing-software"
+  ],
+  "crm_customer": [
+   "Y",
+   "Party profiles",
+   "https://vyaparapp.in/manufacturing"
+  ],
+  "loyalty_points": [
+   "Y",
+   "Earn/redeem rules",
+   "https://vyaparapp.in/free/pos-billing-software"
+  ],
+  "marketing_broadcast": [
+   "A",
+   "WhatsApp greetings/offers",
+   "https://vyaparapp.in/free/billing-software-for-retail-shop/jewellery-shop"
+  ],
+  "customer_debt": [
+   "A",
+   "Credit limits in Gold; bulk reminders",
+   "https://vyaparapp.in/free/billing-software-for-retail-shop"
+  ],
+  "roles_permissions": [
+   "Y",
+   "Multi-user",
+   "https://vyaparapp.in/manufacturing"
+  ],
+  "activity_log": [
+   "Y",
+   "Audit trail, user activity",
+   "https://vyaparapp.in/manufacturing"
+  ],
+  "expense_tracking": [
+   "Y",
+   "Categories",
+   "https://play.google.com/store/apps/details?id=in.android.vyapar&hl=en"
+  ],
+  "profit_loss": [
+   "Y",
+   "Also per bill and per party",
+   "https://vyaparapp.in/free/pos-billing-software"
+  ],
+  "balance_sheet_accounting": [
+   "Y",
+   "Balance sheet, trial balance, fixed assets with depreciation",
+   "https://vyaparapp.in/manufacturing"
+  ],
+  "debt_payable": [
+   "Y",
+   "Supplier dues",
+   "https://vyaparapp.in/free/billing-software-for-retail-shop"
+  ],
+  "tax_report": [
+   "Y",
+   "GSTR-1, 2, 3B, JSON",
+   "https://vyaparapp.in/manufacturing"
+  ],
+  "invoice": [
+   "Y",
+   "E-invoice, e-way bill",
+   "https://vyaparapp.in/free/billing-software-for-retail-shop"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "Cash, sales, receivables",
+   "https://vyaparapp.in/manufacturing"
+  ],
+  "sales_report": [
+   "Y",
+   "Sales, margin",
+   "https://vyaparapp.in/free/pos-billing-software"
+  ],
+  "product_report": [
+   "Y",
+   "Item movement",
+   "https://vyaparapp.in/free/pos-billing-software"
+  ],
+  "multi_outlet": [
+   "Y",
+   "One dashboard; firms capped by plan",
+   "https://vyaparapp.in/free/pos-billing-software"
+  ],
+  "online_store": [
+   "A",
+   "Pro/Platinum",
+   "https://vyaparapp.in/free/billing-software-for-retail-shop"
+  ],
+  "multi_device_sync": [
+   "A",
+   "Silver up",
+   "https://vyaparapp.in/free/billing-software-for-retail-shop"
+  ],
+  "data_backup": [
+   "Y",
+   "Automatic cloud or local",
+   "https://vyaparapp.in/free/billing-software-for-retail-shop"
+  ],
+  "multi_unit": [
+   "S",
+   "Secondary units exist; user complains of decimals",
+   "https://play.google.com/store/apps/details?id=in.android.vyapar&hl=en"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Scheduled debt reminders on WhatsApp/SMS",
+   "note": "Bulk, before or after due date, with invoice detail",
+   "url": "https://vyaparapp.in/free/billing-software-for-retail-shop"
+  },
+  {
+   "name": "Party statement sharing",
+   "note": "Customer ledger sent by link/WhatsApp",
+   "url": "https://vyaparapp.in/manufacturing"
+  },
+  {
+   "name": "OCR for purchase bills",
+   "note": "Retail Pro/Gold",
+   "url": "https://vyaparapp.in/free/pos-billing-software"
+  },
+  {
+   "name": "Service reminders",
+   "note": "Remind customers of next service",
+   "url": "https://vyaparapp.in/free/pos-billing-software"
+  },
+  {
+   "name": "Fixed assets with depreciation",
+   "note": "Asset register",
+   "url": "https://vyaparapp.in/manufacturing"
+  },
+  {
+   "name": "Accountant access",
+   "note": "Separate login for accountant",
+   "url": "https://vyaparapp.in/free/pos-billing-software"
+  },
+  {
+   "name": "Multi-business in one app",
+   "note": "1/3/5/unlimited firms",
+   "url": "https://vyaparapp.in/free/billing-software-for-retail-shop"
+  },
+  {
+   "name": "Job-work orders",
+   "note": "Artisan material issued, wastage, labour",
+   "url": "https://vyaparapp.in/free/billing-software-for-retail-shop/jewellery-shop"
+  },
+  {
+   "name": "Daily price rate update",
+   "note": "Gold rate reprices all stock",
+   "url": "https://vyaparapp.in/free/billing-software-for-retail-shop/jewellery-shop"
+  },
+  {
+   "name": "Item custom fields",
+   "note": "Any extra attribute",
+   "url": "https://vyaparapp.in/free/pos-billing-software"
+  },
+  {
+   "name": "E-way bill and e-invoice",
+   "note": "Government filing",
+   "url": "https://vyaparapp.in/free/billing-software-for-retail-shop"
+  },
+  {
+   "name": "Billwise and customerwise profit",
+   "note": "Margin per invoice and per customer",
+   "url": "https://vyaparapp.in/free/pos-billing-software"
+  },
+  {
+   "name": "Greeting/offer card maker",
+   "note": "Marketing through WhatsApp",
+   "url": "https://vyaparapp.in/free/billing-software-for-retail-shop/jewellery-shop"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Support slow or unreachable even for paying users",
+   "url": "https://www.capterra.com/p/180579/Vyapar/reviews/"
+  },
+  {
+   "theme": "Data loss or mismatch at year end; stock/payment mismatch errors",
+   "url": "https://www.capterra.com/p/180579/Vyapar/reviews/"
+  },
+  {
+   "theme": "App slows or freezes after update",
+   "url": "https://www.capterra.com/p/180579/Vyapar/reviews/"
+  },
+  {
+   "theme": "WhatsApp invoice arrives empty",
+   "url": "https://www.capterra.com/p/180579/Vyapar/reviews/"
+  },
+  {
+   "theme": "Split cash+online payment not correct in reports",
+   "url": "https://play.google.com/store/apps/details?id=in.android.vyapar&hl=en"
+  },
+  {
+   "theme": "Yearly price rises and more features locked",
+   "url": "https://www.capterra.com/p/180579/Vyapar/reviews/"
+  },
+  {
+   "theme": "No serial/IMEI, cost averaging or journal adjustments",
+   "url": "https://www.capterra.com/p/180579/Vyapar/reviews/"
+  },
+  {
+   "theme": "Unit conversion shows long decimals",
+   "url": "https://play.google.com/store/apps/details?id=in.android.vyapar&hl=en"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://vyaparapp.in/free/pos-billing-software",
+   "read": "2026-12-24",
+   "what": "POS billing page"
+  },
+  {
+   "url": "https://vyaparapp.in/free/billing-software-for-retail-shop",
+   "read": "2026-12-24",
+   "what": "retail page with prices"
+  },
+  {
+   "url": "https://vyaparapp.in/manufacturing",
+   "read": "2026-12-24",
+   "what": "manufacturing page"
+  },
+  {
+   "url": "https://vyaparapp.in/free/billing-software-for-retail-shop/jewellery-shop",
+   "read": "2026-12-24",
+   "what": "jewellery page"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=in.android.vyapar&hl=en",
+   "read": "2026-12-24",
+   "what": "Play Store"
+  },
+  {
+   "url": "https://www.capterra.com/p/180579/Vyapar/reviews/",
+   "read": "2026-12-24",
+   "what": "Capterra"
+  }
+ ],
+ "unconfirmed": [
+  "Conflicting plan contents and prices between Vyapar's own pages",
+  "Country/HQ field is general knowledge, not read on a page"
+ ]
+}

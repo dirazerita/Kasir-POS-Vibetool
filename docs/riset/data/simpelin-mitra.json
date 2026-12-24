@@ -1,0 +1,118 @@
+{
+ "name": "Simpelin Mitra",
+ "slug": "simpelin-mitra",
+ "country": "Indonesia",
+ "segment": "jasa (laundry)",
+ "platforms": [
+  "iOS/iPadOS"
+ ],
+ "price": "Free download; fees not listed.",
+ "price_source": "https://apps.apple.com/id/app/simpelin-mitra/id6443870322",
+ "free_plan": "free download, limits not stated",
+ "store_rating": "App Store 2.7 (19 ratings). Play Store not read.",
+ "features": {
+  "cash": [
+   "Y",
+   "cash and non-cash",
+   "https://apps.apple.com/id/app/simpelin-mitra/id6443870322"
+  ],
+  "receipt_digital_wa": [
+   "Y",
+   "WhatsApp receipt and notifications",
+   "https://apps.apple.com/id/app/simpelin-mitra/id6443870322"
+  ],
+  "crm_customer": [
+   "Y",
+   "customer data",
+   "https://apps.apple.com/id/app/simpelin-mitra/id6443870322"
+  ],
+  "store_credit": [
+   "Y",
+   "customer deposits",
+   "https://apps.apple.com/id/app/simpelin-mitra/id6443870322"
+  ],
+  "roles_permissions": [
+   "Y",
+   "staff management (rights not detailed)",
+   "https://apps.apple.com/id/app/simpelin-mitra/id6443870322"
+  ],
+  "expense_tracking": [
+   "Y",
+   "expenses",
+   "https://apps.apple.com/id/app/simpelin-mitra/id6443870322"
+  ],
+  "multi_outlet": [
+   "Y",
+   "branches",
+   "https://apps.apple.com/id/app/simpelin-mitra/id6443870322"
+  ],
+  "service_order_tracking": [
+   "Y",
+   "wash queue, QR scan",
+   "https://apps.apple.com/id/app/simpelin-mitra/id6443870322"
+  ],
+  "ai_insight": [
+   "Y",
+   "'AI features' / AI reports in v1.3.3",
+   "https://apps.apple.com/id/app/simpelin-mitra/id6443870322"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Rack/locker management",
+   "note": "where finished laundry is stored",
+   "url": "https://apps.apple.com/id/app/simpelin-mitra/id6443870322"
+  },
+  {
+   "name": "QR scan of laundry orders",
+   "note": "find order by QR",
+   "url": "https://apps.apple.com/id/app/simpelin-mitra/id6443870322"
+  },
+  {
+   "name": "Affiliate program",
+   "note": "referral earnings",
+   "url": "https://apps.apple.com/id/app/simpelin-mitra/id6443870322"
+  },
+  {
+   "name": "Related: KasLon",
+   "note": "laundry POS with receipt quota that never expires (Rp25.000 for 150 receipts; Rp300.000/month unlimited), WA receipts, coupons",
+   "url": "https://kaslon1.odoo.com/"
+  },
+  {
+   "name": "Related: Smartlink",
+   "note": "laundry suite with cashier, production and owner modules, from Rp100 per transaction, 4,000+ outlets claimed",
+   "url": "https://en.dailysocial.id/post/smartlink-wants-to-modernize-the-laundry-business-with-digital-governance"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Withdrawal of funds takes over two weeks, support silent",
+   "url": "https://apps.apple.com/id/app/simpelin-mitra/id6443870322"
+  },
+  {
+   "theme": "Still has errors",
+   "url": "https://apps.apple.com/id/app/simpelin-mitra/id6443870322"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://apps.apple.com/id/app/simpelin-mitra/id6443870322",
+   "read": "2026-12-24",
+   "what": "ios"
+  },
+  {
+   "url": "https://kaslon1.odoo.com/",
+   "read": "2026-12-24",
+   "what": "kl"
+  },
+  {
+   "url": "https://en.dailysocial.id/post/smartlink-wants-to-modernize-the-laundry-business-with-digital-governance",
+   "read": "2026-12-24",
+   "what": "sl"
+  }
+ ],
+ "unconfirmed": [
+  "No official site found",
+  "KasLon and Smartlink are listed as extras only, not scored"
+ ]
+}

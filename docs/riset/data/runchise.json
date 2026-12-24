@@ -1,0 +1,462 @@
+{
+ "name": "Runchise",
+ "slug": "runchise",
+ "country": "Indonesia",
+ "segment": "F&B (franchise, chain, food court, bakery)",
+ "platforms": [
+  "Android",
+  "iOS",
+  "Windows",
+  "Web back office"
+ ],
+ "price": "No figures published. Priced per outlet, not per user; zero upfront/implementation cost; modules activated separately; free demo.",
+ "price_source": "https://www.runchise.com/en",
+ "free_plan": "no (free demo only)",
+ "store_rating": "4.5 (82 reviews), 10K+ downloads, updated Dec 23 2026",
+ "features": {
+  "offline_mode": [
+   "Y",
+   "kitchen display keeps taking orders when internet is down",
+   "https://www.runchise.com/en/kitchen-display"
+  ],
+  "modifiers": [
+   "Y",
+   "add-ons on kiosk orders",
+   "https://www.runchise.com/en/service-kiosk"
+  ],
+  "bundles": [
+   "Y",
+   "bundles, also per delivery platform",
+   "https://www.runchise.com/en/bakery"
+  ],
+  "item_note": [
+   "Y",
+   "notes on kiosk order cards",
+   "https://www.runchise.com/en/service-kiosk"
+  ],
+  "hold_order": [
+   "Y",
+   "open tab management for bars",
+   "https://www.runchise.com/en/supply-chain-management"
+  ],
+  "split_bill": [
+   "Y",
+   "split bill",
+   "https://www.runchise.com/en"
+  ],
+  "promo_auto": [
+   "Y",
+   "BOGO, scheduled discounts",
+   "https://www.runchise.com/en/bakery"
+  ],
+  "voucher_coupon": [
+   "Y",
+   "TikTok Go voucher redemption",
+   "https://play.google.com/store/apps/details?id=com.runchise.pos"
+  ],
+  "happy_hour": [
+   "Y",
+   "automatic time-based discount, e.g. bread after 19:00",
+   "https://www.runchise.com/en/bakery"
+  ],
+  "multi_price_tier": [
+   "Y",
+   "price per outlet",
+   "https://www.runchise.com/en/franchise"
+  ],
+  "void_with_approval": [
+   "Y",
+   "OTP-secured void",
+   "https://www.runchise.com/en"
+  ],
+  "customer_display": [
+   "Y",
+   "dual screen",
+   "https://www.runchise.com/comparison/runchise-comparison-en"
+  ],
+  "pre_order": [
+   "Y",
+   "pre-order and pickup scheduling",
+   "https://www.runchise.com/en"
+  ],
+  "deposit_dp": [
+   "Y",
+   "reservation deposits",
+   "https://www.runchise.com/en"
+  ],
+  "qris_static": [
+   "Y",
+   "QRIS (type not stated)",
+   "https://www.runchise.com/en"
+  ],
+  "print_bluetooth": [
+   "Y",
+   "several Bluetooth printers",
+   "https://www.runchise.com/comparison/runchise-comparison-en"
+  ],
+  "receipt_custom": [
+   "Y",
+   "footer image",
+   "https://www.runchise.com/comparison/runchise-comparison-en"
+  ],
+  "kitchen_printer": [
+   "Y",
+   "automatic kitchen docket routing",
+   "https://www.runchise.com/en/online-ordering"
+  ],
+  "table_map": [
+   "Y",
+   "drag-and-drop floor plan, live status",
+   "https://www.runchise.com/en/reservation"
+  ],
+  "table_qr_order": [
+   "Y",
+   "QR dine-in",
+   "https://www.runchise.com/en"
+  ],
+  "kds": [
+   "Y",
+   "station routing, colour timers, hold/partial/undo, runner alerts, per-dish prep time",
+   "https://www.runchise.com/en/kitchen-display"
+  ],
+  "waiter_app": [
+   "Y",
+   "captain/tableside ordering",
+   "https://www.runchise.com/en"
+  ],
+  "queue_number": [
+   "Y",
+   "customer screen shows ready tickets",
+   "https://www.runchise.com/en/kitchen-display"
+  ],
+  "reservation": [
+   "Y",
+   "online and QR booking, waitlist, deposits, VIP tag",
+   "https://www.runchise.com/en/reservation"
+  ],
+  "course_menu": [
+   "Y",
+   "course timing and hold",
+   "https://www.runchise.com/en/kitchen-display"
+  ],
+  "menu_availability_schedule": [
+   "Y",
+   "menu and opening hours per outlet, availability toggled across platforms",
+   "https://www.runchise.com/en/bakery"
+  ],
+  "recipe_bom": [
+   "Y",
+   "recipe costing, theoretical vs actual",
+   "https://www.runchise.com/en"
+  ],
+  "online_food_integration": [
+   "Y",
+   "GrabFood, GoFood, ShopeeFood: orders, menu, price, promos, close store",
+   "https://www.runchise.com/en/bakery"
+  ],
+  "self_order_kiosk": [
+   "Y",
+   "kiosk with upsell",
+   "https://www.runchise.com/en/service-kiosk"
+  ],
+  "stock_tracking": [
+   "Y",
+   "real time, blocks sold-out items",
+   "https://www.runchise.com/en/supply-chain-management"
+  ],
+  "low_stock_alert": [
+   "Y",
+   "par levels, auto reorder",
+   "https://www.runchise.com/en/supply-chain-management"
+  ],
+  "stock_opname": [
+   "Y",
+   "opname with waste tracking",
+   "https://www.runchise.com/comparison/runchise-comparison-en"
+  ],
+  "purchase_order": [
+   "Y",
+   "central procurement, payments tracked",
+   "https://www.runchise.com/en/supply-chain-management"
+  ],
+  "supplier": [
+   "Y",
+   "price comparison across suppliers",
+   "https://www.runchise.com/en/supply-chain-management"
+  ],
+  "stock_transfer": [
+   "Y",
+   "inter outlet, warehouse, central kitchen",
+   "https://www.runchise.com/comparison/runchise-comparison-en"
+  ],
+  "multi_warehouse": [
+   "Y",
+   "outlet, warehouse, central kitchen sync",
+   "https://www.runchise.com/comparison/runchise-comparison-en"
+  ],
+  "batch_expiry": [
+   "Y",
+   "flags expiring ingredients",
+   "https://www.runchise.com/en/bakery"
+  ],
+  "production": [
+   "Y",
+   "schedule, to-produce list, disassembly",
+   "https://www.runchise.com/en/bakery"
+  ],
+  "waste": [
+   "Y",
+   "waste tracking",
+   "https://www.runchise.com/en"
+  ],
+  "cogs_fifo_avg": [
+   "Y",
+   "COGS from ingredient use (method not stated)",
+   "https://www.runchise.com/en/accounting"
+  ],
+  "crm_customer": [
+   "Y",
+   "guest preferences and visit history",
+   "https://www.runchise.com/en/reservation"
+  ],
+  "loyalty_points": [
+   "Y",
+   "points and rewards across channels",
+   "https://www.runchise.com/en"
+  ],
+  "membership_tier": [
+   "Y",
+   "tiers",
+   "https://www.runchise.com/en"
+  ],
+  "marketing_broadcast": [
+   "Y",
+   "repeat-visit campaigns",
+   "https://www.runchise.com/en/online-ordering"
+  ],
+  "roles_permissions": [
+   "Y",
+   "granular",
+   "https://www.runchise.com/en/accounting"
+  ],
+  "activity_log": [
+   "Y",
+   "audit trail with user and time",
+   "https://www.runchise.com/en/accounting"
+  ],
+  "expense_tracking": [
+   "Y",
+   "by outlet and period",
+   "https://www.runchise.com/en/accounting"
+  ],
+  "profit_loss": [
+   "Y",
+   "real time",
+   "https://www.runchise.com/en/accounting"
+  ],
+  "balance_sheet_accounting": [
+   "Y",
+   "balance sheet, cash flow, auto journals",
+   "https://www.runchise.com/en/accounting"
+  ],
+  "tax_report": [
+   "Y",
+   "PPN and PPh matching",
+   "https://www.runchise.com/en/accounting"
+  ],
+  "bank_reconciliation": [
+   "Y",
+   "payment reconciliation",
+   "https://www.runchise.com/en/accounting"
+  ],
+  "dashboard_realtime": [
+   "Y",
+   "central dashboard",
+   "https://runchise.com/point-of-sales"
+  ],
+  "sales_report": [
+   "Y",
+   "by brand, platform, period incl. commissions",
+   "https://www.runchise.com/en/bakery"
+  ],
+  "product_report": [
+   "Y",
+   "margin per dish",
+   "https://www.runchise.com/en"
+  ],
+  "export_report": [
+   "Y",
+   "Excel or PDF",
+   "https://www.runchise.com/en/bakery"
+  ],
+  "multi_outlet": [
+   "Y",
+   "central control",
+   "https://www.runchise.com/en"
+  ],
+  "franchise": [
+   "Y",
+   "franchise/kemitraan management",
+   "https://www.runchise.com/en"
+  ],
+  "central_kitchen": [
+   "Y",
+   "central kitchen supply chain",
+   "https://www.runchise.com/comparison/runchise-comparison-en"
+  ],
+  "central_product": [
+   "Y",
+   "menu, price, promo from HQ",
+   "https://www.runchise.com/en"
+  ],
+  "online_store": [
+   "Y",
+   "branded web store without commission",
+   "https://www.runchise.com/en/online-ordering"
+  ],
+  "delivery_courier": [
+   "Y",
+   "courier auto-dispatched when food is ready; scheduled orders",
+   "https://www.runchise.com/en/online-ordering"
+  ],
+  "open_api": [
+   "Y",
+   "public API docs",
+   "https://www.runchise.com/en/franchise"
+  ],
+  "multi_device_sync": [
+   "Y",
+   "multi-station real-time sync",
+   "https://play.google.com/store/apps/details?id=com.runchise.pos"
+  ],
+  "multi_language": [
+   "Y",
+   "English/Indonesian site; app adds Vietnamese, Thai",
+   "https://play.google.com/store/apps/details?id=com.runchise.pos"
+  ],
+  "onboarding_import": [
+   "Y",
+   "free implementation and training, journal import",
+   "https://www.runchise.com/en"
+  ]
+ },
+ "extra_features": [
+  {
+   "name": "Food court mode",
+   "note": "many stalls under one system",
+   "url": "https://runchise.com/point-of-sales"
+  },
+  {
+   "name": "Multibrand / cloud kitchen",
+   "note": "several brands from one kitchen, margin per brand per platform",
+   "url": "https://www.runchise.com/en/supply-chain-management"
+  },
+  {
+   "name": "Pour-cost tracking",
+   "note": "bar drinks by recipe",
+   "url": "https://www.runchise.com/en"
+  },
+  {
+   "name": "Inventory disassembly",
+   "note": "split a whole ingredient into parts",
+   "url": "https://www.runchise.com/en/bakery"
+  },
+  {
+   "name": "Theoretical vs actual food cost",
+   "note": "variance control",
+   "url": "https://www.runchise.com/en"
+  },
+  {
+   "name": "Kitchen performance",
+   "note": "prep time per dish to find bottlenecks",
+   "url": "https://www.runchise.com/en/kitchen-display"
+  },
+  {
+   "name": "Procurement group chat",
+   "note": "chat inside purchasing",
+   "url": "https://www.runchise.com/comparison/runchise-comparison-en"
+  },
+  {
+   "name": "TikTok Go voucher",
+   "note": "redeem vouchers at POS",
+   "url": "https://play.google.com/store/apps/details?id=com.runchise.pos"
+  }
+ ],
+ "complaints": [
+  {
+   "theme": "Support chat unanswered over a weekend, no explanation (Nov 2024)",
+   "url": "https://play.google.com/store/apps/details?id=com.runchise.pos"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.runchise.com/en",
+   "read": "2026-12-24",
+   "what": "home"
+  },
+  {
+   "url": "https://www.runchise.com/comparison/runchise-comparison-en",
+   "read": "2026-12-24",
+   "what": "cmp"
+  },
+  {
+   "url": "https://www.runchise.com/en/franchise",
+   "read": "2026-12-24",
+   "what": "fr"
+  },
+  {
+   "url": "https://www.runchise.com/en/supply-chain-management",
+   "read": "2026-12-24",
+   "what": "scm"
+  },
+  {
+   "url": "https://www.runchise.com/en/online-ordering",
+   "read": "2026-12-24",
+   "what": "oo"
+  },
+  {
+   "url": "https://www.runchise.com/en/service-kiosk",
+   "read": "2026-12-24",
+   "what": "kiosk"
+  },
+  {
+   "url": "https://www.runchise.com/en/accounting",
+   "read": "2026-12-24",
+   "what": "acc"
+  },
+  {
+   "url": "https://www.runchise.com/en/bakery",
+   "read": "2026-12-24",
+   "what": "bak"
+  },
+  {
+   "url": "https://www.runchise.com/en/kitchen-display",
+   "read": "2026-12-24",
+   "what": "kds"
+  },
+  {
+   "url": "https://www.runchise.com/en/reservation",
+   "read": "2026-12-24",
+   "what": "res"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=com.runchise.pos",
+   "read": "2026-12-24",
+   "what": "play"
+  },
+  {
+   "url": "https://www.runchise.com/all-features",
+   "read": "2026-12-24",
+   "what": "all"
+  },
+  {
+   "url": "https://runchise.com/point-of-sales",
+   "read": "2026-12-24",
+   "what": "pos"
+  }
+ ],
+ "unconfirmed": [
+  "Prices not public",
+  "Runchise's comparison table against Accurate, Luna, Majoo, Moka, Olsera, iSeller is vendor marketing and hard to read reliably"
+ ]
+}
