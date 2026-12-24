@@ -5,6 +5,8 @@ import type { Mod } from '../lib/cart'
 import { enqueue } from '../lib/sync'
 import type { Customer, ModGroup, Product } from '../lib/types'
 import { cx, num, qty, rp, uid, waNumber } from '../lib/util'
+import { scaleCfg, toQty, type Reading } from '../lib/scale'
+import { ScaleLive } from './scale'
 import { Act, ask, Empty, F, Modal, Qty, Text, Tgl, toast } from './kit'
 
 export const pname = (p: Product) => p.name + (p.variant_name ? ' - ' + p.variant_name : '')
@@ -21,7 +23,12 @@ function Mods({ p, groups, init, done }: { p: Product; groups: ModGroup[]; init:
   </Modal>
 }
 export const askQty = (p: Product, init = 1000) => ask<number>(done => <QtyBox p={p} init={init} done={done} />)
-function QtyBox({ p, init, done }: { p: Product; init: number; done: (n: number | null) => void }) { const [q, s] = useState(init); return <Modal title={pname(p)} onClose={() => done(null)} footer={<button className="btn pri lg w" disabled={q <= 0} onClick={() => done(q)}>Pakai {qty(q)} {p.unit}</button>}><form onSubmit={e => { e.preventDefault(); if (q > 0) done(q) }}><F label={`Jumlah (${p.unit})`} hint={`${rp(p.price)} per ${p.unit}`}><Qty value={q} onChange={s} auto /></F></form></Modal> }
+function QtyBox({ p, init, done }: { p: Product; init: number; done: (n: number | null) => void }) {
+  // Berat dari timbangan hanya dipakai saat stabil dan sesudah dikurangi wadahnya.
+  const scale = p.by_weight && !!scaleCfg() && toQty(1, p.unit) !== null, [hand, sh] = useState(!scale), [q, s] = useState(scale ? 0 : init), [tare, st] = useState(0), [r, sr] = useState<Reading | null>(null)
+  const net = r?.stable && !r.over ? toQty(r.g - tare, p.unit)! : 0, n = hand ? q : net
+  return <Modal title={pname(p)} onClose={() => done(null)} footer={<button className="btn pri lg w" disabled={n <= 0} onClick={() => done(n)}>{n > 0 ? `Pakai ${qty(n)} ${p.unit} ${rp(Math.round((p.price * n) / 1000))}` : 'Letakkan barang di timbangan'}</button>}>{hand ? <form onSubmit={e => { e.preventDefault(); if (q > 0) done(q) }}><F label={`Jumlah (${p.unit})`} hint={`${rp(p.price)} per ${p.unit}`}><Qty value={q} onChange={s} auto /></F></form> : <ScaleLive tare={tare} onTare={st} onRead={sr} />}{scale && <button className="btn gh sm" onClick={() => sh(!hand)}>{hand ? 'Pakai timbangan' : 'Ketik beratnya'}</button>}</Modal>
+}
 
 export const pickCustomer = () => ask<Customer>(done => <CustBox done={done} />)
 function CustBox({ done }: { done: (c: Customer | null) => void }) {

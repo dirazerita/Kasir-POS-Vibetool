@@ -42,6 +42,8 @@ class Settings
         'receipt_show_tax' => true,
         'payment_provider' => null,    // midtrans, xendit, demo
         'payment_sandbox' => false,
+        'edc_provider' => null,        // xendit_edc, demo
+        'edc_sandbox' => false,
         'store_open' => false,
         'store_note' => null,
         'store_delivery_fee' => 0,

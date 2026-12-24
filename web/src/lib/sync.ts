@@ -1,5 +1,6 @@
 import { ApiError, call, tokens } from './api'
 import { db, kv, SYNCED } from './db'
+import { boot as lanBoot, lanInfo, publish } from './lan'
 import { opMessage, sign } from './pin'
 import { applyMe, session } from './session'
 import type { Order, QueueRow } from './types'
@@ -8,7 +9,7 @@ import { nowIso, uid } from './util'
 let busy: Promise<void> | null = null, again = false, timer: ReturnType<typeof setTimeout> | undefined, fails = 0
 export let pollMs = 15000
 export const setPoll = (ms: number) => { pollMs = ms; schedule() }
-const waiting = new Map<string, (r: { ok: boolean; result?: any; error?: string; pending?: boolean }) => void>()
+const waiting = new Map<string, (r: { ok: boolean; result?: any; error?: string; pending?: boolean }) => void>(), mine = new Map<string, QueueRow>()
 
 function make(type: string, payload: any, extra: Partial<QueueRow>): QueueRow {
   const st = session.get().staff
@@ -19,7 +20,8 @@ function make(type: string, payload: any, extra: Partial<QueueRow>): QueueRow {
 /** Simpan ke antrean bersama perubahan lokalnya dalam satu transaksi perangkat, lalu kirim di belakang layar. */
 export async function enqueue(type: string, payload: any, extra: Partial<QueueRow> = {}, local?: () => Promise<void>) {
   const row = make(type, payload, extra)
-  await db.transaction('rw', db.tables, async () => { await db.queue.add(row); if (local) await local() })
+  await db.transaction('rw', db.tables, async () => { if (row.order_id && ((await db.orders.get(row.order_id)) as any)?.lan_at) row.lan = true; await db.queue.add(row); if (local) await local() })
+  publish(type, extra, payload).catch(() => {})
   syncNow()
   return row.id
 }
@@ -31,9 +33,10 @@ export async function runOnline(type: string, payload: any, extra: Partial<Queue
   if (!session.get().online) throw new ApiError('Perlu internet untuk cara bayar ini.', 0)
   const row = make(type, payload, extra)
   const p = new Promise<any>((res, rej) => waiting.set(row.id, r => (r.ok ? res(r.result) : rej(new ApiError(r.error ?? 'Gagal.', r.pending ? 0 : 422, { pending: r.pending })))))
+  mine.set(row.id, row)
   await db.queue.add(row)
   syncNow()
-  return p
+  return p.finally(() => mine.delete(row.id))
 }
 export function syncNow(): Promise<void> {
   if (busy) { again = true; return busy }
@@ -47,6 +50,7 @@ function schedule() {
 }
 export function startSync() {
   addEventListener('online', () => { fails = 0; syncNow() })
+  lanBoot()
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncNow() })
   syncNow()
 }
@@ -55,7 +59,7 @@ async function cycle() {
   try {
     // Catatan yang gagal di server tidak boleh menghentikan data baru masuk.
     let gagal: unknown = null
-    try { await push() } catch (e) { if (e instanceof ApiError && e.offline) throw e; gagal = e }
+    try { await push(); await lost() } catch (e) { if (e instanceof ApiError && e.offline) throw e; gagal = e }
     await pull()
     if (gagal) throw gagal
     fails = 0
@@ -68,10 +72,11 @@ async function cycle() {
   }
 }
 async function push() {
+  await db.queue.where('status').equals('tunggu').modify({ status: 'antre' })
   for (;;) {
     const rows = await db.queue.where('status').equals('antre').limit(20).sortBy('seq')
     if (!rows.length) return
-    const { results } = await call('POST', '/sync/push', { ops: rows.map(r => ({ id: r.id, type: r.type, user_id: r.user_id, payload: r.payload, proof: r.proof })) }, 'device', 40000)
+    const { results } = await call('POST', '/sync/push', { ops: rows.map(r => ({ id: r.id, type: r.type, user_id: r.user_id, payload: r.payload, proof: r.proof, ...(r.lan && Date.now() - Date.parse(r.at) < 2592e5 ? { lan: 1 } : {}) })) }, 'device', 40000)
     let retry = false
     for (const r of results) {
       const row = rows.find(x => x.id === r.id)
@@ -85,9 +90,22 @@ async function push() {
       } else if (r.status === 'ditolak') {
         if (w) { await db.queue.delete(row.seq!); w({ ok: false, error: r.error }); waiting.delete(row.id) }
         else await db.queue.update(row.seq!, { status: 'ditolak', error: r.error })
-      } else retry = true
+      } else if (r.status === 'tunggu') await db.queue.update(row.seq!, { status: 'tunggu' })
+      else retry = true
     }
     if (retry) throw new ApiError('Server sedang bermasalah.', 500)
+  }
+}
+/** Jendela lain (layar pelanggan, pengeras suara) memakai antrean yang sama dan bisa lebih dulu mengirimnya. Server memberi jawaban yang sama bila ditanya lagi. */
+async function lost() {
+  for (const [id, f] of [...waiting]) {
+    const row = mine.get(id)
+    if (!row || (await db.queue.where('id').equals(id).count())) continue
+    const { results: [r] } = await call('POST', '/sync/push', { ops: [{ id, type: row.type, user_id: row.user_id, payload: row.payload, proof: row.proof }] }, 'device', 40000)
+    if (r.status === 'coba_lagi') continue
+    if (r.status === 'ok' && r.result) await applyResult(row, r.result)
+    waiting.delete(id)
+    f(r.status === 'ok' ? { ok: true, result: r.result } : { ok: false, error: r.error })
   }
 }
 async function applyResult(row: QueueRow, res: any) {
@@ -102,7 +120,16 @@ async function applyResult(row: QueueRow, res: any) {
 async function pull() {
   for (let i = 0; i < 200; i++) {
     const cursors = await kv.get('kursor', {})
-    const r = await call('POST', '/sync/pull', { cursors }, 'device', 40000)
+    const epoch = await kv.get('epoch', 0), r = await call('POST', '/sync/pull', { cursors, epoch }, 'device', 40000)
+    if ((r.epoch ?? 0) !== epoch) {
+      // Pemilik memulihkan cadangan: buang salinan lama dan ambil semuanya lagi. Antrean yang belum terkirim tetap ada.
+      const fresh = !Object.keys(cursors).length
+      if (!fresh) await db.transaction('rw', db.tables, async () => { for (const t of SYNCED) await db.table(t).clear(); await db.kv.delete('kursor') })
+      await kv.set('epoch', r.epoch ?? 0)
+      const m = session.get().me
+      if (m && r.outlets) applyMe({ ...m, business: { ...m.business, ...r.business }, device: r.device, outlets: r.outlets })
+      if (!fresh) continue
+    }
     await db.transaction('rw', db.tables, async () => {
       const held = new Set((await db.queue.toArray()).map(q => q.order_id).filter(Boolean))
       for (const t of SYNCED) {
@@ -115,6 +142,7 @@ async function pull() {
       }
       await kv.set('kursor', r.cursors)
     })
+    if (!r.more) lanInfo(r.lan)
     const me = session.get().me
     if (me) {
       const n = { ...me, business: { ...me.business, ...r.business }, device: r.device, outlets: me.outlets.map(o => (o.id === r.device.outlet_id ? { ...o, effective: r.settings } : o)) }

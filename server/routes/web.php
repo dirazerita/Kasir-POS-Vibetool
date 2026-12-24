@@ -21,6 +21,8 @@ Route::prefix('api')->group(function () {
         Route::get('kios', [C\PublicController::class, 'kiosk']);
         Route::post('kios', [C\PublicController::class, 'kioskOrder']);
         Route::post('payments/intents', [C\PaymentController::class, 'create']);
+        Route::get('payments/recent', [C\PaymentController::class, 'recent']);
+        Route::post('device/lan', [C\SyncController::class, 'lan']);
         Route::get('payments/intents/{id}', [C\PaymentController::class, 'show']);
         Route::post('payments/intents/{id}/simulate', [C\PaymentController::class, 'simulate']);
     });

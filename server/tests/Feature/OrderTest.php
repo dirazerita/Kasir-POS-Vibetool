@@ -92,7 +92,7 @@ class OrderTest extends TestCase
         $this->withToken($this->deviceToken)->postJson("/api/payments/intents/{$i->id}/simulate")->assertStatus(403);
         Ctx::set(\App\Models\Business::first());
         $i->update(['status' => 'lunas']); // bahkan bila barisnya dipalsukan
-        $this->rejected($this->op('sale.create', $b + $this->sale([], ['lines' => [$l], 'totals' => ['total' => 10000, 'rounding' => 0], 'payments' => [['id' => (string) Str::uuid7(), 'method' => 'qris_dinamis', 'amount' => 10000, 'intent_id' => $i->id]]])), 'demo');
+        $this->rejected($this->op('sale.create', $b + $this->sale([], ['lines' => [$l], 'totals' => ['total' => 10000, 'rounding' => 0], 'payments' => [['id' => (string) Str::uuid7(), 'method' => 'qris_dinamis', 'amount' => 10000, 'intent_id' => $i->id]]])), 'pembayaran uji');
     }
 
     public function test_qris_dinamis_midtrans_hanya_lunas_dari_jawaban_midtrans(): void

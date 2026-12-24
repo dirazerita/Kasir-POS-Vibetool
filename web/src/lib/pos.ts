@@ -9,8 +9,8 @@ import { local, now, nowIso, uid } from './util'
 
 export const CHANNELS: Record<string, string> = { toko: 'Di toko', dinein: 'Makan di sini', takeaway: 'Bawa pulang', delivery: 'Antar sendiri', gofood: 'GoFood', grabfood: 'GrabFood', shopeefood: 'ShopeeFood', online: 'Toko online', kiosk: 'Kiosk' }
 export const PLATFORM = ['gofood', 'grabfood', 'shopeefood']
-export const METHODS: Record<string, string> = { tunai: 'Tunai', qris: 'QRIS', qris_dinamis: 'QRIS otomatis', kartu: 'Kartu / EDC', ewallet: 'E-wallet', transfer: 'Transfer', link: 'Link bayar', kartu_hadiah: 'Kartu hadiah', saldo: 'Saldo toko', tempo: 'Tempo / kasbon', tukar: 'Tukar barang', kanal: 'Dibayar aplikasi', piutang: 'Potong piutang' }
-export const ONLINE_METHODS = ['qris_dinamis', 'link', 'kartu_hadiah', 'saldo']
+export const METHODS: Record<string, string> = { tunai: 'Tunai', qris: 'QRIS', qris_dinamis: 'QRIS otomatis', kartu: 'Kartu / EDC', edc: 'Mesin EDC otomatis', ewallet: 'E-wallet', transfer: 'Transfer', link: 'Link bayar', kartu_hadiah: 'Kartu hadiah', saldo: 'Saldo toko', tempo: 'Tempo / kasbon', tukar: 'Tukar barang', kanal: 'Dibayar aplikasi', piutang: 'Potong piutang' }
+export const ONLINE_METHODS = ['qris_dinamis', 'edc', 'link', 'kartu_hadiah', 'saldo']
 
 export type Draft = Order & { approvals: { user_id: string; action: string; proof: string }[]; voucher_type?: any; _server?: boolean }
 

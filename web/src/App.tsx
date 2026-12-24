@@ -21,7 +21,7 @@ import { Act, ask, Empty, F, Modal, Page, Sel, Text, toast, Toasts } from './ui/
 
 const pub = () => import('./pages/Public'), disp = () => import('./pages/Displays')
 const Receipt = lazy(() => pub().then(m => ({ default: m.Receipt }))), TableMenu = lazy(() => pub().then(m => ({ default: m.TableMenu }))), Shop = lazy(() => pub().then(m => ({ default: m.Shop }))), Book = lazy(() => pub().then(m => ({ default: m.Book })))
-const CustomerDisplay = lazy(() => disp().then(m => ({ default: m.CustomerDisplay }))), QueueDisplay = lazy(() => disp().then(m => ({ default: m.QueueDisplay }))), Kiosk = lazy(() => disp().then(m => ({ default: m.Kiosk }))), PriceCheck = lazy(() => disp().then(m => ({ default: m.PriceCheck })))
+const CustomerDisplay = lazy(() => disp().then(m => ({ default: m.CustomerDisplay }))), QueueDisplay = lazy(() => disp().then(m => ({ default: m.QueueDisplay }))), Kiosk = lazy(() => disp().then(m => ({ default: m.Kiosk }))), Speaker = lazy(() => import('./pages/Devices').then(m => ({ default: m.Speaker }))), PriceCheck = lazy(() => disp().then(m => ({ default: m.PriceCheck })))
 const Products = lazy(() => import('./pages/Products').then(m => ({ default: m.Products }))), StockPage = lazy(() => import('./pages/Stock').then(m => ({ default: m.StockPage }))), Customers = lazy(() => import('./pages/Customers').then(m => ({ default: m.Customers }))), Promos = lazy(() => import('./pages/Promos').then(m => ({ default: m.Promos }))), Bookings = lazy(() => import('./pages/Bookings').then(m => ({ default: m.Bookings })))
 const StaffPage = lazy(() => import('./pages/Staff').then(m => ({ default: m.StaffPage }))), Clock2 = lazy(() => import('./pages/Staff').then(m => ({ default: m.ClockIn }))), Finance = lazy(() => import('./pages/Finance').then(m => ({ default: m.Finance }))), Dashboard = lazy(() => import('./pages/Reports').then(m => ({ default: m.Dashboard }))), Reports = lazy(() => import('./pages/Reports').then(m => ({ default: m.ReportsPage }))), AuditPage = lazy(() => import('./pages/Reports').then(m => ({ default: m.AuditPage }))), SettingsPage = lazy(() => import('./pages/Settings').then(m => ({ default: m.SettingsPage })))
 
@@ -56,7 +56,7 @@ function Inside() {
     const min = s.settings?.auto_lock_min
     if (!s.staff || !min) return
     let last = Date.now()
-    const t = () => { last = Date.now() }, i = setInterval(() => { if (Date.now() - last > min * 60000 && !['/dapur', '/antrean', '/layar', '/kios', '/cek-harga'].includes(location.pathname)) lock() }, 10000)
+    const t = () => { last = Date.now() }, i = setInterval(() => { if (Date.now() - last > min * 60000 && !['/dapur', '/antrean', '/layar', '/kios', '/cek-harga', '/suara'].includes(location.pathname)) lock() }, 10000)
     addEventListener('pointerdown', t); addEventListener('keydown', t)
     return () => { clearInterval(i); removeEventListener('pointerdown', t); removeEventListener('keydown', t) }
   }, [s.staff?.id, s.settings?.auto_lock_min])
@@ -64,7 +64,7 @@ function Inside() {
   if (!s.ready) return <Wait />
   if (!s.me) return <Welcome />
   if (s.me.device) {
-    const D = { '/layar': CustomerDisplay, '/antrean': QueueDisplay, '/kios': Kiosk, '/cek-harga': PriceCheck }[path]
+    const D = { '/layar': CustomerDisplay, '/antrean': QueueDisplay, '/kios': Kiosk, '/cek-harga': PriceCheck, '/suara': Speaker }[path]
     if (D) return <D />
     if (!s.staff || s.revoked) return <Lock />
   }

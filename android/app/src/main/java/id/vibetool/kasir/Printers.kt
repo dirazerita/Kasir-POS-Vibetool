@@ -104,7 +104,7 @@ class Printers(private val ctx: Context) {
         }
     }
 
-    private fun askUsb(d: UsbDevice): Boolean {
+    fun askUsb(d: UsbDevice): Boolean {
         val act = "${ctx.packageName}.USB"
         val done = CountDownLatch(1)
         val r = object : BroadcastReceiver() {

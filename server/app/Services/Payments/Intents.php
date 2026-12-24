@@ -20,7 +20,8 @@ class Intents
     public static function create(Order $o, int $amount, string $kind = 'qris'): PaymentIntent
     {
         $b = Ctx::business();
-        $gw = Gateway::for($b);
+        $provider = Settings::for()[$kind === 'edc' ? 'edc_provider' : 'payment_provider'] ?? ($kind === 'edc' ? throw new Fail('Mesin EDC belum disambungkan. Buka Pengaturan, Pembayaran.') : null);
+        $gw = Gateway::for($b, $provider);
         $have = (int) $o->payments()->where('reversed', false)->sum('amount');
         if ($o->status !== 'buka' || $amount <= 0 || $amount > $o->total - $have) {
             throw new Fail('Nilai tagihan tidak sesuai dengan pesanan.');
@@ -29,7 +30,7 @@ class Intents
         if ($old) {
             return $old;
         }
-        $i = PaymentIntent::create(['outlet_id' => $o->outlet_id, 'order_id' => $o->id, 'provider' => Settings::for()['payment_provider'], 'kind' => $kind, 'amount' => $amount, 'external_id' => 'KV-'.strtoupper(Str::random(16))]);
+        $i = PaymentIntent::create(['outlet_id' => $o->outlet_id, 'order_id' => $o->id, 'provider' => $provider, 'sandbox' => Gateway::sandbox($b, $provider), 'kind' => $kind, 'amount' => $amount, 'status' => 'menunggu', 'external_id' => 'KV-'.strtoupper(Str::random(16))]);
         try {
             $r = $gw->create($i, $b->name.' '.$o->no);
         } catch (\Throwable $e) {
@@ -77,7 +78,7 @@ class Intents
             $i->update(['status' => $status, 'paid_at' => $status === 'lunas' ? now() : null]);
             $o = Order::lockForUpdate()->find($i->order_id);
             // Pesanan dari pelanggan (toko online, QR meja): tidak ada kasir yang menunggu, jadi langsung dicatat.
-            if ($status === 'lunas' && $o && ! empty($o->meta['publik']) && ! Payment::where('intent_id', $i->id)->exists()) {
+            if ($status === 'lunas' && $o && self::real($i) && ! empty($o->meta['publik']) && ! Payment::where('intent_id', $i->id)->exists()) {
                 // Uangnya sudah masuk, jadi status lunas selalu disimpan walau tagihannya sudah berubah atau ditutup.
                 if ($o->status !== 'buka' || $i->amount > $o->total - (int) $o->payments()->where('reversed', false)->sum('amount')) {
                     self::orphan($i, $o);
@@ -92,9 +93,18 @@ class Intents
         });
     }
 
+    /** Pembayaran mode uji atau tiruan hanya boleh menyelesaikan penjualan di usaha contoh. */
+    public static function real(PaymentIntent $i): bool
+    {
+        return Ctx::business()->is_demo || (! $i->sandbox && $i->provider !== 'demo');
+    }
+
     /** Uang masuk yang tidak terpasang ke penjualan mana pun: beri tahu pemilik sekali supaya dikembalikan. */
     public static function orphan(PaymentIntent $i, ?Order $o): void
     {
+        if (! self::real($i)) {
+            return;
+        }
         if (DB::table('audit_logs')->where('business_id', Ctx::id())->where('action', 'bayar_lebih')->where('subject_id', $i->id)->exists()) {
             return;
         }

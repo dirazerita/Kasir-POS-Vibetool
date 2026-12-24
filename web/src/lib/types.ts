@@ -32,4 +32,4 @@ export interface Me {
   user: { id: string; name: string; email: string | null; role: string; permissions: string[]; outlet_ids: string[] | null; has_pin: boolean } | null
   business: { id: string; name: string; slug: string; type: string; is_demo: boolean; settings: Settings }; device: { id: string; name: string; code: string; mode: string; outlet_id: string } | null; outlets: Outlet[]
 }
-export interface QueueRow { seq?: number; id: string; type: string; payload: string; user_id: string; proof: string; status: 'antre' | 'ditolak'; error?: string; at: string; order_id?: string | null; label?: string; amount?: number }
+export interface QueueRow { seq?: number; id: string; type: string; payload: string; user_id: string; proof: string; status: 'antre' | 'ditolak' | 'tunggu'; lan?: boolean; error?: string; at: string; order_id?: string | null; label?: string; amount?: number }

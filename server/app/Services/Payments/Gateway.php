@@ -24,14 +24,20 @@ abstract class Gateway
         $s = array_merge(\App\Support\Settings::DEFAULTS, $b->settings ?? []);
         $provider ??= $s['payment_provider'];
         $k = $b->secrets[$provider] ?? [];
-        $box = (bool) $s['payment_sandbox'];
+        $box = self::sandbox($b, $provider);
 
         return match ($provider) {
             'midtrans' => empty($k['server_key']) ? throw new Fail('Isi Server Key Midtrans dulu di Pengaturan.') : new Midtrans($k, $box),
             'xendit' => empty($k['secret_key']) ? throw new Fail('Isi Secret Key Xendit dulu di Pengaturan.') : new Xendit($k, $box),
+            'xendit_edc' => empty($k['secret_key']) ? throw new Fail('Isi kunci In-Person Payment Xendit dulu di Pengaturan.') : new XenditTerminal($k, $box),
             'demo' => $b->is_demo ? new Demo([], true) : throw new Fail('Pembayaran demo hanya ada di usaha demo.'),
             default => throw new Fail('Pembayaran online belum diaktifkan. Buka Pengaturan, Pembayaran.'),
         };
+    }
+
+    public static function sandbox(Business $b, ?string $provider): bool
+    {
+        return $provider === 'demo' || (bool) ($b->settings[$provider === 'xendit_edc' ? 'edc_sandbox' : 'payment_sandbox'] ?? false);
     }
 
     protected function check(\Illuminate\Http\Client\Response $r, string $who): array

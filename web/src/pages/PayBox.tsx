@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import QRCode from 'qrcode'
 import { call } from '../lib/api'
 import { roundCash } from '../lib/cart'
-import { deposits, finish, METHODS, orderPayload, PLATFORM, type Draft } from '../lib/pos'
+import { deposits, finish, METHODS, ONLINE_METHODS, orderPayload, PLATFORM, type Draft } from '../lib/pos'
 import { cart } from '../lib/posstore'
 import { useSession } from '../lib/session'
 import { runOnline } from '../lib/sync'
@@ -31,9 +31,9 @@ export function PayBox({ d, customer, kitchen, onClose, onDone, exchange, deposi
   const rate = (set.currencies as any[])?.find(c => c.code === cur)?.rate ?? 0
   const given = cur ? Math.floor(parseNum(fx) * rate) : (tender ?? amount)
   const isCash = m === 'tunai', last = amount === left
-  const methods = (deposit ? ['tunai', 'qris', 'transfer', 'kartu', 'ewallet', 'saldo'] : ['tunai', 'qris', 'qris_dinamis', 'kartu', 'ewallet', 'transfer', 'link', 'tempo', 'saldo', 'kartu_hadiah', 'kanal'])
-    .filter(x => (x === 'qris_dinamis' || x === 'link' ? set.payment_provider : x === 'tempo' ? customer : x === 'saldo' ? (customer?.store_credit ?? 0) > 0 : x === 'kanal' ? PLATFORM.includes(d.channel) : true))
-  const online = ['qris_dinamis', 'link', 'kartu_hadiah', 'saldo'].includes(m)
+  const methods = (deposit ? ['tunai', 'qris', 'transfer', 'kartu', 'ewallet', 'saldo'] : ['tunai', 'qris', 'qris_dinamis', 'edc', 'kartu', 'ewallet', 'transfer', 'link', 'tempo', 'saldo', 'kartu_hadiah', 'kanal'])
+    .filter(x => (x === 'edc' ? set.edc_provider : x === 'qris_dinamis' || x === 'link' ? set.payment_provider : x === 'tempo' ? customer : x === 'saldo' ? (customer?.store_credit ?? 0) > 0 : x === 'kanal' ? PLATFORM.includes(d.channel) : true))
+  const online = ONLINE_METHODS.includes(m), bill = m === 'qris_dinamis' || m === 'link' || m === 'edc'
 
   const complete = async (list: Pay[]) => {
     if (busy.current) return
@@ -64,13 +64,13 @@ export function PayBox({ d, customer, kitchen, onClose, onDone, exchange, deposi
     if (!d.no) d.no = await nextNo()
     await runOnline('order.put', orderPayload(d), { order_id: d.id, label: `Simpan ${d.no}` })
     d._server = true; cart.set(d)
-    const i = await call('POST', '/payments/intents', { order_id: d.id, amount, kind: m === 'link' ? 'link' : 'qris' }, 'device')
+    const i = await call('POST', '/payments/intents', { order_id: d.id, amount, kind: m === 'link' || m === 'edc' ? m : 'qris' }, 'device')
     setIntent(i)
-    cart.show({ type: 'qr', qr: i.qr_string, amount })
+    if (i.qr_string && m !== 'edc') cart.show({ type: 'qr', qr: i.qr_string, amount })
   }
   const check = async (loud = true) => {
     const r = await call('GET', `/payments/intents/${intent.id}`, undefined, 'device')
-    if (r.status === 'lunas') { say(amount); await add({ intent_id: intent.id }); return }
+    if (r.status === 'lunas') { if (r.sandbox && !s.me!.business.is_demo) { setIntent(r); if (loud) toast('Tes berhasil. Ini mode uji, jadi penjualan tidak diselesaikan.'); return } say(amount); await add({ intent_id: intent.id }); return }
     setIntent(r)
     if (loud) toast(r.status === 'menunggu' ? 'Belum masuk. Minta pelanggan menunggu sebentar.' : 'Kode ini sudah tidak berlaku. Buat kode baru.', r.status !== 'menunggu')
   }
@@ -79,11 +79,11 @@ export function PayBox({ d, customer, kitchen, onClose, onDone, exchange, deposi
   useEffect(() => { setIntent(null); setAmt(null); setTender(null); setRef(''); setCur('') }, [m])
   if (!deposit && total - dep - got === 0 && !pays.length) return <Modal title="Bayar" onClose={onClose} footer={<Act className="btn pri lg w" onClick={() => complete([])}>Selesaikan</Act>}><p className="c big">{rp(total)}</p><p className="c mut">{dep ? 'Sudah lunas dari uang muka.' : 'Tidak ada yang perlu dibayar.'}</p></Modal>
 
-  return <Modal title={deposit ? 'Terima uang muka' : 'Bayar'} onClose={onClose} size={2} footer={<Act className="btn pri lg w" disabled={amount <= 0 || (online && !s.online) || ((m === 'qris_dinamis' || m === 'link') && !!intent)} onClick={() => (m === 'qris_dinamis' || m === 'link' ? makeQr() : add())}>
-    {m === 'qris_dinamis' ? (intent ? 'Menunggu pembayaran' : `Buat QR ${rp(amount)}`) : m === 'link' ? (intent ? 'Menunggu pembayaran' : 'Buat link bayar') : deposit ? `Terima ${rp(amount)}` : last ? (isCash ? (given > amount ? `Selesai, kembali ${rp(given - amount)}` : 'Uang pas, selesai') : `Sudah diterima ${rp(amount)}`) : `Tambah ${METHODS[m]} ${rp(amount)}`}</Act>}>
+  return <Modal title={deposit ? 'Terima uang muka' : 'Bayar'} onClose={onClose} size={2} footer={<Act className="btn pri lg w" disabled={amount <= 0 || (online && !s.online) || (bill && !!intent)} onClick={() => (bill ? makeQr() : add())}>
+    {m === 'qris_dinamis' ? (intent ? 'Menunggu pembayaran' : `Buat QR ${rp(amount)}`) : m === 'link' ? (intent ? 'Menunggu pembayaran' : 'Buat link bayar') : m === 'edc' ? (intent ? 'Menunggu mesin EDC' : `Kirim ${rp(amount)} ke mesin EDC`) : deposit ? `Terima ${rp(amount)}` : last ? (isCash ? (given > amount ? `Selesai, kembali ${rp(given - amount)}` : 'Uang pas, selesai') : `Sudah diterima ${rp(amount)}`) : `Tambah ${METHODS[m]} ${rp(amount)}`}</Act>}>
     <div className="row sb top"><div><p className="mut sm">{deposit ? 'Sisa tagihan' : got || dep ? 'Sisa yang dibayar' : 'Total'}</p><p className="big">{rp(left)}</p>{round !== 0 && <p className="mut xs">Termasuk pembulatan tunai {num(round)}</p>}</div>
       {(dep > 0 || pays.length > 0) && <div className="sm r">{dep > 0 && <p>Uang muka {rp(dep)}</p>}{pays.map(p => <p key={p.id}>{METHODS[p.method]} {rp(p.amount)} {p.method !== 'tukar' && !p.intent_id && <button className="btn gh sm" onClick={() => setPays(pays.filter(x => x !== p))} aria-label="Hapus pembayaran">hapus</button>}</p>)}</div>}</div>
-    <div className="row wrap" role="radiogroup" aria-label="Cara bayar">{methods.map(k => <button key={k} role="radio" aria-checked={m === k} className={cx('chip', m === k && 'on')} disabled={!s.online && ['qris_dinamis', 'link', 'kartu_hadiah', 'saldo'].includes(k)} onClick={() => setM(k)}>{METHODS[k]}</button>)}</div>
+    <div className="row wrap" role="radiogroup" aria-label="Cara bayar">{methods.map(k => <button key={k} role="radio" aria-checked={m === k} className={cx('chip', m === k && 'on')} disabled={!s.online && ONLINE_METHODS.includes(k)} onClick={() => setM(k)}>{METHODS[k]}</button>)}</div>
     <F label={deposit ? 'Nilai uang muka' : 'Dibayar dengan cara ini'} hint={!deposit && 'Ubah angkanya untuk membagi pembayaran ke beberapa cara.'}><Money value={amount} onChange={setAmt} /></F>
     {isCash && <>
       {(set.currencies as any[])?.length > 0 && <Sel value={cur} onChange={v => { setCur(v); setTender(null) }} empty="Rupiah" options={(set.currencies as any[]).map(c => [c.code, `${c.code}, kurs ${num(c.rate)}`] as [string, string])} />}
@@ -91,8 +91,8 @@ export function PayBox({ d, customer, kitchen, onClose, onDone, exchange, deposi
       {given > amount && <div className="card c"><p className="mut sm">Kembalian</p><p className="big">{rp(given - amount)}</p></div>}
     </>}
     {m === 'qris' && <div className="col c">{set.static_qris ? <Qr v={set.static_qris} /> : <p className="mut">Gambar QRIS toko belum diisi di Pengaturan, Pembayaran. Arahkan pelanggan ke QRIS cetak Anda.</p>}<p className="warn sm">QRIS statis tidak memberi tahu aplikasi. Lihat uang masuk di aplikasi bank Anda dulu, baru tekan sudah diterima.</p></div>}
-    {(m === 'qris_dinamis' || m === 'link') && intent && <div className="col c">{intent.provider === 'demo' && <p className="tag warn" style={{ margin: '0 auto' }}>Demo, bukan pembayaran sungguhan</p>}{intent.qr_string && <Qr v={intent.qr_string} />}{intent.url && <><Qr v={intent.url} /><a href={intent.url} target="_blank" rel="noreferrer">Buka link bayar</a></>}
-      <p>{intent.status === 'menunggu' ? 'Menunggu pembayaran. Selesai sendiri begitu uangnya masuk.' : 'Kode ini sudah tidak berlaku.'}</p><div className="row" style={{ justifyContent: 'center' }}><Act onClick={() => check()}>Cek status</Act>{intent.provider === 'demo' && <Act className="btn acc" onClick={async () => { await call('POST', `/payments/intents/${intent.id}/simulate`, {}, 'device'); await check() }}>Simulasikan dibayar</Act>}{intent.status !== 'menunggu' && <button className="btn" onClick={() => setIntent(null)}>Buat baru</button>}</div></div>}
+    {bill && intent && <div className="col c">{intent.provider === 'demo' && <p className="tag warn" style={{ margin: '0 auto' }}>Demo, bukan pembayaran sungguhan</p>}{intent.qr_string && m !== 'edc' && <Qr v={intent.qr_string} />}{intent.url && <><Qr v={intent.url} /><a href={intent.url} target="_blank" rel="noreferrer">Buka link bayar</a></>}
+      <p>{intent.status === 'lunas' ? 'Tes berhasil. Mode uji tidak menyelesaikan penjualan sungguhan.' : intent.status === 'menunggu' ? (m === 'edc' ? 'Minta pelanggan menempelkan atau memasukkan kartu di mesin. Untuk membatalkan, tekan batal di mesinnya.' : 'Menunggu pembayaran. Selesai sendiri begitu uangnya masuk.') : m === 'edc' ? 'Pembayaran di mesin gagal atau dibatalkan.' : 'Kode ini sudah tidak berlaku.'}</p><div className="row" style={{ justifyContent: 'center' }}><Act onClick={() => check()}>Cek status</Act>{intent.provider === 'demo' && <Act className="btn acc" onClick={async () => { await call('POST', `/payments/intents/${intent.id}/simulate`, {}, 'device'); await check() }}>Simulasikan dibayar</Act>}{intent.status !== 'menunggu' && <button className="btn" onClick={() => setIntent(null)}>Buat baru</button>}</div></div>}
     {m === 'kartu_hadiah' && <F label="Kode kartu hadiah"><div className="row"><Text value={ref} onChange={v => setRef(v.toUpperCase())} /><Act onClick={async () => { const r = await call('POST', '/check', { kind: 'kartu_hadiah', code: ref }, 'device'); toast(`Saldo ${rp(r.balance)}`); setAmt(Math.min(left, r.balance)) }}>Cek saldo</Act></div></F>}
     {m === 'saldo' && customer && <p className="mut">Saldo {customer.name}: {rp(customer.store_credit)}</p>}
     {m === 'tempo' && customer && <><p className="mut">Utang {customer.name} sekarang {rp(customer.debt)}, batas {rp(customer.credit_limit)}.{customer.debt + amount > customer.credit_limit && <b className="bad"> Transaksi ini melewati batas dan akan ditandai untuk pemilik.</b>}</p><F label="Jatuh tempo"><Text type="date" value={due} onChange={setDue} /></F></>}

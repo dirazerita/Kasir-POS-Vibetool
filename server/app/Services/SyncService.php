@@ -58,6 +58,13 @@ class SyncService
 
                 continue;
             }
+            // Pesanan yang diterima lewat jaringan lokal bisa sampai ke sini sebelum perangkat asalnya mengirimnya.
+            if (! empty($op['lan']) && in_array($op['type'], ['order.status', 'order.cancel', 'order.deposit', 'sale.void', 'sale.refund'], true)
+                && ! Order::whereKey(json_decode($op['payload'], true)['order_id'] ?? '')->exists() && ! DB::table('sync_ops')->where('id', $id)->exists()) {
+                $out[] = ['id' => $id, 'status' => 'tunggu', 'error' => 'Menunggu perangkat asal mengirim pesanannya.'];
+
+                continue;
+            }
             try {
                 $out[] = DB::transaction(function () use ($dev, $op, $id) {
                     Ctx::clearRev();

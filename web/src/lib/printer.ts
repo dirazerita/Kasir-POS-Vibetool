@@ -3,7 +3,7 @@ import type { Row } from './receipt'
 
 /** Sambungan ke printer. Aplikasi Android dan Windows menyediakan window.KasirBridge; browser memakai Bluetooth LE, USB, atau serial. */
 export interface PrinterCfg { id: string; name: string; via: 'bridge' | 'ble' | 'usb' | 'serial' | 'sistem'; address: string; width: number; cut: boolean; drawer: boolean; receipt: boolean; stations: string[]; label?: boolean }
-interface Bridge { platform: string; version?: string; list(): string | Promise<string>; print(address: string, base64: string): string | Promise<string>; printHtml?(address: string, html: string): Promise<string>; say?(text: string): void }
+interface Bridge { platform: string; version?: string; list(): string | Promise<string>; print(address: string, base64: string): string | Promise<string>; printHtml?(address: string, html: string): Promise<string>; say?(text: string): void; io?(cmd: string, json: string): Promise<string>; onData?(f: (id: string, b64: string | null) => void): void }
 declare global { interface Window { KasirBridge?: Bridge } interface Navigator { bluetooth?: any; usb?: any } }
 
 const nav = navigator as any

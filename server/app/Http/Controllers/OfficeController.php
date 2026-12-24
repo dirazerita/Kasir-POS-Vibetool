@@ -335,6 +335,9 @@ class OfficeController
         if (isset($in['payment_provider']) && ! in_array($in['payment_provider'], ['midtrans', 'xendit', 'demo'], true)) {
             throw new Fail('Penyedia pembayaran tidak dikenal.');
         }
+        if (isset($in['edc_provider']) && ! in_array($in['edc_provider'], $b->is_demo ? ['xendit_edc', 'demo'] : ['xendit_edc'], true)) {
+            throw new Fail('Penyedia mesin EDC tidak dikenal.');
+        }
         if ($r->filled('outlet_id')) {
             $o = Perm::outlet($r->input('outlet_id'));
             // Yang sama dengan pengaturan usaha tidak perlu disimpan di outlet.
@@ -376,7 +379,7 @@ class OfficeController
     {
         Perm::need('pengaturan');
         $b = Ctx::business();
-        $allow = ['midtrans' => ['server_key', 'signature_key'], 'xendit' => ['secret_key', 'callback_token']];
+        $allow = ['midtrans' => ['server_key', 'signature_key'], 'xendit' => ['secret_key', 'callback_token'], 'xendit_edc' => ['secret_key', 'callback_token']];
         if ($r->isMethod('post')) {
             $p = $r->input('provider');
             isset($allow[$p]) || throw new Fail('Penyedia tidak dikenal.');
@@ -427,7 +430,9 @@ class OfficeController
     {
         Perm::need('pengaturan');
         $d = Device::findOrFail($id);
-        $d->update(['name' => mb_substr($r->input('name', $d->name), 0, 60)]);
+        $t = trim((string) $r->input('edc_terminal', $d->edc_terminal));
+        $t === '' || preg_match('/^[A-Za-z0-9_\-]{3,60}$/', $t) || throw new Fail('Nomor terminal EDC tidak dikenali.');
+        $d->update(['name' => mb_substr($r->input('name', $d->name), 0, 60), 'edc_terminal' => $t ?: null]);
 
         return $d;
     }

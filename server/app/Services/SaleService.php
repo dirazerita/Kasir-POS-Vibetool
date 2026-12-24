@@ -16,6 +16,7 @@ use App\Models\Product;
 use App\Models\Refund;
 use App\Models\Shift;
 use App\Models\User;
+use App\Services\Payments\Intents;
 use App\Support\Audit;
 use App\Support\Ctx;
 use App\Support\Fail;
@@ -26,7 +27,7 @@ use Illuminate\Support\Str;
 
 class SaleService
 {
-    public const METHODS = ['tunai', 'qris', 'qris_dinamis', 'kartu', 'ewallet', 'transfer', 'link', 'kartu_hadiah', 'saldo', 'tempo', 'tukar', 'kanal'];
+    public const METHODS = ['tunai', 'qris', 'qris_dinamis', 'kartu', 'edc', 'ewallet', 'transfer', 'link', 'kartu_hadiah', 'saldo', 'tempo', 'tukar', 'kanal'];
 
     /** Cara bayar yang diperiksa server, jadi tidak mungkin dilakukan saat offline. */
     public const ONLINE = ['qris_dinamis', 'link', 'kartu_hadiah', 'saldo'];
@@ -326,12 +327,16 @@ class SaleService
         switch ($m) {
             case 'qris_dinamis':
             case 'link':
+            case 'edc':
                 $intent = PaymentIntent::lockForUpdate()->find($p['intent_id'] ?? '');
                 if (! $intent || $intent->order_id !== $o->id || $intent->status !== 'lunas' || $intent->amount !== $amt) {
                     throw new Fail('Pembayaran online ini belum lunas menurut penyedia pembayaran.');
                 }
-                if ($intent->provider === 'demo' && ! Ctx::business()->is_demo) {
-                    throw new Fail('Pembayaran demo tidak berlaku untuk usaha sungguhan.');
+                if (($intent->kind === 'edc') !== ($m === 'edc')) {
+                    throw new Fail('Cara bayar tidak cocok dengan tagihannya.');
+                }
+                if (! Intents::real($intent)) {
+                    throw new Fail('Ini pembayaran uji, uangnya tidak berpindah. Tidak bisa menyelesaikan penjualan sungguhan.');
                 }
                 if (Payment::where('intent_id', $intent->id)->exists()) {
                     throw new Fail('Pembayaran online ini sudah dipakai.');
@@ -373,7 +378,7 @@ class SaleService
         }
         $fee = match (true) {
             $m === 'qris' || $m === 'qris_dinamis' => $amt <= $s['qris_free_until'] ? 0 : Cart::mulDiv($amt, $s['qris_fee_bp'], 10000),
-            $m === 'kartu' => Cart::mulDiv($amt, $s['edc_fee_bp'], 10000),
+            $m === 'kartu' || $m === 'edc' => Cart::mulDiv($amt, $s['edc_fee_bp'], 10000),
             $m === 'kanal' => Cart::mulDiv($amt, min(10000, (int) PriceLevel::where('channel', $o->channel)->value('channel_fee_bp')), 10000),
             default => 0,
         };

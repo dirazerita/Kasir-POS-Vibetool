@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, Menu, screen, session, shell } = require('electron')
+const { app, BrowserWindow, dialog, ipcMain, Menu, screen, session, shell } = require('electron')
 const fs = require('node:fs'), path = require('node:path')
 const { rapikan } = require('./alamat'), { kirim } = require('./cetak')
 
@@ -36,6 +36,13 @@ app.whenReady().then(() => {
   const boleh = (wc, p, o) => ['media', 'geolocation', 'fullscreen', 'clipboard-sanitized-write', 'serial', 'usb', 'hid'].includes(p) && asal(o) === server
   session.defaultSession.setPermissionRequestHandler((wc, p, cb, d) => cb(boleh(wc, p, d.requestingUrl)))
   session.defaultSession.setPermissionCheckHandler((wc, p, o) => boleh(wc, p, o))
+  // Timbangan dan alat serial lain: halaman meminta, orang memilih pintunya dari daftar.
+  session.defaultSession.setDevicePermissionHandler(d => ['serial', 'usb'].includes(d.deviceType) && asal(d.origin) === server)
+  session.defaultSession.on('select-serial-port', (e, list, wc, cb) => {
+    e.preventDefault()
+    if (!list.length) { dialog.showMessageBox(win, { type: 'info', message: 'Tidak ada pintu serial yang terlihat.', detail: 'Colokkan kabel timbangan dan pasang drivernya, lalu coba lagi.' }); return cb('') }
+    dialog.showMessageBox(win, { type: 'question', message: 'Pilih pintu serial', buttons: [...list.map(p => `${p.displayName || p.portName} (${p.portName})`), 'Batal'], cancelId: list.length }).then(r => cb(list[r.response]?.portId ?? ''))
+  })
   win = new BrowserWindow({ width: 1280, height: 800, minWidth: 360, autoHideMenuBar: true, icon: path.join(__dirname, 'ikon.png'), backgroundColor: '#f4f2ea', webPreferences: web(true) })
   win.maximize(); jaga(win)
   win.webContents.on('did-fail-load', (e, code, desc, url, main) => { if (main && code !== -3) win.loadFile(path.join(__dirname, 'alamat.html'), { query: { gagal: desc, server: server ?? '' } }) })
@@ -56,6 +63,8 @@ ipcMain.handle('halaman', async (e, address, html) => {
     return await new Promise(r => w.webContents.print({ silent: !!nama, ...(nama ? { deviceName: nama } : {}), printBackground: true, margins: { marginType: 'none' } }, (ok, why) => r(ok || /cancel/i.test(why) ? 'ok' : 'Gagal mencetak: ' + why)))
   } finally { w.destroy() }
 })
+const io = require('./io')((id, d) => { if (win && !win.isDestroyed()) win.webContents.send('data', id, d) })
+ipcMain.handle('io', async (e, f, j) => JSON.stringify(sah(e) ? await io(f, JSON.parse(j)) : { error: 'Ditolak' }))
 ipcMain.handle('ganti', e => { if (sah(e)) ganti() })
 // Halaman alamat berjalan dari berkas lokal; alamat baru dikirim lewat judul halaman supaya tidak perlu jembatan lain.
 app.on('web-contents-created', (_, wc) => wc.on('page-title-updated', (e, t) => {

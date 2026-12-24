@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Services\Ledger;
 use App\Services\SyncService;
 use App\Support\Ctx;
+use App\Support\Fail;
 use App\Support\Settings;
 use Illuminate\Http\Request;
 
@@ -24,8 +25,28 @@ class SyncController
         $o = \App\Models\Outlet::find(Ctx::$device->outlet_id);
 
         return SyncService::pull(Ctx::$device, (array) $r->input('cursors', [])) + [
-            'settings' => Settings::for($o), 'business' => ['id' => $b->id, 'name' => $b->name, 'slug' => $b->slug, 'type' => $b->type, 'is_demo' => $b->is_demo], 'epoch' => $b->epoch,
+            'settings' => Settings::for($o), 'business' => ['id' => $b->id, 'name' => $b->name, 'slug' => $b->slug, 'type' => $b->type, 'is_demo' => $b->is_demo], 'epoch' => $b->epoch] + ((int) $r->input('epoch') !== $b->epoch ? ['outlets' => AuthController::me()['outlets']] : []) + [
+            'lan' => ['key' => self::lanKey(), 'hub' => \App\Models\Device::where('outlet_id', Ctx::$device->outlet_id)->whereNull('revoked_at')->whereNotNull('lan_addr')->orderByDesc('updated_at')->value('lan_addr')],
             'device' => Ctx::$device->only(['id', 'name', 'code', 'mode', 'outlet_id']), 'server_time' => now()->toIso8601ZuluString()];
+    }
+
+    /** Kunci pesan antarperangkat di jaringan lokal outlet ini. Berganti begitu ada perangkat yang dicabut. */
+    private static function lanKey(): string
+    {
+        $o = Ctx::$device->outlet_id;
+
+        return hash_hmac('sha256', "lan|$o|".\App\Models\Device::where('outlet_id', $o)->whereNotNull('revoked_at')->count(), (string) config('app.key'));
+    }
+
+    /** Perangkat ini menjadi (atau berhenti menjadi) penghubung jaringan lokal. */
+    public function lan(Request $r)
+    {
+        $a = $r->input('addr');
+        $a === null || (is_string($a) && preg_match('/^(10\.\d{1,3}|192\.168|172\.(1[6-9]|2\d|3[01])|169\.254)\.\d{1,3}\.\d{1,3}:\d{4,5}$/', $a)) || throw new Fail('Alamat jaringan lokal tidak dikenali.');
+        $a && \App\Models\Device::where('outlet_id', Ctx::$device->outlet_id)->update(['lan_addr' => null]);
+        Ctx::$device->update(['lan_addr' => $a]);
+
+        return ['ok' => true];
     }
 
     /** Cek voucher, kartu hadiah, dan saldo sebelum dipakai. */

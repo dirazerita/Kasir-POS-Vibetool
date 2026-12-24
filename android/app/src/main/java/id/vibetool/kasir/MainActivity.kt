@@ -51,7 +51,10 @@ import java.util.concurrent.Executors
 class MainActivity : ComponentActivity() {
     private lateinit var web: WebView
     private lateinit var printers: Printers
+    private lateinit var aliran: Aliran
+    private var jawab: JavaScriptReplyProxy? = null
     private val bg = Executors.newSingleThreadExecutor()
+    private val alat = Executors.newCachedThreadPool()
     private val prefs by lazy { getSharedPreferences("kasir", Context.MODE_PRIVATE) }
     private var tts: TextToSpeech? = null
     private var second: Presentation? = null
@@ -67,6 +70,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(b)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         printers = Printers(this)
+        aliran = Aliran(this, printers) { id, d -> runOnUiThread { runCatching { jawab?.postMessage(JSONObject().put("id", 0).put("s", id).put("v", d ?: JSONObject.NULL).toString()) } } }
         tts = TextToSpeech(this) { if (it == TextToSpeech.SUCCESS) tts?.language = Locale("id", "ID") }
         web = WebView(this)
         val root = FrameLayout(this).apply { addView(web, ViewGroup.LayoutParams(-1, -1)) }
@@ -157,6 +161,11 @@ class MainActivity : ComponentActivity() {
                 if (Build.VERSION.SDK_INT >= 31 && !printers.mayBluetooth()) need(Manifest.permission.BLUETOOTH_CONNECT) { go() } else go()
             }
             "print" -> bg.execute { answer(runCatching { printers.print(m.getString("a"), Base64.decode(m.getString("b"), Base64.DEFAULT)); "ok" }.getOrElse { it.message ?: "Gagal mencetak." }) }
+            "io" -> {
+                jawab = reply
+                val go = { alat.execute { answer(runCatching { aliran.jalan(m.getString("a"), JSONObject(m.optString("b", "{}"))).toString() }.getOrElse { JSONObject().put("error", it.message ?: "Alat tidak menjawab.").toString() }) } }
+                if (m.optString("a") == "ports" && Build.VERSION.SDK_INT >= 31 && !printers.mayBluetooth()) need(Manifest.permission.BLUETOOTH_CONNECT) { go() } else go()
+            }
             "html" -> { printPage(m.optString("b")); answer("ok") }
             "say" -> tts?.speak(m.optString("a").take(300), TextToSpeech.QUEUE_ADD, null, "kasir")
             "save" -> bg.execute { answer(runCatching { save(m.getString("a"), Base64.decode(m.getString("b"), Base64.DEFAULT)); "ok" }.getOrElse { "Berkas gagal disimpan." }) }
@@ -235,6 +244,8 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() {
         second?.dismiss()
         tts?.shutdown()
+        aliran.tutup()
+        alat.shutdown()
         bg.shutdown()
         web.destroy()
         super.onDestroy()
@@ -244,10 +255,10 @@ class MainActivity : ComponentActivity() {
         /** Menyamakan antarmuka printer dengan aplikasi Windows, dan menyimpan unduhan blob yang tidak didukung WebView. */
         private val BRIDGE = """
             (function(){ if (window.KasirBridge || !window.KasirNative) return;
-              var n = 0, wait = {};
-              KasirNative.onmessage = function(e){ var m = JSON.parse(e.data); if (wait[m.id]) { wait[m.id](m.v); delete wait[m.id] } };
+              var n = 0, wait = {}, data = null;
+              KasirNative.onmessage = function(e){ var m = JSON.parse(e.data); if (m.id === 0) { if (data) data(m.s, m.v); return } if (wait[m.id]) { wait[m.id](m.v); delete wait[m.id] } };
               function call(f, a, b){ return new Promise(function(r){ var id = ++n; wait[id] = r; KasirNative.postMessage(JSON.stringify({id: id, f: f, a: a, b: b})) }) }
-              window.KasirBridge = { platform: 'Android', version: '${BuildConfig.VERSION_NAME}', list: function(){ return call('list') }, print: function(a, b){ return call('print', a, b) }, printHtml: function(a, h){ return call('html', a, h) }, say: function(t){ call('say', t) }, server: function(){ call('server') } };
+              window.KasirBridge = { platform: 'Android', version: '${BuildConfig.VERSION_NAME}', list: function(){ return call('list') }, print: function(a, b){ return call('print', a, b) }, printHtml: function(a, h){ return call('html', a, h) }, say: function(t){ call('say', t) }, io: function(f, j){ return call('io', f, j) }, onData: function(f){ data = f }, server: function(){ call('server') } };
               var click = HTMLAnchorElement.prototype.click;
               HTMLAnchorElement.prototype.click = function(){ var a = this; if (!a.download || a.href.indexOf('blob:') !== 0) return click.call(a);
                 fetch(a.href).then(function(r){ return r.blob() }).then(function(b){ var f = new FileReader(); f.onload = function(){ call('save', a.download, String(f.result).split(',')[1] || '') }; f.readAsDataURL(b) }) };

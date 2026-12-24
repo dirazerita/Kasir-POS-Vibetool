@@ -105,7 +105,7 @@ class MoneyController
                 continue;
             }
             $day = \Carbon\CarbonImmutable::parse($x['date']);
-            $base = Payment::whereIn('method', ['transfer', 'qris', 'qris_dinamis', 'kartu', 'ewallet', 'link'])->where('reversed', false)->whereNull('bank_line_id');
+            $base = Payment::whereIn('method', ['transfer', 'qris', 'qris_dinamis', 'kartu', 'edc', 'ewallet', 'link'])->where('reversed', false)->whereNull('bank_line_id');
             $p = (clone $base)->whereRaw('amount - fee = ?', [$x['amount']])->whereBetween('business_date', [$day->subDays(3)->toDateString(), $day->toDateString()])->orderByDesc('business_date')->first();
             if ($p) {
                 $p->update(['bank_line_id' => $l->id]);
@@ -115,7 +115,7 @@ class MoneyController
                 continue;
             }
             // Pencairan harian: satu mutasi untuk semua transaksi satu cara bayar di satu hari.
-            foreach (['qris', 'qris_dinamis', 'kartu', 'link'] as $me) {
+            foreach (['qris', 'qris_dinamis', 'kartu', 'edc', 'link'] as $me) {
                 for ($i = 0; $i <= 3; $i++) {
                     $q = (clone $base)->where('method', $me)->where('business_date', $day->subDays($i)->toDateString());
                     if ((clone $q)->count() > 1 && (int) (clone $q)->selectRaw('sum(amount - fee) s')->value('s') === (int) $x['amount']) {

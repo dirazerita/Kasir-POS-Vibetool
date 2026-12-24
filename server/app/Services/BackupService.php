@@ -319,8 +319,10 @@ class BackupService
 
         if (is_array($h['pengaturan'] ?? null)) {
             $s = $h['pengaturan'];
-            if (! $b->is_demo && ($s['payment_provider'] ?? '') === 'demo') {
-                unset($s['payment_provider']); // pembayaran tiruan tidak boleh terbawa ke usaha sungguhan
+            foreach (['payment_provider', 'edc_provider', 'ppob_provider', 'courier_provider'] as $k) {
+                if (! $b->is_demo && ($s[$k] ?? '') === 'demo') {
+                    unset($s[$k]); // pembayaran tiruan tidak boleh terbawa ke usaha sungguhan
+                }
             }
             $b->settings = Settings::clean($s) + ['cost_method' => ($s['cost_method'] ?? '') === 'fifo' ? 'fifo' : 'rata', 'cost_method_since' => $s['cost_method_since'] ?? null];
             $b->type = in_array($h['jenis'] ?? '', ['toko', 'resto', 'jasa'], true) ? $h['jenis'] : $b->type;

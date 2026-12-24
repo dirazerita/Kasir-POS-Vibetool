@@ -37,7 +37,7 @@ class DemoData
     public static function make(string $type): M\User
     {
         $names = ['resto' => 'Kedai Contoh', 'toko' => 'Toko Contoh', 'jasa' => 'Jasa Contoh'];
-        $set = ['payment_provider' => 'demo', 'store_open' => true, 'table_order_open' => true, 'booking_open' => true, 'store_delivery_fee' => 10000, 'receipt_footer' => 'Terima kasih, sampai jumpa lagi'];
+        $set = ['payment_provider' => 'demo', 'edc_provider' => 'demo', 'store_open' => true, 'table_order_open' => true, 'booking_open' => true, 'store_delivery_fee' => 10000, 'receipt_footer' => 'Terima kasih, sampai jumpa lagi'];
         $set += match ($type) {
             'resto' => ['tax_type' => 'pbjt', 'tax_name' => 'Pajak resto', 'tax_bp' => 1000, 'service_bp' => 500],
             'toko' => ['tax_type' => 'ppn', 'tax_name' => 'PPN', 'tax_bp' => 1100, 'tax_inclusive' => true],

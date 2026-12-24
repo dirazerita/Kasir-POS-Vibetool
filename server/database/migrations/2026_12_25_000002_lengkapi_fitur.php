@@ -34,6 +34,7 @@ return new class extends Migration
             $t->string('edc_terminal', 60)->nullable();
             $t->string('lan_addr', 60)->nullable();
         });
+        Schema::table('payment_intents', fn (Blueprint $t) => $t->boolean('sandbox')->default(false));
         // Lapisan harga beli untuk HPP masuk pertama keluar pertama.
         $this->make('stock_layers', function (Blueprint $t) {
             $t->uuid('outlet_id');
@@ -152,6 +153,7 @@ return new class extends Migration
         foreach (['chat_messages', 'chats', 'broadcast_items', 'broadcasts', 'shipments', 'ppob_tx', 'rate_tables', 'pay_profiles', 'stock_layers'] as $t) {
             Schema::dropIfExists($t);
         }
+        Schema::table('payment_intents', fn (Blueprint $t) => $t->dropColumn('sandbox'));
         Schema::table('devices', fn (Blueprint $t) => $t->dropColumn(['edc_terminal', 'lan_addr']));
         Schema::table('customers', fn (Blueprint $t) => $t->dropColumn(['consent_at', 'consent_from']));
         Schema::table('products', fn (Blueprint $t) => $t->dropColumn(['weight_g', 'ppob_sku', 'ppob_kind']));
