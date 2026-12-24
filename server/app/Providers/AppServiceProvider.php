@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Providers;
+
+use App\Support\Ctx;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\URL;
+use Illuminate\Support\ServiceProvider;
+
+class AppServiceProvider extends ServiceProvider
+{
+    public function boot(): void
+    {
+        if (str_starts_with((string) config('app.url'), 'https://')) {
+            URL::forceScheme('https');
+        }
+        $who = fn (Request $r) => $r->bearerToken() ? sha1($r->bearerToken()) : $r->ip();
+        RateLimiter::for('masuk', fn (Request $r) => [Limit::perMinute(10)->by($r->ip()), Limit::perMinute(6)->by('e'.strtolower((string) $r->input('email', $r->ip())))]);
+        RateLimiter::for('pin', fn (Request $r) => Limit::perMinute(20)->by($who($r)));
+        RateLimiter::for('pos', fn (Request $r) => Limit::perMinute(600)->by($who($r)));
+        RateLimiter::for('publik', fn (Request $r) => Limit::perMinute(120)->by($r->ip()));
+        RateLimiter::for('pesan', fn (Request $r) => Limit::perMinute(12)->by($r->ip()));
+    }
+}

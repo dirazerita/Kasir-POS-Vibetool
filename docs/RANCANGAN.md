@@ -59,7 +59,7 @@ Stok adalah buku mutasi (`stock_movements`). Angka stok diubah dengan penambahan
 ## Model data
 
 `businesses` > `outlets`, `roles`, `users`, `devices`.
-Produk: `products` (varian = produk anak), `categories`, `product_prices` (per outlet, tingkat harga, jumlah minimal), `product_units`, `product_components` (resep dan paket), `modifier_groups`.
+Produk: `products` (varian = produk anak; harga bertingkat, satuan, dan resep/isi paket disimpan di kolom JSON `prices`, `units`, `components`), `categories`, `price_levels`, `modifier_groups`, `stations`.
 Stok: `stocks`, `stock_movements`, `stock_batches`, `serials`, `purchases`, `stock_docs` (transfer, opname, rusak, produksi, konsinyasi).
 Penjualan: `orders`, `order_items`, `payments`, `refunds`, `payment_intents`, `shifts`, `cash_moves`, `promos`, `vouchers`, `gift_cards`.
 Pelanggan: `customers`, `customer_tiers`, `customer_ledger`, `customer_packages`, `feedbacks`.

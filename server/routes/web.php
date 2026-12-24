@@ -1,0 +1,134 @@
+<?php
+
+use App\Http\Controllers as C;
+use App\Http\Middleware\PosAuth;
+use App\Http\Middleware\Tx;
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('api')->group(function () {
+    Route::middleware('throttle:masuk')->group(function () {
+        Route::post('auth/register', [C\AuthController::class, 'register']);
+        Route::post('auth/demo', [C\AuthController::class, 'demo']);
+        Route::post('auth/login', [C\AuthController::class, 'login']);
+        Route::post('auth/activate', [C\AuthController::class, 'activate']);
+    });
+    Route::post('auth/pin', [C\AuthController::class, 'pin'])->middleware([PosAuth::class.':device', 'throttle:pin']);
+
+    Route::middleware([PosAuth::class.':device', 'throttle:pos'])->group(function () {
+        Route::post('sync/push', [C\SyncController::class, 'push']);
+        Route::post('sync/pull', [C\SyncController::class, 'pull']);
+        Route::post('check', [C\SyncController::class, 'check'])->middleware('throttle:pin');
+        Route::post('payments/intents', [C\PaymentController::class, 'create']);
+        Route::get('payments/intents/{id}', [C\PaymentController::class, 'show']);
+        Route::post('payments/intents/{id}/simulate', [C\PaymentController::class, 'simulate']);
+    });
+
+    Route::middleware([PosAuth::class.':user', 'throttle:pos', Tx::class])->group(function () {
+        Route::get('me', [C\AuthController::class, 'whoami']);
+        Route::post('auth/logout', [C\AuthController::class, 'logout']);
+        Route::post('auth/set-pin', [C\AuthController::class, 'setPin'])->middleware('throttle:pin');
+        Route::post('auth/set-password', [C\AuthController::class, 'setPassword'])->middleware('throttle:pin');
+        Route::post('devices', [C\AuthController::class, 'registerDevice']);
+        Route::post('devices/invite', [C\AuthController::class, 'invite']);
+        Route::get('devices', [C\OfficeController::class, 'devices']);
+        Route::put('devices/{id}', [C\OfficeController::class, 'updateDevice']);
+        Route::delete('devices/{id}', [C\OfficeController::class, 'revokeDevice']);
+        Route::get('sync/rejected', [C\OfficeController::class, 'rejectedOps']);
+
+        Route::get('r/{name}', [C\ResourceController::class, 'index']);
+        Route::post('r/{name}', [C\ResourceController::class, 'store']);
+        Route::put('r/{name}/{id}', [C\ResourceController::class, 'update']);
+        Route::delete('r/{name}/{id}', [C\ResourceController::class, 'destroy']);
+
+        Route::post('upload', [C\OfficeController::class, 'upload']);
+        Route::post('products/import', [C\OfficeController::class, 'import']);
+        Route::post('products/reprice', [C\OfficeController::class, 'reprice']);
+        Route::get('purchases', [C\OfficeController::class, 'purchases']);
+        Route::post('purchases', [C\OfficeController::class, 'savePurchase']);
+        Route::put('purchases/{id}', [C\OfficeController::class, 'savePurchase']);
+        Route::post('purchases/{id}/{act}', [C\OfficeController::class, 'purchaseAction']);
+        Route::get('stock-docs', [C\OfficeController::class, 'docs']);
+        Route::post('stock-docs', [C\OfficeController::class, 'saveDoc']);
+        Route::put('stock-docs/{id}', [C\OfficeController::class, 'saveDoc']);
+        Route::post('stock-docs/{id}/process', [C\OfficeController::class, 'processDoc']);
+        Route::post('stock-docs/{id}/cancel', [C\OfficeController::class, 'cancelDoc']);
+        Route::get('stock-movements', [C\OfficeController::class, 'movements']);
+        Route::get('serials', [C\OfficeController::class, 'serials']);
+
+        Route::get('customers/{id}', [C\OfficeController::class, 'customer']);
+        Route::post('customers/{id}/adjust', [C\OfficeController::class, 'adjustCustomer']);
+        Route::post('customers/{id}/merge', [C\OfficeController::class, 'mergeCustomer']);
+        Route::post('customers/{id}/forget', [C\OfficeController::class, 'forgetCustomer']);
+        Route::get('gift-cards', [C\OfficeController::class, 'giftCards']);
+        Route::post('gift-cards', [C\OfficeController::class, 'issueGiftCard']);
+        Route::get('audience', [C\OfficeController::class, 'audience']);
+
+        Route::post('settings', [C\OfficeController::class, 'settings']);
+        Route::match(['get', 'post'], 'secrets', [C\OfficeController::class, 'secrets']);
+        Route::get('api-keys', [C\OfficeController::class, 'apiKeys']);
+        Route::post('api-keys', [C\OfficeController::class, 'createApiKey']);
+        Route::delete('api-keys/{id}', [C\OfficeController::class, 'deleteApiKey']);
+        Route::get('backup', [C\OfficeController::class, 'backup']);
+
+        Route::get('expenses', [C\MoneyController::class, 'expenses']);
+        Route::post('expenses', [C\MoneyController::class, 'addExpense']);
+        Route::delete('expenses/{id}', [C\MoneyController::class, 'deleteExpense']);
+        Route::post('journals', [C\MoneyController::class, 'journal']);
+        Route::get('bank', [C\MoneyController::class, 'bank']);
+        Route::post('bank/import', [C\MoneyController::class, 'importBank']);
+        Route::post('bank/{id}/match', [C\MoneyController::class, 'matchBank']);
+        Route::get('attendance', [C\MoneyController::class, 'attendance']);
+        Route::put('attendance/{id}', [C\MoneyController::class, 'fixAttendance']);
+        Route::get('attendance/{id}/photo/{which}', [C\MoneyController::class, 'photo']);
+        Route::post('payroll', [C\MoneyController::class, 'payroll']);
+        Route::put('payroll/{id}', [C\MoneyController::class, 'editPayroll']);
+        Route::post('payroll/{id}/pay', [C\MoneyController::class, 'payPayroll']);
+        Route::post('consignors/pay', [C\MoneyController::class, 'payConsignor']);
+
+        Route::get('dashboard', [C\ReportController::class, 'dashboard']);
+        Route::get('reports/{name}', [C\ReportController::class, 'show']);
+        Route::get('forecast', [C\ReportController::class, 'forecast']);
+        Route::get('audit', [C\ReportController::class, 'audit']);
+        Route::get('orders', [C\ReportController::class, 'orders']);
+    });
+
+    // Halaman pelanggan
+    Route::prefix('p')->middleware('throttle:publik')->group(function () {
+        Route::get('toko/{slug}', [C\PublicController::class, 'shop']);
+        Route::post('toko/{slug}', [C\PublicController::class, 'shopOrder'])->middleware('throttle:pesan');
+        Route::get('meja/{token}', [C\PublicController::class, 'tableMenu']);
+        Route::post('meja/{token}', [C\PublicController::class, 'tableOrder'])->middleware('throttle:pesan');
+        Route::get('struk/{token}', [C\PublicController::class, 'receipt']);
+        Route::post('struk/{token}/bayar', [C\PublicController::class, 'pay'])->middleware('throttle:pesan');
+        Route::get('struk/{token}/bayar/{id}', [C\PublicController::class, 'payStatus']);
+        Route::post('struk/{token}/ulasan', [C\PublicController::class, 'feedback'])->middleware('throttle:pesan');
+        Route::get('janji/{slug}', [C\PublicController::class, 'bookingInfo']);
+        Route::post('janji/{slug}', [C\PublicController::class, 'book'])->middleware('throttle:pesan');
+    });
+
+    Route::post('hook/{provider}/{business}', [C\PaymentController::class, 'hook'])->middleware('throttle:publik');
+
+    Route::prefix('v1')->middleware([PosAuth::class.':api', 'throttle:pos'])->group(function () {
+        Route::get('outlets', [C\ApiController::class, 'outlets']);
+        Route::get('products', [C\ApiController::class, 'products']);
+        Route::get('stock', [C\ApiController::class, 'stock']);
+        Route::get('orders', [C\ApiController::class, 'orders']);
+        Route::post('orders', [C\ApiController::class, 'createOrder']);
+        Route::get('customers', [C\ApiController::class, 'customers']);
+    });
+
+    Route::any('{any}', fn () => response()->json(['message' => 'Alamat tidak dikenal.'], 404))->where('any', '.*');
+});
+
+Route::get('gambar/{path}', function (string $path) {
+    abort_unless(preg_match('#^[A-Za-z0-9\-]+/[A-Za-z0-9]+\.jpg$#', $path) && Storage::disk('local')->exists("gambar/$path"), 404);
+
+    return response(Storage::disk('local')->get("gambar/$path"), 200, ['Content-Type' => 'image/jpeg', 'Cache-Control' => 'public, max-age=31536000, immutable']);
+})->where('path', '.*');
+
+// Aplikasi web (hasil build web/ disalin ke public/app)
+Route::get('{any?}', function () {
+    $f = public_path('app/index.html');
+
+    return is_file($f) ? response(file_get_contents($f), 200, ['Content-Type' => 'text/html; charset=utf-8', 'Cache-Control' => 'no-cache']) : response('Aplikasi web belum dibangun. Jalankan "npm run build" di folder web.', 503);
+})->where('any', '.*');

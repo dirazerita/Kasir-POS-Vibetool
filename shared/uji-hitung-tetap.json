@@ -1,0 +1,16 @@
+[
+ {"nama":"PBJT Jakarta, service dari harga sesudah diskon (contoh resmi Bapenda)","in":{"lines":[{"id":"a","qty_m":1000,"price":100000}],"discount":{"type":"pct","value":2000},"cfg":{"tax_bp":1000,"service_bp":500,"service_base":"after"}},"harap":{"net":80000,"service":4000,"tax":8400,"total":92400}},
+ {"nama":"PBJT Jakarta, service dari harga sebelum diskon (contoh resmi Bapenda)","in":{"lines":[{"id":"a","qty_m":1000,"price":100000}],"discount":{"type":"pct","value":2000},"cfg":{"tax_bp":1000,"service_bp":500,"service_base":"before"}},"harap":{"net":80000,"service":5000,"tax":8500,"total":93500}},
+ {"nama":"PPN 12% x 11/12 di luar harga","in":{"lines":[{"id":"a","qty_m":1000,"price":100000}],"cfg":{"tax_bp":1100}},"harap":{"tax":11000,"total":111000}},
+ {"nama":"PPN sudah termasuk harga","in":{"lines":[{"id":"a","qty_m":1000,"price":111000}],"cfg":{"tax_bp":1100,"tax_inclusive":true}},"harap":{"tax":11000,"total":111000}},
+ {"nama":"Timbangan 0,275 kg x Rp29.000","in":{"lines":[{"id":"a","qty_m":275,"price":29000}]},"harap":{"gross":7975,"total":7975}},
+ {"nama":"Pembulatan tunai terdekat ke atas","in":{"lines":[{"id":"a","qty_m":1000,"price":12750}],"cfg":{"round_to":100,"round_mode":"nearest"},"cash_rounding":true},"harap":{"rounding":50,"total":12800}},
+ {"nama":"Pembulatan tunai ke bawah","in":{"lines":[{"id":"a","qty_m":1000,"price":12790}],"cfg":{"round_to":100,"round_mode":"down"},"cash_rounding":true},"harap":{"rounding":-90,"total":12700}},
+ {"nama":"Tanpa tunai tidak dibulatkan","in":{"lines":[{"id":"a","qty_m":1000,"price":12790}],"cfg":{"round_to":100,"round_mode":"nearest"}},"harap":{"rounding":0,"total":12790}},
+ {"nama":"Diskon Rp100 dibagi tiga barang sama, tidak ada rupiah hilang","in":{"lines":[{"id":"a","qty_m":1000,"price":1000},{"id":"b","qty_m":1000,"price":1000},{"id":"c","qty_m":1000,"price":1000}],"discount":{"type":"amt","value":100}},"harap":{"order_discount":100,"net":2900,"total":2900}},
+ {"nama":"Diskon lebih besar dari harga berhenti di nol","in":{"lines":[{"id":"a","qty_m":1000,"price":5000,"discount":{"type":"amt","value":9000}}],"discount":{"type":"amt","value":5000}},"harap":{"item_discount":5000,"order_discount":0,"total":0}},
+ {"nama":"Barang bebas pajak tidak ikut dasar pajak","in":{"lines":[{"id":"a","qty_m":1000,"price":10000},{"id":"b","qty_m":1000,"price":10000,"tax_exempt":true}],"cfg":{"tax_bp":1100}},"harap":{"tax":1100,"total":21100}},
+ {"nama":"Topping dikali jumlah","in":{"lines":[{"id":"a","qty_m":2000,"price":22000,"modifiers":[{"name":"espresso","price":6000,"qty":2}]}]},"harap":{"gross":68000,"total":68000}},
+ {"nama":"Ongkir dan tip tidak kena pajak","in":{"lines":[{"id":"a","qty_m":1000,"price":10000}],"cfg":{"tax_bp":1000},"delivery_fee":8000,"tip":2000},"harap":{"tax":1000,"total":21000}},
+ {"nama":"Baris yang dibatalkan tidak dihitung","in":{"lines":[{"id":"a","qty_m":1000,"price":10000},{"id":"b","qty_m":1000,"price":99000,"voided":true}]},"harap":{"total":10000}}
+]
