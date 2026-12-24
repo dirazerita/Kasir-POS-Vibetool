@@ -186,7 +186,7 @@ test('jasa: terima servis dengan uang muka, ubah tahap, lunasi, cetak faktur', a
   expect(err).toEqual([])
 })
 
-test('bahasa Inggris: layar kasir dan pembeli berganti bahasa', async ({ page: p }) => {
+test('bahasa Inggris: layar kasir, laporan, dan pengaturan berganti bahasa', async ({ page: p }) => {
   await demo(p, 'Toko')
   await p.getByRole('button', { name: 'English' }).click()
   await expect(p.getByPlaceholder('Search or scan an item (F2)')).toBeVisible()
@@ -194,6 +194,12 @@ test('bahasa Inggris: layar kasir dan pembeli berganti bahasa', async ({ page: p
   await p.getByRole('button', { name: 'Pay', exact: true }).click()
   await p.getByRole('button', { name: 'Exact cash, finish' }).click()
   await expect(p.getByRole('button', { name: 'Next sale' })).toBeVisible()
+  await p.goto('/keuangan')
+  await expect(p.getByText('Net profit')).toBeVisible()
+  await p.goto('/laporan/harian')
+  await expect(p.getByRole('heading', { name: /Sales per day/ }).or(p.getByText('Sales per day')).first()).toBeVisible()
+  await p.goto('/pengaturan/layanan')
+  await expect(p.getByText('Phone credit, electricity tokens and bills')).toBeVisible()
 })
 
 test('gabung meja lalu pisah bill: tidak ada barang hilang atau terhitung dua kali', async ({ page: p }) => {
@@ -283,7 +289,7 @@ test('jawaban server hilang saat bayar dengan voucher: tidak bisa dibayar dua ka
   await expect(p.getByText('Potongan voucher').first()).toBeVisible()
   await p.locator('.md').getByRole('button', { name: /^(Simpan|Pakai)$/ }).last().click()
   // Server menerima penjualannya, tetapi jawabannya tidak pernah sampai.
-  await c.route('**/api/sync/push', async r => { await r.fetch().catch(() => {}); await r.abort() })
+  await c.route('**/api/sync/push', async r => { if (!r.request().postData()?.includes('sale.create')) return r.continue(); await r.fetch().catch(() => {}); await r.abort() })
   await p.getByRole('button', { name: 'Bayar', exact: true }).click()
   await p.getByRole('button', { name: 'Uang pas, selesai' }).click()
   await expect(p.getByText(/Koneksi putus/)).toBeVisible()

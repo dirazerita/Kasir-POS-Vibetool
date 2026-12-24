@@ -68,3 +68,4 @@ table.t { width: 100%; border-collapse: collapse } .t th { text-align: left; fon
 }
 @media (min-width: 721px) { .cartbar { display: none !important } }
 @media print { body > *:not(.cetak) { display: none } }
+.obrol{display:grid;gap:16px;grid-template-columns:minmax(220px,1fr) minmax(0,2fr);align-items:start}@media(max-width:760px){.obrol{grid-template-columns:minmax(0,1fr)}}

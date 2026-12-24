@@ -90,7 +90,7 @@ function Shell() {
     <main className="main">
       <div className="topb mobi" style={{ display: undefined }}><button className="btn gh ic" onClick={() => setOpen(true)} aria-label="Buka menu"><Menu /></button><b className="grow el">{cur?.[1] ?? s.me?.business.name}</b>{dev && <button className="btn gh ic" onClick={lock} aria-label="Kunci layar"><LockI size={18} /></button>}</div>
       {neu && <div className="strip info">Versi baru siap dipakai.<button className="btn sm" onClick={() => { navigator.serviceWorker.addEventListener('controllerchange', () => location.reload()); neu.postMessage('aktifkan') }}>Muat ulang</button></div>}
-      {s.me?.business.is_demo && path !== '/' && <div className="strip info">Usaha contoh. Pembayaran digitalnya hanya simulasi dan datanya dihapus setelah beberapa hari.</div>}
+      {s.me?.business.is_demo && path !== '/' && <div className="strip info">Usaha contoh. Pembayaran digital, pulsa, kurir, dan pesannya hanya simulasi. Datanya dihapus setelah beberapa hari.</div>}
       {dev && !s.online && <div className="strip warn"><CloudOff size={15} />Tanpa internet. Jualan tetap jalan{n?.q ? `, ${n.q} catatan menunggu dikirim` : ''}.<button className="btn sm" onClick={() => syncNow()}>Coba sambung</button></div>}
       {dev && s.online && !!n?.q && n.q > 5 && <div className="strip info"><RefreshCw size={14} />Mengirim {n.q} catatan...</div>}
       {dev && !!n?.bad && path !== '/riwayat' && <div className="strip bad">{n.bad} catatan ditolak server.<Link className="btn sm" href="/riwayat">Tinjau</Link></div>}

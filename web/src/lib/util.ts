@@ -1,3 +1,4 @@
+import { lang } from '../i18n/jsx-runtime'
 /** Nomor unik urut waktu (UUIDv7), jalan juga di http biasa (jaringan lokal). */
 let last = 0, seq = 0
 export function uid(): string {
@@ -19,9 +20,11 @@ export const parseQty = (s: string) => Math.round(Math.max(0, parseNum(s)) * 100
 
 let tz = 'Asia/Jakarta'
 export const setTz = (z?: string) => { if (z) tz = z }
-const df = (o: Intl.DateTimeFormatOptions) => (d: string | number | Date | null | undefined) => d ? new Intl.DateTimeFormat('id-ID', { timeZone: tz, ...o }).format(new Date(d)) : '-'
+/** Nama bulan mengikuti bahasa layar; angka tetap cara Indonesia. */
+const LOK = lang() === 'en' ? 'en-GB' : 'id-ID'
+const df = (o: Intl.DateTimeFormatOptions) => (d: string | number | Date | null | undefined) => d ? new Intl.DateTimeFormat(LOK, { timeZone: tz, ...o }).format(new Date(d)) : '-'
 export const jam = (d: string | number | Date | null | undefined) => df({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })(d)
-export const tgl = (d: string | number | Date | null | undefined) => (typeof d === 'string' && d.length === 10 ? new Intl.DateTimeFormat('id-ID', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(d + 'T00:00:00Z')) : df({ day: 'numeric', month: 'short', year: 'numeric' })(d))
+export const tgl = (d: string | number | Date | null | undefined) => (typeof d === 'string' && d.length === 10 ? new Intl.DateTimeFormat(LOK, { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(d + 'T00:00:00Z')) : df({ day: 'numeric', month: 'short', year: 'numeric' })(d))
 export const wkt = (d: string | number | Date | null | undefined) => df({ day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })(d)
 /** Tanggal, jam, dan hari menurut zona waktu toko. */
 export function local(d = new Date(now()), dayStart = 0) {

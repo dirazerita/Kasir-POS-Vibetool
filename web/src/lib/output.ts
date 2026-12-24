@@ -1,3 +1,4 @@
+import { tr } from '../i18n/jsx-runtime'
 import { db } from './db'
 import { kitchenPrinters, printers, printReceipt, printTo } from './printer'
 import { kitchenTicket, receipt, toText, type Row } from './receipt'
@@ -11,7 +12,7 @@ export async function receiptRows(o: Order, copy = false): Promise<Row[]> {
   return receipt(o, { business: s.me!.business.name, outlet: out, s: s.settings!, cashier: who, table: o.table_id ? (await db.dining_tables.get(o.table_id))?.name : undefined, customer: o.customer_id ? (await db.customers.get(o.customer_id))?.name : undefined, copy, link: o.token ? `${location.origin}/s/${o.token}` : undefined })
 }
 export async function printOrder(o: Order, copy = false, drawer = false) { return printReceipt(await receiptRows(o, copy), drawer) }
-export async function waText(o: Order) { const r = (await receiptRows(o)).filter(x => x.t !== 'logo' && x.t !== 'qr'); return toText(r.filter(x => !(x.t === 'text' && x.v === 'Struk digital dan ulasan'))) + (o.token ? `\n\nStruk: ${location.origin}/s/${o.token}` : '') }
+export async function waText(o: Order) { const r = (await receiptRows(o)).filter(x => x.t !== 'logo' && x.t !== 'qr'); return toText(r.filter(x => !(x.t === 'text' && x.v === tr('Struk digital dan ulasan')))) + (o.token ? `\n\nStruk: ${location.origin}/s/${o.token}` : '') }
 /** Kirim tiket ke printer dapur sesuai stasiun. Barang tanpa stasiun ikut ke semua printer dapur. */
 export async function printKitchen(o: Order, lines: Line[]) {
   if (!lines.length || !printers().some(p => p.stations?.length)) return

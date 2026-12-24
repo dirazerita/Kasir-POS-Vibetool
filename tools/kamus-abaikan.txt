@@ -1,0 +1,121 @@
+++seq,&id,status,order_id
+, PTKP
+/suara
+58 mm
+76 mm
+7E1 (CAS, Mettler)
+80 mm
+Anthropic
+App Secret
+Area
+Asia/Jakarta
+Asia/Jayapura
+Asia/Kuala_Lumpur
+Asia/Makassar
+Asia/Singapore
+Bahasa Indonesia
+Bank
+Barcode
+Batch
+Bearer
+Biteship
+Biteship:
+Bluetooth
+Bonus
+Bonus {}
+BroadcastChannel
+Budi
+Claude (Anthropic)
+Claude Sonnet 5.6
+Content-Type
+Debit
+Digiflazz
+E-wallet
+Email
+English
+GoFood
+Google:
+GrabFood
+Indonesia
+Instagram
+KB
+Kasir Vibetool
+Kiosk
+Logo
+Malaysia
+Messenger
+Midtrans
+Minimum
+Model
+Outlet
+PIN
+PPh 21
+PPh 21 {}
+Page ID
+Phone Number ID
+Printer {}
+Rp
+Rp1.000
+Rp100
+Rp500
+Rupiah
+SN/Token: {}
+Secret Key
+Server Key
+Service
+Service charge
+ShopeeFood
+Singapura
+Status
+Subtotal
+Template
+TikTok:
+USB
+Username
+Verify token:
+Void
+Void {}
+Webhook
+WhatsApp
+WhatsApp Business Account ID
+WhatsApp Business Platform (Meta)
+Xendit
+Xendit Terminal
+antre-{}
+antrean-{}.json
+border:.2mm dashed #bbb
+id,customer_id
+id,opened_at
+id,order_id,shift_id
+id,parent_id,category_id,barcode,sku
+id,phone,name
+id,product_id
+id,shift_id
+id,sort
+id,starts_at
+id,status,table_id,business_date,shift_id,sold_at,no
+id-ID
+mailto:{}?subject={}&body={}
+masuk|{}|{}
+online
+promo -
+required|string|max:1000
+required|string|max:1900
+serviceWorker
+setuju|{}|{}|{}
+speechSynthesis
+tcp:{}
+void
+{} per {}
+{}.xlsx
+{}/berhenti/...
+{}/pesan-janji/{}
+{}/toko/{}
+{}/toko/{}/katalog.csv
+{}/toko/{}/katalog.csv?untuk=google
+{}/toko/{}/katalog.csv?untuk=tiktok
+Selamat ulang tahun, {nama}! Ada hadiah kecil dari {} untuk Anda bulan ini.
+Halo {nama}, sudah lama tidak mampir ke {}. Kami rindu!
+Terima kasih sudah setia di {}, {nama}. Poin Anda sekarang {poin}.
+Halo {nama},
+en-GB

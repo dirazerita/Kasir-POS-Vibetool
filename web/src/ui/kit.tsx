@@ -1,6 +1,7 @@
 import { X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { tr } from '../i18n/jsx-runtime'
 import { ApiError } from '../lib/api'
 import { cx, num, parseNum } from '../lib/util'
 
@@ -98,7 +99,7 @@ export async function exportXlsx<T>(name: string, cols: Colm<T>[], rows: T[]) {
   const write = (await import('write-excel-file/browser')).default
   const cell = (v: any) => typeof v === 'number' ? { value: v, type: Number } : { value: v == null ? '' : String(v), type: String }
   const c = cols.filter(x => x.h)
-  await (write as any)([c.map(x => ({ value: x.h, fontWeight: 'bold' })), ...rows.map(r => c.map(x => { const v = x.x ? x.x(r) : x.v(r); return cell(typeof v === 'object' ? '' : v) }))], { columns: c.map(() => ({ width: 18 })) }).toFile(`${name}.xlsx`)
+  await (write as any)([c.map(x => ({ value: tr(x.h), fontWeight: 'bold' })), ...rows.map(r => c.map(x => { const v = x.x ? x.x(r) : x.v(r); return cell(typeof v === 'object' ? '' : v) }))], { columns: c.map(() => ({ width: 18 })) }).toFile(`${name}.xlsx`)
 }
 /** Grafik batang satu seri dengan keterangan saat ditunjuk. */
 export function Bars({ data, h = 150, fmt = num, labelEvery = 1 }: { data: { l: string; v: number; faint?: boolean; tip?: string }[]; h?: number; fmt?: (n: number) => string; labelEvery?: number }) {

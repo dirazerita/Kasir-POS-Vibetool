@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
-import { seal, unseal } from './lan'
-import { parseFrame, ScaleReader, toQty } from './scale'
+import { seal, unseal } from '../src/lib/lan'
+import { parseFrame, ScaleReader, toQty } from '../src/lib/scale'
 
 const b = (s: string) => Uint8Array.from(s, c => c.charCodeAt(0))
 test('bentuk kiriman timbangan yang umum', () => {

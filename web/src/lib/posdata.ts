@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useMemo } from 'react'
+import { dataAsli } from '../i18n/jsx-runtime'
 import { db } from './db'
 import { cart, useCart } from './posstore'
 import { currentShift, recalc, type Draft, type PriceCtx } from './pos'
@@ -23,6 +24,7 @@ export function usePos() {
   const map = useMemo(() => by(products ?? [], 'id'), [products])
   const ctx: PriceCtx | null = products && levels && promos && s.settings ? { products: map, levels, promos, customer: customer as Customer | null, settings: s.settings } : null
   useEffect(() => { cart.restore() }, [])
+  useMemo(() => { dataAsli(products); dataAsli(categories) }, [products, categories])
   // Promo jam tertentu mulai dan berakhir sendiri tanpa keranjang disentuh.
   useEffect(() => { if (!d || !ctx) return; const run = () => { const c = cart.get(); if (!c) return; const a = c.total; recalc(c, ctx); if (c.total !== a) cart.set(c) }; run(); const t = setInterval(run, 30000); return () => clearInterval(t) }, [products, levels, promos, customer?.id, customer?.tier_id, d?.id, d?.channel, s.settings])
   useEffect(() => { if (d) cart.show({ type: 'cart', name: session.get().me?.business.name, items: d.items.filter(l => !l.voided).map(l => ({ id: l.id, name: l.name, qty_m: l.qty_m, unit: l.unit, price: l.price, modifiers: l.modifiers, promo_amount: l.promo_amount })), total: d.total, discount: d.item_discount + d.order_discount, tax: d.tax, service: d.service }) }, [d])

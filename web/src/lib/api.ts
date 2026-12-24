@@ -1,3 +1,4 @@
+import { dataAsli } from '../i18n/jsx-runtime'
 import { syncClock } from './util'
 
 export class ApiError extends Error {
@@ -30,6 +31,7 @@ export async function call<T = any>(method: string, path: string, body?: any, ki
     throw new ApiError(j.message || (r.status >= 500 ? 'Server sedang bermasalah.' : 'Permintaan gagal.'), r.status, j)
   }
   syncClock(j.server_time)
+  dataAsli(j)
   return j
 }
 export const get = <T = any,>(p: string, q?: Record<string, any>) => call<T>('GET', p + (q ? '?' + new URLSearchParams(Object.entries(q).filter(([, v]) => v !== undefined && v !== null && v !== '').map(([k, v]) => [k, String(v)])) : ''))
