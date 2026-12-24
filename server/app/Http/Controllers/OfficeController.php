@@ -363,6 +363,14 @@ class OfficeController
         return AuthController::me();
     }
 
+    public function costMethod(Request $r)
+    {
+        Perm::need('pengaturan');
+        Perm::need('produk.modal');
+
+        return \App\Services\CostMethod::switch((string) $r->input('method'));
+    }
+
     /** Kunci penyedia pembayaran: bisa diisi dan diganti, tidak pernah ditampilkan lagi. */
     public function secrets(Request $r)
     {
@@ -457,39 +465,5 @@ class OfficeController
         DB::table('tokens')->where('business_id', Ctx::id())->where('kind', 'api')->where('id', $id)->delete();
 
         return ['ok' => true];
-    }
-
-    // ------------------------------------------------------------------ cadangan
-
-    /** Seluruh data usaha dalam satu berkas JSON. Selalu bisa diambil, tanpa syarat paket. */
-    public function backup()
-    {
-        Perm::need('pengaturan');
-        Audit::log('cadangan', 'Mengunduh cadangan data', ['warn' => true]);
-        $id = Ctx::id();
-        $tables = ['outlets', 'roles', 'users', 'categories', 'stations', 'price_levels', 'modifier_groups', 'products', 'stocks', 'stock_movements', 'stock_batches', 'serials', 'suppliers', 'purchases', 'stock_docs', 'customer_tiers', 'customers', 'customer_ledger',
-            'customer_packages', 'promos', 'vouchers', 'gift_cards', 'feedbacks', 'dining_tables', 'bookings', 'shifts', 'cash_moves', 'orders', 'order_items', 'payments', 'refunds', 'attendances', 'work_schedules', 'payrolls', 'sales_targets', 'accounts', 'journals', 'expenses', 'bank_lines', 'audit_logs'];
-        $name = Ctx::business()->name;
-
-        return response()->streamDownload(function () use ($id, $tables, $name) {
-            echo '{"aplikasi":"Kasir Vibetool","usaha":'.json_encode($name).',"dibuat":'.json_encode(now()->toIso8601ZuluString());
-            foreach ($tables as $t) {
-                echo ','.json_encode($t).':[';
-                $first = true;
-                foreach (DB::table($t)->where('business_id', $id)->orderBy('id')->lazy(500) as $row) {
-                    unset($row->password, $row->pin_key, $row->pin_salt, $row->pin_check);
-                    echo ($first ? '' : ',').json_encode($row, JSON_UNESCAPED_UNICODE);
-                    $first = false;
-                }
-                echo ']';
-            }
-            echo ',"journal_lines":[';
-            $first = true;
-            foreach (DB::table('journal_lines')->whereIn('journal_id', DB::table('journals')->where('business_id', $id)->select('id'))->orderBy('id')->lazy(500) as $row) {
-                echo ($first ? '' : ',').json_encode($row);
-                $first = false;
-            }
-            echo ']}';
-        }, 'cadangan-'.Str::slug($name).'-'.now()->format('Ymd').'.json', ['Content-Type' => 'application/json']);
     }
 }

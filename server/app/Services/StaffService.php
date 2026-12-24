@@ -7,6 +7,7 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Outlet;
 use App\Models\Payroll;
+use App\Models\PayProfile;
 use App\Models\Product;
 use App\Models\User;
 use App\Models\WorkSchedule;
@@ -98,7 +99,14 @@ class StaffService
         $com = collect(self::commissions($from, $to))->keyBy('user_id');
         $tz = Settings::for()['timezone'];
         $out = [];
+        $rates = null;
+        $prof = PayProfile::all()->keyBy('user_id');
         foreach (User::where('active', true)->get() as $u) {
+            if (isset($prof[$u->id]) && ! PayrollTax::works($prof[$u->id], $period)) {
+                Payroll::where('user_id', $u->id)->where('period', $period)->where('status', 'draf')->delete();
+
+                continue;
+            }
             $old = Payroll::where('user_id', $u->id)->where('period', $period)->first();
             if ($old?->status === 'dibayar') {
                 $out[] = $old;
@@ -115,17 +123,42 @@ class StaffService
                 default => $u->base_pay,
             };
             $prev = $old?->detail ?? [];
-            $det = ['pay_type' => $u->pay_type, 'rate' => $u->base_pay, 'days' => $days, 'minutes' => $min, 'late_minutes' => (int) $att->sum('late_minutes'), 'base' => $base,
-                'allowance' => $u->allowance, 'commission' => $com[$u->id]['commission'] ?? 0, 'bonus' => (int) ($prev['bonus'] ?? 0), 'deduction' => (int) ($prev['deduction'] ?? 0), 'note' => $prev['note'] ?? null];
+            $in = ['days' => $days, 'minutes' => $min, 'late_minutes' => (int) $att->sum('late_minutes'), 'base' => $base, 'commission' => $com[$u->id]['commission'] ?? 0,
+                'bonus' => (int) ($prev['bonus'] ?? 0), 'deduction' => (int) ($prev['deduction'] ?? 0), 'note' => $prev['note'] ?? null];
+            $det = self::slip($u, $period, $in, $rates ??= PayrollTax::tables());
             $out[] = Payroll::updateOrCreate(['user_id' => $u->id, 'period' => $period], ['detail' => $det, 'total' => self::net($det), 'status' => 'draf']);
         }
 
         return $out;
     }
 
+    /** Satu slip lengkap dengan BPJS dan PPh 21. */
+    public static function slip(User $u, string $period, array $in, ?array $rates = null): array
+    {
+        $s = Settings::for();
+        $p = PayProfile::where('user_id', $u->id)->first() ?? new PayProfile(['ptkp' => 'TK/0', 'worker' => 'tetap', 'nik_valid' => true]);
+        $det = ['pay_type' => $u->pay_type, 'rate' => $u->base_pay, 'allowance' => $u->allowance] + $in;
+        $prior = Payroll::where('user_id', $u->id)->where('period', '>=', substr($period, 0, 4).'-01')->where('period', '<', $period)->orderBy('period')->get()
+            ->map(fn ($x) => ['tax_gross' => $x->detail['tax_gross'] ?? self::gross($x->detail), 'tax_deduct' => $x->detail['tax_deduct'] ?? 0, 'tax' => $x->detail['tax'] ?? 0, 'dtp' => $x->detail['dtp'] ?? 0])->all();
+        // Upah untuk iuran: gaji pokok dan tunjangan tetap; upah harian dihitung 25 hari (PP 44/2015).
+        $fixed = $u->allowance + match ($u->pay_type) {
+            'harian' => $u->base_pay * 25,
+            'jam' => $in['base'],
+            default => $u->base_pay,
+        };
+
+        return $det + PayrollTax::compute($rates ?? PayrollTax::tables(), $p, $period, ['fixed' => $in['base'] > 0 ? $fixed : 0, 'gross' => self::gross($det)], $prior,
+            ['tax' => $s['payroll_tax'], 'jkk_class' => $s['payroll_jkk_class'], 'floor' => $s['payroll_umk']]);
+    }
+
+    private static function gross(array $d): int
+    {
+        return $d['base'] + $d['allowance'] + $d['commission'] + $d['bonus'];
+    }
+
     public static function net(array $d): int
     {
-        return max(0, $d['base'] + $d['allowance'] + $d['commission'] + $d['bonus'] - $d['deduction']);
+        return max(0, self::gross($d) - $d['deduction'] - ($d['bpjs_pekerja'] ?? 0) - ($d['tax'] ?? 0) + ($d['dtp'] ?? 0));
     }
 
     public static function pay(Payroll $p, string $method, string $date): Payroll
@@ -136,7 +169,12 @@ class StaffService
         }
         in_array($method, ['tunai', 'brankas', 'transfer', 'pemilik'], true) || throw new Fail('Cara bayar tidak dikenal.');
         $name = User::withTrashed()->whereKey($p->user_id)->value('name');
-        Books::post("gaji|{$p->id}", $date, "Gaji $name {$p->period}", ['5201' => $p->total, Books::cashAccount($method) => -$p->total], null, 'payroll', $p->id);
+        $d = $p->detail;
+        $tax = ($d['tax'] ?? 0) - ($d['dtp'] ?? 0);
+        $com = $d['bpjs_usaha'] ?? 0;
+        $emp = $d['bpjs_pekerja'] ?? 0;
+        // Beban gaji adalah yang diterima ditambah yang dipotong; potongan dan iuran menjadi utang sampai disetor.
+        Books::post("gaji|{$p->id}", $date, "Gaji $name {$p->period}", ['5201' => $p->total + $tax + $emp, '5211' => $com, '2102' => -$tax, '2107' => -($com + $emp), Books::cashAccount($method) => -$p->total], null, 'payroll', $p->id);
         $p->update(['status' => 'dibayar', 'paid_on' => $date]);
 
         return $p;

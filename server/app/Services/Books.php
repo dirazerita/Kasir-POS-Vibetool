@@ -16,14 +16,14 @@ class Books
         ['1201', 'Aset tetap', 'aset'],
         ['2101', 'Utang usaha', 'utang'], ['2102', 'Utang pajak', 'utang'], ['2103', 'Uang muka pelanggan', 'utang'],
         ['2104', 'Saldo pelanggan dan kartu hadiah', 'utang'], ['2106', 'Utang tip karyawan', 'utang'],
-        ['2108', 'Modal barang tanpa stok', 'utang'], ['2109', 'Utang konsinyasi', 'utang'],
+        ['2107', 'Utang BPJS', 'utang'], ['2108', 'Modal barang tanpa stok', 'utang'], ['2109', 'Utang konsinyasi', 'utang'],
         ['3101', 'Modal pemilik', 'modal'], ['3102', 'Pengambilan pemilik', 'modal'],
         ['4101', 'Penjualan', 'pendapatan'], ['4102', 'Pendapatan service', 'pendapatan'], ['4103', 'Pendapatan ongkir', 'pendapatan'],
         ['4104', 'Potongan penjualan', 'pendapatan'], ['4105', 'Pembulatan', 'pendapatan'], ['4106', 'Retur penjualan', 'pendapatan'],
         ['4107', 'Pendapatan lain', 'pendapatan'],
         ['5101', 'Harga pokok penjualan', 'beban'], ['5201', 'Gaji', 'beban'], ['5202', 'Sewa', 'beban'], ['5203', 'Biaya QRIS, kartu, dan aplikasi', 'beban'],
         ['5204', 'Selisih kas', 'beban'], ['5205', 'Selisih dan kerusakan stok', 'beban'], ['5206', 'Listrik, air, internet', 'beban'],
-        ['5207', 'Perlengkapan', 'beban'], ['5208', 'Transportasi', 'beban'], ['5209', 'Pemasaran', 'beban'], ['5210', 'Penyusutan', 'beban'], ['5299', 'Beban lain', 'beban'],
+        ['5207', 'Perlengkapan', 'beban'], ['5208', 'Transportasi', 'beban'], ['5209', 'Pemasaran', 'beban'], ['5210', 'Penyusutan', 'beban'], ['5211', 'Iuran BPJS perusahaan', 'beban'], ['5299', 'Beban lain', 'beban'],
     ];
 
     private static array $cache = [];
@@ -39,7 +39,14 @@ class Books
     {
         $k = Ctx::id().$code;
 
-        return self::$cache[$k] ??= Account::where('code', $code)->value('id') ?? throw new Fail("Akun $code tidak ada.");
+        if (! isset(self::$cache[$k])) {
+            $id = Account::where('code', $code)->value('id');
+            // Akun bawaan yang baru ada di versi ini dibuat saat pertama dipakai.
+            $id || self::seedChart();
+            self::$cache[$k] = $id ?? Account::where('code', $code)->value('id') ?? throw new Fail("Akun $code tidak ada.");
+        }
+
+        return self::$cache[$k];
     }
 
     public static function flush(): void

@@ -70,7 +70,11 @@ Route::prefix('api')->group(function () {
         Route::get('api-keys', [C\OfficeController::class, 'apiKeys']);
         Route::post('api-keys', [C\OfficeController::class, 'createApiKey']);
         Route::delete('api-keys/{id}', [C\OfficeController::class, 'deleteApiKey']);
-        Route::get('backup', [C\OfficeController::class, 'backup']);
+        Route::post('cost-method', [C\OfficeController::class, 'costMethod']);
+        Route::get('restore/snapshots', [C\BackupController::class, 'snapshots']);
+        Route::post('restore/check', [C\BackupController::class, 'check']);
+        Route::post('restore', [C\BackupController::class, 'restore']);
+        Route::get('backup', [C\BackupController::class, 'download']);
 
         Route::get('expenses', [C\MoneyController::class, 'expenses']);
         Route::post('expenses', [C\MoneyController::class, 'addExpense']);
@@ -82,6 +86,11 @@ Route::prefix('api')->group(function () {
         Route::get('attendance', [C\MoneyController::class, 'attendance']);
         Route::put('attendance/{id}', [C\MoneyController::class, 'fixAttendance']);
         Route::get('attendance/{id}/photo/{which}', [C\MoneyController::class, 'photo']);
+        Route::get('pay-profiles', [C\MoneyController::class, 'payProfiles']);
+        Route::put('pay-profiles/{id}', [C\MoneyController::class, 'savePayProfile']);
+        Route::get('pay-rates', [C\MoneyController::class, 'rates']);
+        Route::post('pay-rates', [C\MoneyController::class, 'saveRate']);
+        Route::delete('pay-rates/{id}', [C\MoneyController::class, 'deleteRate']);
         Route::post('payroll', [C\MoneyController::class, 'payroll']);
         Route::put('payroll/{id}', [C\MoneyController::class, 'editPayroll']);
         Route::post('payroll/{id}/pay', [C\MoneyController::class, 'payPayroll']);

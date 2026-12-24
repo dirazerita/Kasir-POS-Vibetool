@@ -197,10 +197,62 @@ class MoneyController
         $d = $r->validate(['bonus' => 'nullable|integer|min:0', 'deduction' => 'nullable|integer|min:0', 'note' => 'nullable|string|max:200']);
         $p = Payroll::findOrFail($id);
         $p->status === 'draf' || throw new Fail('Gaji ini sudah dibayar.');
-        $det = array_merge($p->detail, ['bonus' => (int) ($d['bonus'] ?? 0), 'deduction' => (int) ($d['deduction'] ?? 0), 'note' => $d['note'] ?? null]);
+        $keep = array_intersect_key($p->detail, array_flip(['days', 'minutes', 'late_minutes', 'base', 'commission']));
+        $det = StaffService::slip(User::withTrashed()->findOrFail($p->user_id), $p->period, $keep + ['bonus' => (int) ($d['bonus'] ?? 0), 'deduction' => (int) ($d['deduction'] ?? 0), 'note' => $d['note'] ?? null]);
         $p->update(['detail' => $det, 'total' => StaffService::net($det)]);
 
         return $p;
+    }
+
+    /** Data pajak dan BPJS karyawan. */
+    public function payProfiles(Request $r)
+    {
+        Perm::need('karyawan.gaji');
+
+        return \App\Models\PayProfile::all();
+    }
+
+    public function savePayProfile(Request $r, string $id)
+    {
+        Perm::need('karyawan.gaji');
+        $u = User::findOrFail($id);
+        $d = $r->validate(['ptkp' => 'required|in:TK/0,TK/1,TK/2,TK/3,K/0,K/1,K/2,K/3', 'worker' => 'required|in:tetap,tidak_tetap', 'nik_valid' => 'boolean', 'dtp' => 'boolean', 'bpjs_kes' => 'boolean', 'bpjs_tk' => 'boolean', 'bpjs_jp' => 'boolean',
+            'extra_family' => 'nullable|integer|between:0,10', 'start_on' => 'nullable|date_format:Y-m-d', 'end_on' => 'nullable|date_format:Y-m-d|after_or_equal:start_on', 'prev_net' => 'nullable|integer|min:0', 'prev_tax' => 'nullable|integer|min:0']);
+        foreach (['extra_family', 'prev_net', 'prev_tax'] as $k) {
+            $d[$k] = (int) ($d[$k] ?? 0);
+        }
+        $p = \App\Models\PayProfile::updateOrCreate(['user_id' => $u->id], $d);
+        Audit::log('gaji', "Data pajak dan BPJS {$u->name} diubah", ['subject_type' => 'user', 'subject_id' => $id]);
+
+        return $p;
+    }
+
+    public function rates()
+    {
+        Perm::need('karyawan.gaji');
+
+        return \App\Services\PayrollTax::tables();
+    }
+
+    public function saveRate(Request $r)
+    {
+        Perm::need('karyawan.gaji');
+        $d = $r->validate(['kind' => 'required|string', 'effective_on' => 'required|date_format:Y-m-d', 'source' => 'required|string|max:400', 'data' => 'required|array']);
+        isset(\App\Services\PayrollTax::KINDS[$d['kind']]) || throw new Fail('Jenis tarif tidak dikenal.');
+        $x = \App\Models\RateTable::updateOrCreate(['kind' => $d['kind'], 'effective_on' => $d['effective_on']], ['data' => \App\Services\PayrollTax::check($d['kind'], $d['data']), 'source' => $d['source']]);
+        Audit::log('gaji', 'Tarif '.\App\Services\PayrollTax::KINDS[$d['kind']]." mulai {$d['effective_on']} disimpan. Sumber: {$d['source']}", ['warn' => true]);
+
+        return $x;
+    }
+
+    public function deleteRate(string $id)
+    {
+        Perm::need('karyawan.gaji');
+        $x = \App\Models\RateTable::findOrFail($id);
+        $x->delete();
+        Audit::log('gaji', 'Tarif '.\App\Services\PayrollTax::KINDS[$x->kind]." mulai {$x->effective_on->toDateString()} dihapus", ['warn' => true]);
+
+        return ['ok' => true];
     }
 
     public function payPayroll(Request $r, string $id)

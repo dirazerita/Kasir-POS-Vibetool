@@ -24,7 +24,7 @@ class SyncController
         $o = \App\Models\Outlet::find(Ctx::$device->outlet_id);
 
         return SyncService::pull(Ctx::$device, (array) $r->input('cursors', [])) + [
-            'settings' => Settings::for($o), 'business' => ['id' => $b->id, 'name' => $b->name, 'slug' => $b->slug, 'type' => $b->type, 'is_demo' => $b->is_demo],
+            'settings' => Settings::for($o), 'business' => ['id' => $b->id, 'name' => $b->name, 'slug' => $b->slug, 'type' => $b->type, 'is_demo' => $b->is_demo], 'epoch' => $b->epoch,
             'device' => Ctx::$device->only(['id', 'name', 'code', 'mode', 'outlet_id']), 'server_time' => now()->toIso8601ZuluString()];
     }
 

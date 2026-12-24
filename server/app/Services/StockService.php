@@ -9,6 +9,7 @@ use App\Models\StockBatch;
 use App\Models\StockMovement;
 use App\Support\Ctx;
 use App\Support\Fail;
+use App\Support\Settings;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -35,11 +36,15 @@ class StockService
         $s = Stock::where('outlet_id', $outletId)->where('product_id', $p->id)->lockForUpdate()->first();
         $avg = $s->avg_cost;
         $cost = $o['unit_cost'] ?? null;
-        if ($qtyM > 0 && $cost !== null) {
+        if (Settings::for()['cost_method'] === 'fifo') {
+            [$fifo, $avg] = CostMethod::layer($s, $qtyM, $cost, $o['at'] ?? $now);
+            $value = $cost !== null || $qtyM > 0 ? ($qtyM < 0 ? -1 : 1) * Cart::mulDiv($cost ?? $s->avg_cost, abs($qtyM), 1000) : -$fifo;
+            $cost ??= $qtyM < 0 ? Cart::mulDiv($fifo, 1000, -$qtyM) : $s->avg_cost;
+        } elseif ($qtyM > 0 && $cost !== null) {
             $avg = $s->qty_m > 0 ? Cart::mulDiv(1, $s->qty_m * $s->avg_cost + $qtyM * $cost, $s->qty_m + $qtyM) : $cost;
         }
         $cost ??= $s->avg_cost;
-        $value = ($qtyM < 0 ? -1 : 1) * Cart::mulDiv($cost, abs($qtyM), 1000);
+        $value ??= ($qtyM < 0 ? -1 : 1) * Cart::mulDiv($cost, abs($qtyM), 1000);
         DB::table('stocks')->where('id', $s->id)->update(['qty_m' => DB::raw('qty_m + '.$qtyM), 'avg_cost' => $avg, 'rev' => Ctx::nextRev(Ctx::id()), 'updated_at' => $now]);
         StockMovement::create(['outlet_id' => $outletId, 'product_id' => $p->id, 'type' => $type, 'qty_m' => $qtyM, 'unit_cost' => $cost, 'value' => $value,
             'balance_m' => $s->qty_m + $qtyM, 'ref_type' => $o['ref_type'] ?? null, 'ref_id' => $o['ref_id'] ?? null, 'uniq' => $uniq,

@@ -50,6 +50,11 @@ class Settings
         'report_email' => null,
         'attendance_radius_m' => 200,
         'attendance_photo' => false,
+        'payroll_tax' => false,        // hitung PPh 21 di slip gaji
+        'payroll_jkk_class' => 1,      // kelas risiko JKK 1-5 dari BPJS Ketenagakerjaan
+        'payroll_umk' => 0,            // batas bawah upah BPJS Kesehatan; 0 = usaha mikro atau kecil
+        'cost_method' => 'rata',       // rata, fifo; hanya diganti lewat CostMethod
+        'cost_method_since' => null,
         'currencies' => [],            // [{code,rate}]
     ];
 
@@ -62,7 +67,7 @@ class Settings
 
     public static function clean(array $in): array
     {
-        $out = array_intersect_key($in, self::DEFAULTS);
+        $out = array_diff_key(array_intersect_key($in, self::DEFAULTS), ['cost_method' => 1, 'cost_method_since' => 1]);
         foreach ($out as $k => $v) {
             $d = self::DEFAULTS[$k];
             if (is_int($d)) {
@@ -75,7 +80,7 @@ class Settings
                 $out[$k] = $v === null || $v === '' ? null : mb_substr((string) $v, 0, 2000);
             }
         }
-        foreach (['tax_bp' => 5000, 'service_bp' => 5000, 'qris_fee_bp' => 1000, 'edc_fee_bp' => 1000, 'day_start_hour' => 23] as $k => $max) {
+        foreach (['tax_bp' => 5000, 'service_bp' => 5000, 'qris_fee_bp' => 1000, 'edc_fee_bp' => 1000, 'day_start_hour' => 23, 'payroll_jkk_class' => 5] as $k => $max) {
             if (isset($out[$k])) {
                 $out[$k] = min($max, $out[$k]);
             }
